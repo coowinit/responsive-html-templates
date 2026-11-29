@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WEM Mega Menu | Navigation demo</title>
+  <script>
+    document.documentElement.classList.add('wem-nav-loading');
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.classList.remove('wem-nav-loading');
+    }, { once: true });
+  </script>
+  <link rel="stylesheet" href="assets/wem-nav.css">
+  <link rel="stylesheet" href="assets/demo.css">
+  <script src="assets/wem-nav.js" defer></script>
+</head>
+<body>
+  <header id="wem-nav">
+    <div class="shade" data-wem-backdrop aria-hidden="true" hidden></div>
+    <div class="utility">
+      <div class="utility-inner">
+        <details class="utility-menu language-menu" name="coowin-utility" data-wem-utility>
+          <summary>
+            <span class="language-icon" aria-hidden="true"></span>
+            <span><span class="sr-only">Site language:</span> English</span>
+            <span class="arrow" aria-hidden="true"></span>
+          </summary>
+          <nav class="utility-panel language-panel" aria-label="Site languages">
+            <ul>
+              <li><a href="https://example.com/" lang="en" hreflang="en" aria-current="true">English</a></li>
+              <li><a href="https://example.com/fr/" lang="fr" hreflang="fr">Français</a></li>
+              <li><a href="https://example.com/es/" lang="es" hreflang="es">Español</a></li>
+              <li><a href="https://example.com/pt/" lang="pt" hreflang="pt">Português</a></li>
+              <li><a href="https://example.com/ar/" lang="ar" hreflang="ar"><bdi dir="rtl">العربية</bdi></a></li>
+            </ul>
+          </nav>
+        </details>
+        <details class="utility-menu search-menu" name="coowin-utility" data-wem-utility>
+          <summary><span class="search-icon" aria-hidden="true"></span> Search</summary>
+          <div class="search-shade" data-wem-search-dismiss aria-hidden="true"></div>
+          <form class="search-panel" role="search" action="index.html" method="get">
+            <div class="search-inner">
+              <div class="search-controls">
+                <label class="search-field" for="header-search">
+                  <span class="sr-only">Search this site</span>
+                  <input id="header-search" name="s" type="search" placeholder="Search products..." required>
+                </label>
+                <button class="demo-quote search-submit" type="submit" aria-label="Search">
+                  <span class="search-submit-text">Search</span>
+                  <span class="search-icon" aria-hidden="true"></span>
+                </button>
+              </div>
+              <button class="search-close" type="button" data-wem-search-dismiss aria-label="Close search"></button>
+            </div>
+          </form>
+        </details>
+      </div>
+    </div>
+    <div class="bar">
+      <a class="demo-brand" href="index.html">
+        <img src="assets/logo.svg" alt="COOWIN home" width="182" height="50">
+      </a>
+      <button type="button" aria-expanded="false" aria-controls="primary-links" data-wem-menu>
+        <span class="sr-only open-label">Open menu</span>
+        <span class="sr-only close-label" hidden>Close menu</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="drawer" aria-label="Primary">
+        <ul class="items" id="primary-links">
+          <li class="item" data-wem-mode="dropdown">
+            <button type="button" aria-expanded="false" aria-controls="why-coowin-panel" data-wem-trigger>
+              Why COOWIN <span class="arrow" aria-hidden="true"></span>
+            </button>
+            <span class="fallback">Why COOWIN</span>
+            <div id="why-coowin-panel" class="panel">
+              <div class="panel-head">
+                <h2>Why COOWIN</h2>
+                <button type="button" data-wem-back>
+                  <span class="back-icon" aria-hidden="true">←</span>
+                  <span class="sr-only">Back to main menu</span>
+                </button>
+              </div>
+              <ul class="links">
+                <li>
+                  <button type="button" aria-expanded="false" aria-controls="manufacture-development-links" data-wem-group>
+                    Manufacture &amp; Development <span class="arrow" aria-hidden="true"></span>
+                  </button>
+                  <span class="fallback">Manufacture &amp; Development</span>
+                  <ul class="links sub-links" id="manufacture-development-links">
+                    <li><a href="#">Factory</a></li>
+                    <li><a href="#">Quality Control</a></li>
+                    <li><a href="#">R&amp;D Center</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <button type="button" aria-expanded="false" aria-controls="coowin-service-links" data-wem-group>
+                    COOWIN Service <span class="arrow" aria-hidden="true"></span>
+                  </button>
+                  <span class="fallback">COOWIN Service</span>
+                  <ul class="links sub-links" id="coowin-service-links">
+                    <li><a href="#">Senior Consultant</a></li>
+                    <li><a href="#">Design &amp; Customization</a></li>
+                  </ul>
+                </li>
+                <li><a href="#">COOWIN Story</a></li>
+                <li><a href="#">Why COOWIN</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="item" data-wem-mode="mega">
+            <button type="button" aria-expanded="false" aria-controls="products-panel" data-wem-trigger>
+              Products <span class="arrow" aria-hidden="true"></span>
+            </button>
+            <span class="fallback">Products</span>
+            <div id="products-panel" class="panel">
+              <div class="panel-head">
+                <h2>Products</h2>
+                <button type="button" data-wem-back>
+                  <span class="back-icon" aria-hidden="true">←</span>
+                  <span class="sr-only">Back to main menu</span>
+                </button>
+              </div>
+              <div class="grid">
+                <section class="group">
+                  <h2 class="group-title">
+                    <img class="product-icon" src="assets/icons/decking.svg" width="22" height="22" alt="">
+                    Decking
+                  </h2>
+                  <button type="button" aria-expanded="false" aria-controls="decking-links" data-wem-group>
+                    Decking <span class="arrow" aria-hidden="true"></span>
+                  </button>
+                  <ul class="links" id="decking-links">
+                    <li><a href="#">Composite Decking</a></li>
+                    <li><a href="#">ASA PVC Decking</a></li>
+                    <li class="overview-item"><a class="overview" href="#">View all decking <span aria-hidden="true">→</span></a></li>
+                  </ul>
+                </section>
+                <section class="group">
+                  <h2 class="group-title">
+                    <img class="product-icon" src="assets/icons/cladding.svg" width="22" height="22" alt="">
+                    Cladding
+                  </h2>
+                  <button type="button" aria-expanded="false" aria-controls="cladding-links" data-wem-group>
+                    Cladding <span class="arrow" aria-hidden="true"></span>
+                  </button>
+                  <ul class="links" id="cladding-links">
+                    <li><a href="#">Composite Cladding</a></li>
+                    <li><a href="#">ASA PVC Cladding</a></li>
+                    <li class="overview-item"><a class="overview" href="#">View all cladding <span aria-hidden="true">→</span></a></li>
+                  </ul>
+                </section>
+                <section class="group">
+                  <h2 class="group-title">
+                    <img class="product-icon" src="assets/icons/fencing.svg" width="22" height="22" alt="">
+                    Fencing
+                  </h2>
+                  <button type="button" aria-expanded="false" aria-controls="fencing-links" data-wem-group>
+                    Fencing <span class="arrow" aria-hidden="true"></span>
+                  </button>
+                  <ul class="links" id="fencing-links">
+                    <li><a href="#">Privacy Fence</a></li>
+                    <li><a href="#">Lattice Fence</a></li>
+                    <li><a href="#">Lattice Top Fence</a></li>
+                    <li class="overview-item"><a class="overview" href="#">View all fencing <span aria-hidden="true">→</span></a></li>
+                  </ul>
+                </section>
+                <div class="group">
+                  <a class="direct product-link" href="#demo-content">
+                    <img class="product-icon" src="assets/icons/timber-tube.svg" width="22" height="22" alt="">
+                    Timber Tube
+                  </a>
+                  <a class="direct product-link" href="#demo-content">
+                    <img class="product-icon" src="assets/icons/other-product.svg" width="22" height="22" alt="">
+                    Other Product
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="item" data-wem-mode="dropdown">
+            <button type="button" aria-expanded="false" aria-controls="resources-panel" data-wem-trigger>
+              Resources <span class="arrow" aria-hidden="true"></span>
+            </button>
+            <span class="fallback">Resources</span>
+            <div id="resources-panel" class="panel">
+              <div class="panel-head">
+                <h2>Resources</h2>
+                <button type="button" data-wem-back>
+                  <span class="back-icon" aria-hidden="true">←</span>
+                  <span class="sr-only">Back to main menu</span>
+                </button>
+              </div>
+              <ul class="links">
+                <li><a href="#">News</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Art Color Surface</a></li>
+                <li><a href="#">Download</a></li>
+                <li><a href="#">Panoramic Images</a></li>
+                <li><a href="#">FAQs</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="item">
+            <a class="direct" href="#">Contact Us</a>
+          </li>
+          <li class="item demo-mobile-quote">
+            <a class="demo-quote" href="#">Free Sample</a>
+          </li>
+        </ul>
+      </nav>
+      <a class="demo-quote" href="#">Free Sample</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="demo-placeholder" id="demo-content" tabindex="-1" aria-label="Demo content"></section>
+  </main>
+</body>
+</html>
