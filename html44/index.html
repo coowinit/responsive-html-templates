@@ -4,17 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WEM Mega Menu | Navigation demo</title>
-  <script>
-    document.documentElement.classList.add('wem-nav-loading');
-    document.addEventListener('DOMContentLoaded', () => {
-      document.documentElement.classList.remove('wem-nav-loading');
-    }, { once: true });
-  </script>
   <link rel="stylesheet" href="assets/wem-nav.css">
-  <link rel="stylesheet" href="assets/demo.css">
   <script src="assets/wem-nav.js" defer></script>
 </head>
-<body>
+<body class="nav-demo">
   <header id="wem-nav">
     <div class="shade" data-wem-backdrop aria-hidden="true" hidden></div>
     <div class="utility">
@@ -27,11 +20,11 @@
           </summary>
           <nav class="utility-panel language-panel" aria-label="Site languages">
             <ul>
-              <li><a href="https://example.com/" lang="en" hreflang="en" aria-current="true">English</a></li>
-              <li><a href="https://example.com/fr/" lang="fr" hreflang="fr">Français</a></li>
-              <li><a href="https://example.com/es/" lang="es" hreflang="es">Español</a></li>
-              <li><a href="https://example.com/pt/" lang="pt" hreflang="pt">Português</a></li>
-              <li><a href="https://example.com/ar/" lang="ar" hreflang="ar"><bdi dir="rtl">العربية</bdi></a></li>
+              <li><a href="#" lang="en" hreflang="en" aria-current="true">English</a></li>
+              <li><a href="#" lang="fr" hreflang="fr">Français</a></li>
+              <li><a href="#" lang="es" hreflang="es">Español</a></li>
+              <li><a href="#" lang="pt" hreflang="pt">Português</a></li>
+              <li><a href="#" lang="ar" hreflang="ar"><bdi dir="rtl">العربية</bdi></a></li>
             </ul>
           </nav>
         </details>
@@ -58,14 +51,16 @@
     </div>
     <div class="bar">
       <a class="demo-brand" href="index.html">
-        <img src="assets/mylogo.svg" alt="MYLOGO home" width="182" height="50">
+        <img src="assets/icons/logo.svg" alt="MYLOGO home" width="182" height="50">
       </a>
       <button type="button" aria-expanded="false" aria-controls="primary-links" data-wem-menu>
         <span class="sr-only open-label">Open menu</span>
         <span class="sr-only close-label" hidden>Close menu</span>
         <span class="menu-icon" aria-hidden="true"></span>
       </button>
-      <nav class="drawer" aria-label="Primary">
+      <a class="nav-fallback" id="browse-navigation" href="#primary-navigation">Browse menu</a>
+      <nav class="drawer" id="primary-navigation" tabindex="-1" aria-label="Primary">
+        <a class="nav-fallback" href="#browse-navigation">Back to header</a>
         <ul class="items" id="primary-links">
           <li class="item" data-wem-mode="dropdown">
             <button type="button" aria-expanded="false" aria-controls="why-coowin-panel" data-wem-trigger>
@@ -131,7 +126,7 @@
                   </button>
                   <ul class="links" id="decking-links">
                     <li><a href="#">Composite Decking</a></li>
-                    <li><a href="#">ASA PVC Decking</a></li>
+                    <li><a href="#">QuadCap&trade; Decking</a></li>
                     <li class="overview-item"><a class="overview" href="#">View all decking <span aria-hidden="true">→</span></a></li>
                   </ul>
                 </section>
@@ -145,7 +140,7 @@
                   </button>
                   <ul class="links" id="cladding-links">
                     <li><a href="#">Composite Cladding</a></li>
-                    <li><a href="#">ASA PVC Cladding</a></li>
+                    <li><a href="#">ASA Cladding</a></li>
                     <li class="overview-item"><a class="overview" href="#">View all cladding <span aria-hidden="true">→</span></a></li>
                   </ul>
                 </section>
@@ -158,9 +153,8 @@
                     Fencing <span class="arrow" aria-hidden="true"></span>
                   </button>
                   <ul class="links" id="fencing-links">
-                    <li><a href="#">Privacy Fence</a></li>
-                    <li><a href="#">Lattice Fence</a></li>
-                    <li><a href="#">Lattice Top Fence</a></li>
+                    <li><a href="#">Composite Fence</a></li>
+                    <li><a href="#">Fence Gate</a></li>
                     <li class="overview-item"><a class="overview" href="#">View all fencing <span aria-hidden="true">→</span></a></li>
                   </ul>
                 </section>
@@ -212,8 +206,6 @@
     </div>
   </header>
 
-  <main>
-    <section class="demo-placeholder" id="demo-content" tabindex="-1" aria-label="Demo content"></section>
-  </main>
+  <main id="demo-content" tabindex="-1" aria-label="Demo content"></main>
 </body>
 </html>

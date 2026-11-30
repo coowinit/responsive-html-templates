@@ -1,6 +1,6 @@
 # WEM Mega Menu
 
-`v1.0.2` · 基于原生 HTML、CSS 和 JavaScript 的响应式网站导航。支持产品超级菜单、普通下拉和直达链接。示例使用 COOWIN 的菜单内容和 Logo，包含语言切换与搜索入口。
+`v1.0.2` · 基于原生 HTML、CSS 和 JavaScript 的响应式网站导航。支持产品超级菜单、普通下拉和直达链接。示例使用 MYLOGO 和 WINSON 菜单内容，包含语言切换与搜索入口。
 
 ## 本地预览
 
@@ -9,10 +9,9 @@
 | 文件 | 用途 |
 | --- | --- |
 | `index.html` | 菜单文字、链接、层级和面板结构 |
-| `assets/wem-nav.css` | 导航基础样式、响应式布局和抽屉动画 |
+| `assets/wem-nav.css` | 样式、主题参数、响应式布局和抽屉动画 |
 | `assets/wem-nav.js` | 悬停、点按、键盘、焦点和子菜单切换 |
-| `assets/demo.css` | 示例的颜色、Logo 宽度、顶栏和面板尺寸 |
-| `assets/logo.svg`、`assets/icons/` | 示例 Logo 与可选的产品分类图标 |
+| `assets/mylogo.svg`、`assets/icons/` | 示例 Logo 与可选的产品分类图标 |
 
 ## 先看菜单类型
 
@@ -21,7 +20,7 @@
 | 菜单类型 | 页面示例 | HTML 入口 |
 | --- | --- | --- |
 | 产品超级菜单 | Products | `<li class="item" data-wem-mode="mega">` |
-| 普通下拉 | Why COOWIN、Resources | `<li class="item" data-wem-mode="dropdown">` |
+| 普通下拉 | Why WINSON、Resources | `<li class="item" data-wem-mode="dropdown">` |
 | 直达链接 | Contact Us | `<li class="item"><a class="direct" href="/contact/">Contact Us</a></li>` |
 
 凡是可展开的按钮，都用 `aria-controls` 指向受控面板或列表的 `id`。复制菜单时给新面板一个**页面内唯一的 ID**，再把按钮的 `aria-controls` 改成相同值。保留示例里的 `data-wem-trigger`、`data-wem-group` 和 `data-wem-back`，日常增改菜单可以直接编辑 HTML。
@@ -84,7 +83,7 @@
 
 ### 给普通下拉添加二级子菜单
 
-把下面的整个 `li` 加到上例面板的 `ul.links` 里，与 FAQs 和 Contact Us 并列。同一面板可以放多组，每组使用自己的 ID。当前演示中的 **Manufacture & Development** 和 **COOWIN Service** 就采用这套结构。
+把下面的整个 `li` 加到上例面板的 `ul.links` 里，与 FAQs 和 Contact Us 并列。同一面板可以放多组，每组使用自己的 ID。当前演示中的 **Manufacture & Development** 和 **WINSON Service** 就采用这套结构。
 
 ```html
 <li>
@@ -102,17 +101,17 @@
 
 ## 调整样式与接入站点
 
-常用参数集中在 `assets/demo.css`。
+常用参数集中在 `assets/wem-nav.css` 顶部的 `#wem-nav`。文件末尾的 `body.nav-demo` 样式仅供预览。
 
 | 变量 | 调整位置 |
 | --- | --- |
-| `--demo-page-width` | 页头、Products 面板和内容区的最大宽度 |
+| `--wem-nav-width` | 页头、顶部工具栏和 Products 面板的最大宽度 |
 | `--logo-width-desktop`、`--logo-width-mobile` | 桌面和手机的 Logo 宽度，高度按原比例计算 |
 | `--brand-color`、`--topbar-background` | 交互强调色与顶栏底色 |
 | `--wem-nav-panel-radius` | 桌面下拉面板底部圆角 |
 | `--wem-nav-dropdown-width`、`--wem-nav-mega-padding` | 带二级子菜单的下拉宽度与 Products 面板内边距 |
 
-1. 接入时复制 `index.html` 的导航结构和 `assets/`，保留 `<head>` 中的手机首屏防闪现脚本以及 `defer` 加载方式。
+1. 接入时复制 `index.html` 的导航结构和 `assets/`，在 `<head>` 中加载 `assets/wem-nav.css` 和带 `defer` 的 `assets/wem-nav.js`。手机端由 CSS 默认关闭导航。脚本禁用或加载失败时，`Browse menu` 链接可打开同一套静态目录。复制时保留 `#primary-navigation` 和与之对应的链接。接入现有页面时，可用站点自己的内容区替换演示页底部的 `main`。
 2. 将 `href="#"`、`#demo-content` 和 `example.com` 示例链接换成实际产品、页面或语言站点地址。语言列表当前包含英文、法语、西班牙语、葡萄牙语和阿拉伯语。切换站点时同步更新入口文案与所选项的 `aria-current`。
-3. 搜索从页头下沿展开。桌面输入区最大宽度由 `assets/demo.css` 中的 `--search-width` 控制，手机端使用输入框内的放大镜提交。展开时自动聚焦，点击关闭按钮、遮罩或按 Esc 可返回搜索入口。搜索示例通过 GET 提交 `s` 参数，静态演示可以检查提交路径。接入 WordPress 时把表单的 `action` 改为站点首页，其他后端可按接口修改地址和参数名。
-4. 如需修改 960 px 桌面断点，同步更新两个 CSS 文件里的媒体查询和 `wem-nav.js` 的 `matchMedia`。
+3. 搜索从页头下沿展开。桌面输入区最大宽度由 `assets/wem-nav.css` 中的 `--search-width` 控制，手机端使用输入框内的放大镜提交。展开时自动聚焦，点击关闭按钮、遮罩或按 Esc 可返回搜索入口。搜索示例通过 GET 提交 `s` 参数，静态演示可以检查提交路径。接入 WordPress 时把表单的 `action` 改为站点首页，其他后端可按接口修改地址和参数名。
+4. 如需修改 960 px 桌面断点，同步更新 `wem-nav.css` 的媒体查询和 `wem-nav.js` 的 `matchMedia`。

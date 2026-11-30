@@ -358,7 +358,17 @@
       fitDropdown();
     });
     window.addEventListener('scroll', updateOverlayTop, { passive: true });
+    // Keep the menu open if a visitor used the static link while the script was loading.
+    const openedThroughFallback = !desktop.matches && window.location.hash === '#' + navigation.id;
+    mobileOpen = openedThroughFallback;
     render();
     root.setAttribute('data-wem-ready', '');
+
+    if (openedThroughFallback) {
+      // Consume the static anchor so closing the drawer and refreshing starts closed.
+      window.history.replaceState(window.history.state, '', window.location.href.split('#')[0]);
+      menuButton.focus();
+      updateOverlayTop();
+    }
   }
 })();
