@@ -18,7 +18,7 @@
 
 /* Demo navigation configuration */
 #wem-nav {
-  --logo-width-desktop: 220px;
+  --logo-width-desktop: 180px;
   --logo-width-mobile: 132px;
   --wem-nav-width: 1400px;
   /* Theme */
