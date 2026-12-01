@@ -1,6 +1,12 @@
-# WEM Mega Menu
+# WEM Mega Menu · 右侧抽屉式
 
 `v1.0.2` · 基于原生 HTML、CSS 和 JavaScript 的响应式网站导航。支持产品超级菜单、普通下拉和直达链接。示例使用 MYLOGO 和 WINSON 菜单内容，包含语言切换与搜索入口。
+
+## 版本选择
+
+**新项目和后续 WordPress 插件优先用 html45**。
+
+`html44` 适合需要手机端右侧滑出、点按进入子菜单并逐级返回的项目。新项目可从页头折叠版开始，桌面和手机共用一份菜单 HTML，复制菜单项无需手写 ID。[查看 html45 · 页头折叠式](../html45/README.md)
 
 ## 本地预览
 
