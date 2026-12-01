@@ -1,6 +1,12 @@
-# WEM Mega Menu
+# WEM Mega Menu · 页头折叠式
 
 独立的响应式导航模板，使用原生 HTML、CSS 和 JavaScript。页头包含迷你导航、普通下拉和产品超级菜单。桌面与手机共用一份菜单 HTML，复制菜单项时无需手写 ID。
+
+## 版本选择
+
+**新项目和后续 WordPress 插件优先用 html45**。
+
+`html45` 的手机菜单在页头下方展开，子菜单在原位折叠。桌面和手机共用一份菜单 HTML，便于后续由 WordPress 输出菜单结构。需要手机端右侧滑出和逐级返回时，可选抽屉版。[查看 html44 · 右侧抽屉式](../html44/README.md)
 
 ## 本地预览
 
@@ -18,7 +24,7 @@
 | 设置 | 默认值 | 修改位置 |
 | --- | --- | --- |
 | 页头品牌色 | `#651e7c` | `body > header` 的 `--brand-color`。影响主菜单高亮、顶部按钮悬停、产品入口及搜索按钮与焦点 |
-| 页头最大宽度 | `1200px` | `body > header` 的 `--nav-width`，主导航和迷你导航共用 |
+| 页头最大宽度 | `1400px` | `body > header` 的 `--nav-width`，主导航和迷你导航共用 |
 | 桌面导航上下留白 | 各 `10px` | 桌面媒体查询内的 `--nav-block-padding`，普通下拉会随导航底边对齐 |
 | Logo 宽度 | 桌面 `180px`，手机 `132px` | `--logo-width`，手机值在 `width < 56rem` 的媒体查询中 |
 | 桌面断点 | `56rem` | 若要改，需同步更新 CSS 的两条宽度媒体查询和 JavaScript 的 `matchMedia` |
