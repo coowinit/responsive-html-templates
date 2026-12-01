@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WEM Mega Menu</title>
+  <style>
+    /* Demo page */
+    body {
+      margin: 0;
+      background: #f7f7f8;
+      font-family: system-ui, sans-serif;
+    }
+
+    body > header {
+      --nav-width: 1200px;
+      --brand-color: #651e7c;
+      --brand-tint: color-mix(in srgb, var(--brand-color) 7%, white);
+      background: white;
+      border-block-end: 1px solid #e4e4e7;
+    }
+
+    body > main { min-block-size: 100vh; }
+
+    /* Navigation */
+    .wem-nav {
+      --logo-width: 180px;
+      --nav-ink: #25262b;
+      --nav-line: #e4e4e7;
+      --nav-surface: white;
+      --nav-shadow: 0 12px 32px rgb(18 20 29 / 10%);
+
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+      box-sizing: border-box;
+      max-inline-size: var(--nav-width, 1400px);
+      margin-inline: auto;
+      padding: .75rem 1rem;
+      color: var(--nav-ink);
+      line-height: 1.45;
+    }
+
+    .wem-nav [hidden] { display: none !important; }
+    .wem-nav ul { margin: 0; padding: 0; list-style: none; }
+
+    .wem-nav :is(a, summary, button) {
+      padding: .65rem .75rem;
+      border-radius: .3rem;
+      color: inherit;
+      overflow-wrap: anywhere;
+    }
+
+    .wem-nav a { display: block; text-decoration: none; }
+    .wem-nav .brand { padding: 0; max-inline-size: 65%; }
+
+    .wem-nav .brand img {
+      display: block;
+      inline-size: var(--logo-width);
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    @media (width < 56rem) {
+      .wem-nav {
+        --logo-width: 132px;
+      }
+    }
+
+    .wem-nav > button {
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      padding: 0;
+      border: 0 solid var(--nav-line);
+      background: var(--nav-surface);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .wem-nav > button[aria-expanded="false"] .close-icon,
+    .wem-nav > button[aria-expanded="true"] .menu-icon { display: none; }
+
+    .wem-nav summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .wem-nav summary::-webkit-details-marker { display: none; }
+
+    /* 箭头指示器 */
+    .wem-nav summary::after {
+      content: "";
+      flex: none;
+      inline-size: .42rem;
+      block-size: .42rem;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-.12rem) rotate(45deg);
+      transition: transform .2s ease;
+    }
+
+    .wem-nav details[open] > summary::after {
+      transform: translateY(.12rem) rotate(225deg);
+    }
+
+    .wem-nav :is(a:not(.brand), summary, button):hover,
+    .wem-nav details[open] > summary { background: var(--brand-tint); color:var(--brand-color); }
+
+    .wem-nav :is(a, summary, button):focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+
+    /* 移动端：纵向列表 + 内部滚动 */
+    .wem-nav > ul {
+      flex-basis: 100%;
+      max-block-size: 70vh;
+      max-block-size: 70dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .wem-nav > ul > li + li { border-block-start: 1px solid var(--nav-line); }
+    .wem-nav details > ul { padding-inline-start: .65rem; }
+    /* Product categories and direct links */
+    .wem-nav [data-mega] > div { padding: .5rem; }
+
+    .wem-nav [data-mega] :is(h2, .product-links a) {
+      display: flex;
+      align-items: center;
+      gap: .625rem;
+      margin: 0;
+      padding: .625rem .5rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .wem-nav [data-mega] img { flex: none; }
+    .wem-nav [data-mega] section a { padding-inline-start: 2.375rem; }
+    .wem-nav .all-products { color: var(--brand-color); font-weight: 650; }
+    .wem-nav .all-products span { display: inline-block; margin-inline-start: .25rem; }
+    .wem-nav .all-products span:dir(rtl) { transform: scaleX(-1); }
+
+    .wem-nav [data-mega] section + *,
+    .wem-nav .product-links li + li { border-block-start: 0 solid var(--nav-line); }
+
+    /* 桌面端 */
+    @media (min-width: 56rem) {
+      .wem-nav {
+        --nav-block-padding: 10px;
+        padding-block: var(--nav-block-padding);
+      }
+
+      .wem-nav > ul {
+        display: flex;
+        flex-basis: auto;
+        flex-wrap: wrap;
+        align-self: stretch;
+        gap: .25rem;
+        /* Extend dropdown anchors through the header's vertical padding. */
+        margin-block: calc(-1 * var(--nav-block-padding));
+        max-block-size: none;
+        overflow: visible;
+      }
+
+      .wem-nav > ul > li { display: flex; }
+      .wem-nav > ul > li + li { border: 0; }
+
+      .wem-nav > ul > li > a { align-self: center; }
+      .wem-nav > ul > li > details { display: flex; align-items: center; }
+
+      .wem-nav > ul > li > a,
+      .wem-nav > ul > li > details > summary {
+        margin-block: var(--nav-block-padding);
+        padding-block: 0.6rem;
+      }
+
+      /* 普通下拉相对定位 */
+      .wem-nav > ul > li > details:not([data-mega]) { position: relative; }
+
+      /* Desktop panels */
+      .wem-nav > ul > li > details > :is(div, ul) {
+        position: absolute;
+        inset-block-start: 100%;
+        padding: .75rem;
+        max-block-size: 70vh;
+        max-block-size: 70dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--nav-surface);
+        border: 1px solid var(--nav-line);
+        border-radius: 0 0 10px 10px;
+        box-shadow: var(--nav-shadow);
+      }
+
+      /* 普通下拉宽度与对齐 */
+      .wem-nav > ul > li > details > ul {
+        inset-inline-end: 0;
+        inline-size: 17rem;
+      }
+
+      /* Mega 菜单拉满导航宽度 */
+      .wem-nav [data-mega] > div {
+        inset-inline: 0;
+      }
+
+      .wem-nav [data-mega][open] > div {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+        padding: 1.25rem .75rem;
+      }
+
+      .wem-nav [data-mega] > div > * {
+        min-inline-size: 0;
+        padding-inline: .75rem;
+      }
+
+      .wem-nav [data-mega] section + * {
+        border-block-start: 0;
+        border-inline-start: 1px solid var(--nav-line);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wem-nav summary::after { transition: none; }
+    }
+    /* Mini navigation */
+    .wem-mini {
+      --mini-bg: #f6f6f6;
+      --mini-surface: #fff;
+      --mini-ink: #333333;
+      --mini-border: #ebebeb;
+      position: relative;
+      z-index: 2;
+      background: var(--mini-bg);
+      color: var(--mini-ink);
+      border-block-end: 1px solid var(--mini-border);
+      font: 600 .875rem/1.4 system-ui, sans-serif;
+    }
+
+    .wem-mini > .mini-inner {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      max-inline-size: var(--nav-width, 1400px);
+      margin-inline: auto;
+      padding: .25rem 1rem;
+    }
+
+    .wem-mini details { position: relative; min-inline-size: 0; }
+    .wem-mini summary {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      min-block-size: 1.875rem;
+      padding-inline: .625rem;
+      border: 1px solid var(--mini-border);
+      border-radius: .3rem;
+      background: var(--mini-surface);
+      list-style: none;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+
+    .wem-mini summary::-webkit-details-marker { display: none; }
+    .wem-mini summary svg { flex: none; }
+    .wem-mini .mini-language summary::after {
+      content: "";
+      flex: none;
+      inline-size: .375rem;
+      block-size: .375rem;
+      border: solid currentColor;
+      border-width: 0 1px 1px 0;
+      transform: translateY(-.1rem) rotate(45deg);
+    }
+
+    .wem-mini .mini-language[open] summary::after {
+      transform: translateY(.1rem) rotate(225deg);
+    }
+
+    .wem-mini :is(ul, form) {
+      position: absolute;
+      inset-block-start: calc(100% + .25rem);
+      box-sizing: border-box;
+      margin: 0;
+      padding: .375rem;
+      border: 1px solid var(--mini-border);
+      border-radius: 0;
+      background: var(--mini-surface);
+      box-shadow: 0 10px 24px rgb(0 0 0 / 10%);
+    }
+
+    .wem-mini ul { inset-inline-start: 0; inline-size: 10rem; list-style: none; }
+    .wem-mini a {
+      display: block;
+      padding: .5rem .625rem;
+      border-radius: .3rem;
+      color: inherit;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .wem-mini a:hover,
+    .wem-mini a[aria-current] { background: var(--mini-bg); }
+
+    .wem-mini summary:focus-visible {
+      color: var(--brand-color);
+      background: var(--brand-tint);
+    }
+
+    @media (hover: hover) {
+      .wem-mini summary:hover {
+        color: var(--brand-color);
+        background: var(--brand-tint);
+      }
+    }
+
+    .wem-mini .mini-search {
+      --search-line: color-mix(in srgb, var(--brand-color) 55%, white);
+      --search-button-hover: color-mix(in srgb, var(--brand-color) 86%, black);
+    }
+
+    .wem-mini .mini-search > summary,
+    .wem-mini .mini-search > form { border-radius: .3rem; }
+
+    .mini-search > form {
+      inset-inline-end: 0;
+      inline-size: min(24rem, calc(100vw - 2rem));
+      padding: .5rem;
+      box-shadow: 0 8px 20px rgb(0 0 0 / 8%);
+    }
+
+    .mini-search form > div { display: flex; gap: .375rem; }
+
+    .mini-search :is(input, button) {
+      min-block-size: 2.75rem;
+      box-sizing: border-box;
+      border: 1px solid transparent;
+      border-radius: .3rem;
+      padding: .5rem .75rem;
+      font: inherit;
+    }
+
+    .mini-search input {
+      appearance: none;
+      flex: 1;
+      min-inline-size: 0;
+      border-color: var(--search-line);
+      color: var(--mini-ink);
+      background: var(--mini-surface);
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .mini-search input::placeholder { color: #68636b; opacity: 1; }
+
+    .mini-search input:focus {
+      border-color: var(--brand-color);
+      outline: 1px solid var(--brand-color);
+      outline-offset: -1px;
+      background: #fcfafc;
+    }
+
+    .mini-search button {
+      background: var(--brand-color);
+      color: var(--mini-surface);
+      cursor: pointer;
+    }
+
+    .mini-search button:hover { background: var(--search-button-hover); }
+
+    .wem-mini :is(summary, a, button):focus-visible {
+      outline: 2px solid var(--mini-ink);
+      outline-offset: 1px;
+    }
+
+    .mini-search :is(summary, button):focus-visible {
+      outline: 1px solid var(--brand-color);
+    }
+
+    @media (pointer: coarse) {
+      .wem-mini a { padding-block: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wem-mini">
+      <div class="mini-inner">
+        <details class="mini-language">
+          <summary aria-label="Site language: English">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
+            </svg>
+            English
+          </summary>
+          <ul aria-label="Site languages">
+            <li><a href="#" lang="en" hreflang="en" aria-current="true">English</a></li>
+            <li><a href="#" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="#" lang="es" hreflang="es">Español</a></li>
+            <li><a href="#" lang="pt" hreflang="pt">Português</a></li>
+            <li><a href="#" lang="ar" hreflang="ar"><bdi dir="rtl">العربية</bdi></a></li>
+          </ul>
+        </details>
+
+        <details class="mini-search">
+          <summary>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+            </svg>
+            Search
+          </summary>
+          <form role="search" action="index.html" method="get">
+            <div>
+              <input type="search" name="s" placeholder="Search this site" aria-label="Search this site" required>
+              <button type="submit">Search</button>
+            </div>
+          </form>
+        </details>
+      </div>
+    </div>
+
+    <nav class="wem-nav" aria-label="Main navigation">
+      <a class="brand" href="#">
+        <img src="assets/logo.svg" alt="MYLOGO home" width="182" height="50">
+      </a>
+
+      <button type="button" aria-label="Menu" aria-expanded="false" hidden>
+        <img class="menu-icon" src="assets/icon-menu.svg" alt="" width="18" height="14">
+        <img class="close-icon" src="assets/icon-close-black.svg" alt="" width="14" height="14">
+      </button>
+
+      <ul>
+        <li>
+          <details>
+            <summary>Why WINSON</summary>
+            <ul>
+              <li>
+                <details>
+                  <summary>Manufacture & Development</summary>
+                  <ul>
+                    <li><a href="#">Factory</a></li>
+                    <li><a href="#">Quality Control</a></li>
+                    <li><a href="#">R&D Center</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>WINSON Service</summary>
+                  <ul>
+                    <li><a href="#">Senior Consultant</a></li>
+                    <li><a href="#">Design & Customization</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li><a href="#">WINSON Story</a></li>
+              <li><a href="#">Why WINSON</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details data-mega>
+            <summary>Products</summary>
+            <div>
+              <section>
+                <h2><img src="assets/decking.svg" alt="" width="20" height="20"> Decking</h2>
+                <ul>
+                  <li><a href="#">Composite Decking</a></li>
+                  <li><a href="#">QuadCap™ Decking</a></li>
+                  <li><a class="all-products" href="#">All Decking <span aria-hidden="true">→</span></a></li>
+                </ul>
+              </section>
+              <section>
+                <h2><img src="assets/cladding.svg" alt="" width="20" height="20"> Cladding</h2>
+                <ul>
+                  <li><a href="#">Composite Cladding</a></li>
+                  <li><a href="#">ASA Cladding</a></li>
+                  <li><a class="all-products" href="#">All Cladding <span aria-hidden="true">→</span></a></li>
+                </ul>
+              </section>
+              <section>
+                <h2><img src="assets/fencing.svg" alt="" width="20" height="20"> Fencing</h2>
+                <ul>
+                  <li><a href="#">Composite Fence</a></li>
+                  <li><a href="#">Fence Gate</a></li>
+                  <li><a class="all-products" href="#">All Fencing <span aria-hidden="true">→</span></a></li>
+                </ul>
+              </section>
+              <ul class="product-links">
+                <li><a href="#"><img src="assets/timber-tube.svg" alt="" width="20" height="20"> Timber Tube</a></li>
+                <li><a href="#"><img src="assets/other-product.svg" alt="" width="20" height="20"> Other Product</a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li><a href="#">Free Samples</a></li>
+        <li>
+          <details>
+            <summary>Resources</summary>
+            <ul>
+              <li><a href="#">News</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Art Color Surface</a></li>
+              <li><a href="#">Download</a></li>
+              <li><a href="#">Panoramic Images</a></li>
+              <li><a href="#">FAQs</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main></main>
+
+  <script>
+    (() => {
+      // Utility panels also work as native disclosures when JavaScript is disabled.
+      for (const mini of document.querySelectorAll('.wem-mini')) {
+        const panels = [...mini.querySelectorAll('details')];
+
+        for (const panel of panels) {
+          const trigger = panel.querySelector('summary');
+
+          trigger.addEventListener('click', event => {
+            event.preventDefault();
+            const opening = !panel.open;
+            for (const other of panels) other.open = other === panel && opening;
+            if (opening) panel.querySelector('input')?.focus({ preventScroll: true });
+          });
+
+          panel.addEventListener('focusout', event => {
+            if (event.relatedTarget && !panel.contains(event.relatedTarget)) panel.open = false;
+          });
+
+          panel.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || !panel.open) return;
+            trigger.focus({ preventScroll: true });
+            panel.open = false;
+            event.preventDefault();
+          });
+        }
+
+        document.addEventListener('click', event => {
+          for (const panel of panels) {
+            if (!panel.contains(event.target)) panel.open = false;
+          }
+        });
+      }
+
+      // 可配置延迟（单位：ms）
+      const HOVER_OPEN_DELAY = 120;   // 嵌套菜单打开前等待，减少误触
+      const HOVER_CLOSE_DELAY = 220;  // 顶层菜单离开后延迟关闭
+
+      const desktop = matchMedia('(min-width: 56rem)');
+
+      for (const nav of document.querySelectorAll('.wem-nav')) {
+        const button = nav.querySelector(':scope > button');
+        const list = nav.querySelector(':scope > ul');
+        if (!button || !list) continue;
+
+        const topMenus = list.querySelectorAll(':scope > li > details');
+        const hovered = new WeakSet();   // 记录通过 hover 打开的菜单
+        const timers = new WeakMap();    // 每个菜单的延迟定时器
+        let pointerType = '';
+
+        nav.addEventListener('pointerdown', event => {
+          pointerType = event.pointerType;
+        });
+
+        /** 取消指定菜单的延迟定时器 */
+        function cancel(menu) {
+          clearTimeout(timers.get(menu));
+          timers.delete(menu);
+        }
+
+        /** 关闭菜单及其所有嵌套 details */
+        function close(menu) {
+          for (const item of [menu, ...menu.querySelectorAll('details')]) {
+            cancel(item);
+            hovered.delete(item);
+            item.open = false;
+          }
+        }
+
+        /**
+         * 打开菜单，并关闭同级其他已打开菜单
+         * @param {HTMLDetailsElement} menu
+         * @param {boolean} byHover 是否由 hover 触发
+         */
+        function open(menu, byHover = false) {
+          const siblings = [...menu.closest('ul').querySelectorAll(':scope > li > details[open]')]
+            .filter(item => item !== menu);
+
+          // 如果同级已有键盘焦点的菜单，则不抢占（保护键盘用户）
+          if (byHover && siblings.some(item => item.querySelector(':focus-visible'))) {
+            return;
+          }
+
+          for (const sibling of siblings) close(sibling);
+          menu.open = true;
+          if (byHover) hovered.add(menu);
+        }
+
+        /** 控制移动端菜单显示/隐藏，并同步 aria-expanded */
+        function showMobileMenu(show) {
+          const isMobile = !desktop.matches;
+          list.hidden = isMobile && !show;
+          button.setAttribute('aria-expanded', String(show));
+        }
+
+        /** 关闭所有菜单并恢复焦点 */
+        function dismiss() {
+          const focus = document.activeElement;
+          let restore;
+
+          if (list.contains(focus)) {
+            const menu = focus.closest('.wem-nav > ul > li > details[open]');
+            restore = desktop.matches
+              ? menu?.querySelector(':scope > summary')
+              : button;
+          }
+
+          for (const menu of topMenus) close(menu);
+          showMobileMenu(false);
+          restore?.focus({ preventScroll: true });
+        }
+
+        /** 断点切换时重置布局与状态 */
+        function resetLayout() {
+          const focus = document.activeElement;
+          button.hidden = desktop.matches;
+          dismiss();
+
+          // 从移动端切到桌面时，如果焦点在按钮上，移到第一个可聚焦项
+          if (desktop.matches && focus === button) {
+            list.querySelector('summary, a')?.focus({ preventScroll: true });
+          }
+        }
+
+        // 移动端 Menu 按钮点击
+        button.addEventListener('click', () => {
+          if (list.hidden) showMobileMenu(true);
+          else dismiss();
+        });
+
+        // 为所有 details 绑定交互
+        for (const menu of list.querySelectorAll('details')) {
+          const summary = menu.querySelector(':scope > summary');
+          if (!summary) continue;
+
+          const topLevel = menu.parentElement.parentElement === list;
+
+          // Require pointer movement before opening a nested accordion item.
+          summary.addEventListener(topLevel ? 'pointerenter' : 'pointermove', event => {
+            if (!desktop.matches || event.pointerType !== 'mouse') return;
+
+            if (topLevel) {
+              cancel(menu);
+              if (!menu.open) open(menu, true);
+            } else if (!menu.open && !timers.has(menu)) {
+              timers.set(menu, setTimeout(() => {
+                cancel(menu);
+                open(menu, true);
+              }, HOVER_OPEN_DELAY));
+            }
+          });
+
+          // 顶层菜单：鼠标进入面板本身时取消关闭定时器
+          if (topLevel) {
+            menu.addEventListener('pointerenter', event => {
+              if (event.pointerType === 'mouse') cancel(menu);
+            });
+          }
+
+          // 鼠标离开：顶层延迟关闭，嵌套立即取消打开定时器
+          (topLevel ? menu : summary).addEventListener('pointerleave', event => {
+            if (event.pointerType !== 'mouse') return;
+            cancel(menu);
+
+            if (topLevel && hovered.has(menu)) {
+              timers.set(menu, setTimeout(() => {
+                cancel(menu);
+                // 如果面板内仍有焦点，则不关闭
+                if (!menu.querySelector(':focus-visible')) close(menu);
+              }, HOVER_CLOSE_DELAY));
+            }
+          });
+
+          // 点击 summary：切换打开/关闭
+          // 若当前是 hover 打开状态，第一次点击只“锁定”为打开，不关闭
+          summary.addEventListener('click', event => {
+            event.preventDefault();
+            cancel(menu);
+
+            const isMouse = event.detail > 0 && (event.pointerType || pointerType) === 'mouse';
+
+            if (isMouse && hovered.has(menu)) {
+              // 把 hover 状态转为“粘性”打开
+              hovered.delete(menu);
+            } else if (menu.open) {
+              close(menu);
+            } else {
+              open(menu);
+            }
+          });
+        }
+
+        // 点击导航外部或链接时关闭
+        document.addEventListener('click', event => {
+          if (event.defaultPrevented || event.ctrlKey || event.metaKey ||
+              event.shiftKey || event.altKey) return;
+          if (!nav.contains(event.target) || event.target.closest('a[href]')) {
+            dismiss();
+          }
+        });
+
+        // Escape 键关闭
+        document.addEventListener('keydown', event => {
+          if (event.key !== 'Escape' || event.defaultPrevented) return;
+
+          // 焦点在导航外时，仅关闭由 hover 打开的菜单
+          if (!nav.contains(event.target)) {
+            for (const menu of topMenus) {
+              if (hovered.has(menu)) close(menu);
+            }
+            return;
+          }
+
+          const menu = event.target.closest('details[open]');
+
+          if (menu && list.contains(menu)) {
+            close(menu);
+            menu.querySelector(':scope > summary')?.focus({ preventScroll: true });
+          } else if ((!desktop.matches && !list.hidden) ||
+                     list.querySelector('details[open]')) {
+            dismiss();
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+        });
+
+        // 焦点离开导航时关闭
+        nav.addEventListener('focusout', event => {
+          if (event.relatedTarget && !nav.contains(event.relatedTarget)) {
+            dismiss();
+          }
+        });
+
+        // 断点变化时重置
+        desktop.addEventListener('change', resetLayout);
+        resetLayout();
+      }
+    })();
+  </script>
+</body>
+</html>
