@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="contact-page">
+    <section class="contact-info" aria-labelledby="contact-title">
+      <p class="contact-label">Contact us</p>
+      <h1 id="contact-title">Need support?<br class="contact-title-break"> Contact our team!</h1>
+      <p class="contact-intro">Have a question about our products or services? Get in touch and let us know how we can help.</p>
+
+      <!-- Replace these sample details with your own. -->
+      <address class="contact-details">
+        <ul>
+          <li>
+            <span class="contact-icon contact-icon--pin" aria-hidden="true"></span>
+            <span>1234 West Court Street, Chicago, IL 60616</span>
+          </li>
+          <li>
+            <span class="contact-icon contact-icon--phone" aria-hidden="true"></span>
+            <a class="contact-phone" href="tel:+13125551111">+1 312 555 1111</a>
+          </li>
+          <li>
+            <span class="contact-icon contact-icon--email" aria-hidden="true"></span>
+            <a href="mailto:info@example.com">info@example.com</a>
+          </li>
+        </ul>
+      </address>
+    </section>
+
+    <form class="contact-form" id="contact-form" aria-label="Send us a message">
+      <div class="contact-form-row">
+        <div class="contact-field">
+          <label for="name">Name <span class="contact-required" aria-hidden="true">*</span></label>
+          <input id="name" name="name" autocomplete="name" placeholder="Enter your name" aria-describedby="name-error" required>
+          <p class="contact-error" id="name-error" hidden></p>
+        </div>
+        <div class="contact-field">
+          <label for="email">Email <span class="contact-required" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" aria-describedby="email-error" required>
+          <p class="contact-error" id="email-error" hidden></p>
+        </div>
+      </div>
+
+      <div class="contact-field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your number">
+      </div>
+
+      <div class="contact-field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Enter your message"></textarea>
+      </div>
+
+      <div>
+        <label class="contact-consent">
+          <input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="consent-error" required>
+          <span>I agree that my submitted data may be collected and stored.</span>
+        </label>
+        <p class="contact-error contact-consent-error" id="consent-error" hidden></p>
+      </div>
+
+      <button class="contact-submit" type="submit" disabled>Send message</button>
+      <p class="contact-status" id="contact-status" role="status"></p>
+    </form>
+  </main>
+
+  <script>
+    const contactForm = document.querySelector('#contact-form');
+    const contactStatus = document.querySelector('#contact-status');
+    const requiredFields = Array.from(contactForm.querySelectorAll('[required]'));
+    const requiredMessages = {
+      name: 'Enter your name.',
+      email: 'Enter your email address.',
+      consent: 'Select the checkbox to continue.',
+    };
+
+    function validateField(field) {
+      let message = '';
+
+      if (field.validity.valueMissing || (field.name === 'name' && !field.value.trim())) {
+        message = requiredMessages[field.name];
+      } else if (field.validity.typeMismatch) {
+        message = 'Enter a valid email address, such as name@example.com.';
+      }
+
+      const error = document.getElementById(field.getAttribute('aria-describedby'));
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) {
+        field.setAttribute('aria-invalid', 'true');
+      } else {
+        field.removeAttribute('aria-invalid');
+      }
+      return !message;
+    }
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      contactStatus.textContent = '';
+
+      const invalidFields = requiredFields.filter((field) => !validateField(field));
+      if (invalidFields.length) {
+        contactStatus.textContent = 'Check the highlighted fields and try again.';
+        invalidFields[0].focus();
+        return;
+      }
+
+      // Connect your form handler here when using this template on a live site.
+      contactStatus.textContent = 'Preview mode. Your message has not been sent.';
+    });
+
+    contactForm.addEventListener('input', (event) => {
+      contactStatus.textContent = '';
+      if (event.target.getAttribute('aria-invalid') === 'true') {
+        validateField(event.target);
+      }
+    });
+
+    contactForm.noValidate = true;
+    contactForm.querySelector('button').disabled = false;
+  </script>
+</body>
+</html>
