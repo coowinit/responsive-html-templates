@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新日志</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="changelog.js"></script>
+</head>
+<body>
+  <main class="changelog">
+    <header class="page-header">
+      <h1>更新日志</h1>
+      <button class="button button-primary" id="add-release" type="button">新增版本</button>
+    </header>
+
+    <p id="storage-notice" class="storage-notice" hidden></p>
+    <p id="page-status" class="page-status" role="status"></p>
+    <div id="release-list"></div>
+    <noscript><p>启用 JavaScript 后即可查看和编辑更新日志。</p></noscript>
+  </main>
+
+  <dialog class="editor" id="release-editor" aria-labelledby="editor-title">
+    <form id="release-form">
+      <div class="editor-header">
+        <h2 id="editor-title">新增版本</h2>
+        <button class="button" id="close-editor" type="button">关闭</button>
+      </div>
+
+      <div class="editor-grid">
+        <label>
+          发布日期
+          <input name="date" type="date" required autofocus>
+        </label>
+        <label>
+          版本号
+          <input name="version" type="text" placeholder="例如 2026.12.4-1" required maxlength="60">
+        </label>
+      </div>
+
+      <label>
+        本期亮点
+        <textarea name="highlights" rows="3" placeholder="可留空，每行填写一条"></textarea>
+      </label>
+
+      <fieldset class="editor-changes">
+        <legend>变更明细</legend>
+        <div id="change-fields"></div>
+        <button class="button" id="add-change" type="button">添加变更</button>
+      </fieldset>
+
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="editor-actions">
+        <button class="button" id="cancel-editor" type="button">取消</button>
+        <button class="button button-primary" type="submit">保存版本</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="day-template">
+    <section class="release-day">
+      <time class="release-date"></time>
+      <div class="release-versions"></div>
+    </section>
+  </template>
+
+  <template id="release-template">
+    <article class="release">
+      <header class="release-toolbar">
+        <h2></h2>
+        <div class="release-actions">
+          <button class="button button-small" data-action="edit" type="button">编辑</button>
+          <button class="button button-small button-danger" data-action="delete" type="button">删除</button>
+        </div>
+      </header>
+      <section class="highlights">
+        <h3>本期亮点</h3>
+        <ol></ol>
+      </section>
+      <ul class="changes" role="list"></ul>
+    </article>
+  </template>
+
+  <template id="change-template">
+    <li class="change">
+      <div class="change-heading">
+        <span class="change-type"></span>
+        <h3></h3>
+      </div>
+      <p></p>
+    </li>
+  </template>
+
+  <template id="change-field-template">
+    <div class="change-field">
+      <div class="editor-grid change-field-grid">
+        <label>
+          类型
+          <select name="type">
+            <option value="added">新增</option>
+            <option value="improved">优化</option>
+            <option value="fixed">修复</option>
+          </select>
+        </label>
+        <label>
+          标题
+          <input name="title" type="text" required maxlength="120">
+        </label>
+        <button class="button button-small button-danger remove-change" type="button">移除</button>
+      </div>
+      <label>
+        说明
+        <textarea name="description" rows="2" required></textarea>
+      </label>
+    </div>
+  </template>
+</body>
+</html>
