@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>访客评价 · 瀑布流示例</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="reviews.js"></script>
+</head>
+<body>
+  <main class="reviews">
+    <header class="page-header">
+      <h1>访客评价</h1>
+      <p>观景公园 · 示例数据</p>
+    </header>
+
+    <div class="review-grid" id="review-grid">
+      <div class="review-slot">
+        <section class="review-card review-summary" aria-labelledby="summary-title">
+          <div class="review-heading">
+            <span class="avatar summary-avatar" aria-hidden="true">✦</span>
+            <div>
+              <h2 id="summary-title">评价摘要</h2>
+              <p class="review-meta">根据本页示例评价整理</p>
+            </div>
+          </div>
+          <ul class="summary-list">
+            <li>观景台视野开阔，傍晚适合拍摄城市天际线。</li>
+            <li>步道路段难度不同，主路沿途有休息点。</li>
+            <li>展馆适合家庭参观，周末停车区较拥挤。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="review-pagination">
+      <button class="control load-more" id="load-more" type="button" hidden>加载更多评价</button>
+      <p class="review-status" id="review-status" role="status"></p>
+    </div>
+    <noscript><p>启用 JavaScript 后即可查看评价列表和图片。</p></noscript>
+  </main>
+
+  <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-title">
+    <div class="gallery-view">
+      <header class="gallery-header">
+        <h2 id="gallery-title">评价图片</h2>
+        <button class="control gallery-close" id="gallery-close" type="button" autofocus>关闭</button>
+      </header>
+      <img class="gallery-image" id="gallery-image" width="640" height="640" alt="">
+      <footer class="gallery-footer">
+        <button class="control" id="gallery-prev" type="button">上一张</button>
+        <p class="gallery-count" id="gallery-count" role="status"></p>
+        <button class="control" id="gallery-next" type="button">下一张</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <template id="review-template">
+    <div class="review-slot">
+      <article class="review-card">
+        <header class="review-heading">
+          <span class="avatar" aria-hidden="true"></span>
+          <div class="review-author">
+            <h2></h2>
+            <time class="review-meta"></time>
+          </div>
+        </header>
+        <div class="review-stars" role="img"></div>
+        <p class="review-text"></p>
+        <button class="read-more" type="button" hidden>展开全文</button>
+        <div class="review-photos" hidden></div>
+      </article>
+    </div>
+  </template>
+
+  <template id="photo-template">
+    <button class="review-photo" type="button">
+      <img width="640" height="640" alt="" loading="lazy" decoding="async">
+    </button>
+  </template>
+</body>
+</html>
