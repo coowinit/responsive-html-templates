@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   How to Build a Maintainable WordPress Website
+  </title>
+  <link href="assets/css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <section aria-label="Blog article" class="blog-single-section">
+   <div class="wrap">
+    <div class="layout">
+     <article class="article">
+      <header class="article-header">
+       <div class="cover">
+        <img alt="Article cover placeholder" fetchpriority="high" height="675" src="assets/img/cover.png" width="1200"/>
+       </div>
+       <div class="meta">
+        <span>
+         <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+          <circle cx="12" cy="7" r="4">
+          </circle>
+          <path d="M4 21v-2a8 8 0 0 1 16 0v2">
+          </path>
+         </svg>
+         By: Admin
+        </span>
+        <time datetime="2026-07-15">
+         <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+          <rect height="16" rx="2" width="18" x="3" y="5">
+          </rect>
+          <path d="M16 3v4M8 3v4M3 10h18">
+          </path>
+         </svg>
+         July 15, 2026
+        </time>
+        <span>
+         <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+          <path d="M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4Z">
+          </path>
+         </svg>
+         4 Comments
+        </span>
+       </div>
+       <h1>
+        How to Build a Maintainable WordPress Website
+       </h1>
+      </header>
+      <div class="content">
+       <p>
+        A maintainable WordPress website starts with a clear separation of content, presentation and functionality. This guide introduces a practical workflow for building a classic theme without adding unnecessary dependencies.
+       </p>
+       <p>
+        Before writing code, identify the site's
+        <strong>
+         content types
+        </strong>
+        , navigation and reusable components. Keep business logic in plugins and use the theme for presentation. See the
+        <a href="https://developer.wordpress.org/themes/">
+         WordPress Theme Handbook
+        </a>
+        for further reading.
+       </p>
+       <blockquote>
+        <p>
+         Keep the content portable, the theme predictable and the implementation easy to maintain.
+        </p>
+        <cite>
+         — Development principle
+        </cite>
+       </blockquote>
+       <h2>
+        1. Plan the theme architecture
+       </h2>
+       <p>
+        Start with a small set of templates and expand only when the website requires it.
+       </p>
+       <div class="gallery">
+        <figure>
+         <img alt="Theme architecture placeholder" height="540" loading="lazy" src="assets/img/01.png" width="960"/>
+         <figcaption>
+          Figure 1. Theme architecture
+         </figcaption>
+        </figure>
+        <figure>
+         <img alt="Template layout placeholder" height="540" loading="lazy" src="assets/img/02.png" width="960"/>
+         <figcaption>
+          Figure 2. Template layout
+         </figcaption>
+        </figure>
+       </div>
+       <h3>
+        1.1 Separate templates and assets
+       </h3>
+       <p>
+        Use
+        <code>
+         single.php
+        </code>
+        for individual posts and
+        <code>
+         functions.php
+        </code>
+        for theme setup and hooks.
+       </p>
+       <h4>
+        Template responsibilities
+       </h4>
+       <p>
+        Keep the header, footer and reusable template parts separate.
+       </p>
+       <h5>
+        Asset organization
+       </h5>
+       <p>
+        Group CSS and images in an assets directory rather than placing everything in the theme root.
+       </p>
+       <h6>
+        Naming conventions
+       </h6>
+       <p>
+        Choose short, descriptive filenames and consistent class names.
+       </p>
+       <h2>
+        2. Implement the essential templates
+       </h2>
+       <p>
+        The following example shows the main post loop in a classic theme.
+       </p>
+       <pre><code class="language-php">&lt;?php
+while ( have_posts() ) :
+    the_post();
+    ?&gt;
+    &lt;article&gt;
+        &lt;h1&gt;&lt;?php the_title(); ?&gt;&lt;/h1&gt;
+        &lt;div class="content"&gt;
+            &lt;?php the_content(); ?&gt;
+        &lt;/div&gt;
+    &lt;/article&gt;
+    &lt;?php
+endwhile;
+?&gt;</code></pre>
+       <h3>
+        2.1 Structure the markup
+       </h3>
+       <div>
+        <p>
+         A plain
+         <code>
+          &lt;div&gt;
+         </code>
+         can group content, while semantic elements describe its purpose. Use
+         <em>
+          meaningful headings
+         </em>
+         rather than selecting headings based only on font size.
+        </p>
+        <p>
+         For example, use the following HTML structure:
+        </p>
+       </div>
+       <pre><code class="language-html">&lt;section class="blog-single-section"&gt;
+    &lt;article&gt;
+        &lt;h1&gt;Article title&lt;/h1&gt;
+        &lt;p&gt;Article content&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+       <h3>
+        2.2 Load styles correctly
+       </h3>
+       <p>
+        Register assets using
+        <code>
+         wp_enqueue_style()
+        </code>
+        and avoid adding framework dependencies unless needed.
+       </p>
+       <pre><code class="language-css">.blog-single-section .content {
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}</code></pre>
+       <h2>
+        3. Understand common theme files
+       </h2>
+       <div aria-label="Theme file reference" class="table-wrap" role="region" tabindex="0">
+        <table>
+         <caption>
+          Common classic theme files
+         </caption>
+         <thead>
+          <tr>
+           <th scope="col">
+            File
+           </th>
+           <th scope="col">
+            Purpose
+           </th>
+           <th scope="col">
+            Usage
+           </th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td>
+            <code>
+             style.css
+            </code>
+           </td>
+           <td>
+            Theme metadata and styles
+           </td>
+           <td>
+            Theme registration
+           </td>
+          </tr>
+          <tr>
+           <td>
+            <code>
+             index.php
+            </code>
+           </td>
+           <td>
+            Fallback template
+           </td>
+           <td>
+            Default rendering
+           </td>
+          </tr>
+          <tr>
+           <td>
+            <code>
+             single.php
+            </code>
+           </td>
+           <td>
+            Single post template
+           </td>
+           <td>
+            Blog details
+           </td>
+          </tr>
+          <tr>
+           <td>
+            <code>
+             functions.php
+            </code>
+           </td>
+           <td>
+            Theme setup
+           </td>
+           <td>
+            Hooks and assets
+           </td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+       <h2>
+        4. Test before deployment
+       </h2>
+       <figure class="wp-block-image wide-image">
+        <img alt="Responsive testing placeholder" height="540" loading="lazy" src="assets/img/03.png" width="960"/>
+        <figcaption>
+         Figure 3. Responsive layout testing
+        </figcaption>
+       </figure>
+       <h3>
+        Development checklist
+       </h3>
+       <ul>
+        <li>
+         Check heading hierarchy and keyboard navigation.
+        </li>
+        <li>
+         Test responsive layouts:
+         <ul>
+          <li>
+           Desktop and tablet widths.
+          </li>
+          <li>
+           Mobile widths and long content.
+          </li>
+         </ul>
+        </li>
+        <li>
+         Verify images, forms and links.
+        </li>
+       </ul>
+       <h3>
+        Deployment workflow
+       </h3>
+       <ol>
+        <li>
+         Back up the website and database.
+        </li>
+        <li>
+         Test changes in a staging environment.
+        </li>
+        <li>
+         Deploy and verify the live website.
+        </li>
+       </ol>
+       <hr/>
+       <p>
+        <strong>
+         Summary:
+        </strong>
+        A good WordPress theme is not defined by how many features it has, but by how reliably it supports the content and how easily it can be maintained.
+       </p>
+      </div>
+      <footer class="article-footer">
+       <div>
+        <h2>
+         Related Tags
+        </h2>
+        <ul class="tags">
+         <li>
+          <a href="?tag=wordpress">
+           WordPress
+          </a>
+         </li>
+         <li>
+          <a href="?tag=theme-development">
+           Theme Development
+          </a>
+         </li>
+         <li>
+          <a href="?tag=css">
+           CSS
+          </a>
+         </li>
+        </ul>
+       </div>
+       <div class="share">
+        <h2>
+         Social Share
+        </h2>
+        <div class="social">
+         <a aria-label="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fexample.com%2Fblog" rel="noopener noreferrer" target="_blank">
+          f
+         </a>
+         <a aria-label="X" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fexample.com%2Fblog" rel="noopener noreferrer" target="_blank">
+          𝕏
+         </a>
+         <a aria-label="Pinterest" href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fexample.com%2Fblog" rel="noopener noreferrer" target="_blank">
+          p
+         </a>
+        </div>
+       </div>
+      </footer>
+      <nav aria-label="Article navigation" class="post-nav">
+       <a class="back" href="?view=all">
+        Back to all posts
+       </a>
+       <a class="next" href="?post=2">
+        <span>
+         NEXT POST
+         <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+          <path d="m9 18 6-6-6-6">
+          </path>
+         </svg>
+        </span>
+        <strong>
+         Understanding the WordPress Template Hierarchy
+        </strong>
+       </a>
+      </nav>
+      <div class="author">
+       <img alt="Author portrait placeholder" height="240" loading="lazy" src="assets/img/author.png" width="240"/>
+       <div>
+        <h2>
+         WordPress Editorial Team
+        </h2>
+        <p>
+         Practical guides on WordPress development, website maintenance and technical SEO.
+        </p>
+        <div class="social">
+         <a aria-label="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fexample.com%2Fblog" rel="noopener noreferrer" target="_blank">
+          f
+         </a>
+         <a aria-label="X" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fexample.com%2Fblog" rel="noopener noreferrer" target="_blank">
+          𝕏
+         </a>
+         <a aria-label="Pinterest" href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fexample.com%2Fblog" rel="noopener noreferrer" target="_blank">
+          p
+         </a>
+        </div>
+       </div>
+      </div>
+     </article>
+     <aside aria-label="Blog sidebar" class="sidebar">
+      <section class="widget search">
+       <h2 class="widget-title">
+        Search Here
+       </h2>
+       <form action="" class="search-form" method="get" role="search">
+        <input aria-label="Search blog posts" name="s" placeholder="Search blog posts..." required="" type="search"/>
+        <button aria-label="Search" type="submit">
+         <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+          <circle cx="10" cy="10" r="6">
+          </circle>
+          <path d="m15 15 6 6">
+          </path>
+         </svg>
+        </button>
+       </form>
+      </section>
+      <section class="widget categories">
+       <h2 class="widget-title">
+        Categories List
+       </h2>
+       <ul>
+        <li>
+         <a href="?category=wordpress">
+          <span>
+           WordPress
+          </span>
+          <span>
+           (12)
+          </span>
+         </a>
+        </li>
+        <li>
+         <a href="?category=theme-development">
+          <span>
+           Theme Development
+          </span>
+          <span>
+           (8)
+          </span>
+         </a>
+        </li>
+        <li>
+         <a href="?category=plugin-development">
+          <span>
+           Plugin Development
+          </span>
+          <span>
+           (15)
+          </span>
+         </a>
+        </li>
+        <li>
+         <a href="?category=technical-seo">
+          <span>
+           Technical SEO
+          </span>
+          <span>
+           (10)
+          </span>
+         </a>
+        </li>
+        <li>
+         <a href="?category=web-performance">
+          <span>
+           Web Performance
+          </span>
+          <span>
+           (17)
+          </span>
+         </a>
+        </li>
+        <li>
+         <a href="?category=troubleshooting">
+          <span>
+           Troubleshooting
+          </span>
+          <span>
+           (14)
+          </span>
+         </a>
+        </li>
+       </ul>
+      </section>
+      <section class="widget recent-posts">
+       <h2 class="widget-title">
+        Recent Posts
+       </h2>
+       <ul>
+        <li>
+         <a aria-label="How to Build a Maintainable WordPress Website" class="thumb" href="?post=1">
+          <img alt="" loading="lazy" src="assets/img/cover.png"/>
+         </a>
+         <div>
+          <a class="post-link" href="?post=1">
+           <span>
+            How to Build a Maintainable WordPress Website
+           </span>
+          </a>
+          <time datetime="2026-07-15">
+           <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+            <rect height="16" rx="2" width="18" x="3" y="5">
+            </rect>
+            <path d="M16 3v4M8 3v4M3 10h18">
+            </path>
+           </svg>
+           July 15, 2026
+          </time>
+         </div>
+        </li>
+        <li>
+         <a aria-label="Understanding the WordPress Template Hierarchy" class="thumb" href="?post=2">
+          <img alt="" loading="lazy" src="assets/img/03.png"/>
+         </a>
+         <div>
+          <a class="post-link" href="?post=2">
+           <span>
+            Understanding the WordPress Template Hierarchy
+           </span>
+          </a>
+          <time datetime="2026-07-16">
+           <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+            <rect height="16" rx="2" width="18" x="3" y="5">
+            </rect>
+            <path d="M16 3v4M8 3v4M3 10h18">
+            </path>
+           </svg>
+           July 16, 2026
+          </time>
+         </div>
+        </li>
+        <li>
+         <a aria-label="Practical WordPress Performance Optimization" class="thumb" href="?post=3">
+          <img alt="" loading="lazy" src="assets/img/04.png"/>
+         </a>
+         <div>
+          <a class="post-link" href="?post=3">
+           <span>
+            Practical WordPress Performance Optimization
+           </span>
+          </a>
+          <time datetime="2026-07-17">
+           <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+            <rect height="16" rx="2" width="18" x="3" y="5">
+            </rect>
+            <path d="M16 3v4M8 3v4M3 10h18">
+            </path>
+           </svg>
+           July 17, 2026
+          </time>
+         </div>
+        </li>
+       </ul>
+      </section>
+      <section class="widget popular-tags">
+       <h2 class="widget-title">
+        Popular Tags
+       </h2>
+       <ul>
+        <li>
+         <a href="?tag=wordpress">
+          WordPress
+         </a>
+        </li>
+        <li>
+         <a href="?tag=php">
+          PHP
+         </a>
+        </li>
+        <li>
+         <a href="?tag=javascript">
+          JavaScript
+         </a>
+        </li>
+        <li>
+         <a href="?tag=css">
+          CSS
+         </a>
+        </li>
+        <li>
+         <a href="?tag=html">
+          HTML
+         </a>
+        </li>
+        <li>
+         <a href="?tag=seo">
+          SEO
+         </a>
+        </li>
+        <li>
+         <a href="?tag=security">
+          Security
+         </a>
+        </li>
+       </ul>
+      </section>
+     </aside>
+    </div>
+   </div>
+  </section>
+ </body>
+</html>
