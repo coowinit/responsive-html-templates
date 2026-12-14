@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Workflow V2.0</title>
+  <!-- Demo page styles only; not part of the component. -->
+  <style>
+    body { margin: 0; background: #faf9f9; }
+    .wf-demo { padding: 54px 20px 68px; }
+    @media (max-width: 860px) { .wf-demo { padding: 13px 20px 32px; } }
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wf-demo">
+<!-- Copy this section. No manually assigned IDs required. -->
+<section class="wf" aria-label="Workflow" data-default="1" data-autoplay="false" data-interval="6000" data-mobile="bottom" data-trigger="click">
+  <div class="wf-layout">
+    <div class="wf-side">
+      <div class="wf-list">
+        <div class="wf-item" data-src="images/step-01.svg" data-alt="Analyze and ideate image placeholder">
+          <h3 class="wf-heading"><button class="wf-btn" type="button">
+            <span class="wf-num" aria-hidden="true"><span><span>01</span></span></span>
+            <span class="wf-title">Analyze and ideate</span>
+          </button></h3>
+          <div class="wf-desc"><div class="wf-body"><p>Review your existing website, identify opportunities, and develop ideas for meaningful improvements.</p></div></div>
+        </div>
+        <div class="wf-item" data-src="images/step-02.svg" data-alt="Success prediction image placeholder">
+          <h3 class="wf-heading"><button class="wf-btn" type="button">
+            <span class="wf-num" aria-hidden="true"><span><span>02</span></span></span>
+            <span class="wf-title">Success prediction</span>
+          </button></h3>
+          <div class="wf-desc"><div class="wf-body"><p>Prioritize ideas based on their expected impact and focus on the opportunities most likely to make a difference.</p></div></div>
+        </div>
+        <div class="wf-item" data-src="images/step-03.svg" data-alt="Design image placeholder">
+          <h3 class="wf-heading"><button class="wf-btn" type="button">
+            <span class="wf-num" aria-hidden="true"><span><span>03</span></span></span>
+            <span class="wf-title">Design</span>
+          </button></h3>
+          <div class="wf-desc"><div class="wf-body"><p>Coframe&#x27;s proprietary AI models create interfaces that match your existing website, with copy and visuals that stay on brand. You approve what goes live.</p></div></div>
+        </div>
+        <div class="wf-item" data-src="images/step-04.svg" data-alt="Development and QA image placeholder">
+          <h3 class="wf-heading"><button class="wf-btn" type="button">
+            <span class="wf-num" aria-hidden="true"><span><span>04</span></span></span>
+            <span class="wf-title">Development and QA</span>
+          </button></h3>
+          <div class="wf-desc"><div class="wf-body"><p>Turn approved designs into working experiences, with development and quality checks before launch.</p></div></div>
+        </div>
+        <div class="wf-item" data-src="images/step-05.svg" data-alt="Analysis image placeholder">
+          <h3 class="wf-heading"><button class="wf-btn" type="button">
+            <span class="wf-num" aria-hidden="true"><span><span>05</span></span></span>
+            <span class="wf-title">Analysis</span>
+          </button></h3>
+          <div class="wf-desc"><div class="wf-body"><p>Measure performance, review results, and use the findings to guide the next round of improvements.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="wf-media">
+      <img class="wf-img" src="images/step-03.svg" alt="Design image placeholder" width="900" height="600">
+    </div>
+  </div>
+</section>
+</main>
+<script src="js/script.js" defer></script>
+</body>
+</html>
