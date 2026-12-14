@@ -7,6 +7,7 @@
   --evc-gap: 28px; /* 卡片列间距 */
   --evc-row: 32px; /* 卡片行间距 */
   --evc-radius: 8px;
+  --evc-ease: cubic-bezier(.22,.61,.36,1);
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
@@ -22,7 +23,6 @@
   gap: 18px;
   align-items: center;
   color: var(--evc-green);
-  font-size: 16px;
   font-weight: 700;
   letter-spacing: 5px;
 }
@@ -51,13 +51,9 @@
 .evc-cat .evc-count { color: #60665e; font-size: 15px; }
 .evc-cat .evc-tabs { gap: 10px; }
 .evc-cat .evc-tab, .evc-cat .evc-item {
-  margin: 0;
-  padding: 0;
   background: #fff;
   border: 1px solid #dce0da;
   color: inherit;
-  font: inherit;
-  text-align: left;
   text-decoration: none;
 }
 .evc-cat .evc-tab {
@@ -72,14 +68,16 @@
   border-color: var(--evc-green);
   background: var(--evc-green);
 }
+/* 卡片与产品信息 */
+.evc-cat .evc-list { gap: var(--evc-row) var(--evc-gap); }
 .evc-cat .evc-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 0 0 calc((100% - 2 * var(--evc-gap)) / 3);
   border-radius: var(--evc-radius);
   overflow: hidden;
-  box-shadow: 0 2px 5px rgb(30 41 25 / 5%);
-}
-.evc-cat .evc-item:hover, .evc-cat .evc-item:focus-visible {
-  border-color: #b5c0a4;
-  box-shadow: 0 6px 18px rgb(30 41 25 / 11%);
+  box-shadow: 0 1px 3px rgb(30 41 25 / 3%);
 }
 .evc-cat .evc-body { padding: 18px 20px 21px; }
 .evc-cat .evc-meta {
@@ -107,14 +105,6 @@
   clip-path: polygon(10% 82%, 75% 17%, 22% 17%, 22% 7%, 93% 7%, 93% 78%, 83% 78%, 83% 25%, 18% 90%);
 }
 .evc-cat a:focus-visible { outline: 2px solid var(--evc-green); outline-offset: 3px; }
-.evc-cat .evc-list { gap: var(--evc-row) var(--evc-gap); }
-.evc-cat .evc-item {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 0 0 calc((100% - 2 * var(--evc-gap)) / 3);
-}
-
 .evc-cat .evc-sr {
   position: absolute;
   width: 1px;
@@ -125,12 +115,11 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* 单图和双图 */
 .evc-cat .evc-img {
   position: relative;
-  width: 100%;
   overflow: hidden;
-  background: #fff;
-  --evc-ease: cubic-bezier(.22,.61,.36,1);
 }
 .evc-cat .evc-img > img {
   display: block;
@@ -156,6 +145,10 @@
 .evc-cat .evc-item:focus-visible .evc-img > img:nth-of-type(2) { opacity: 1; }
 
 @media (hover: hover) and (pointer: fine) {
+  .evc-cat .evc-item:hover {
+    border-color: #c6cebb;
+    box-shadow: 0 10px 26px -6px rgb(30 41 25 / 14%);
+  }
   .evc-cat .evc-img:hover > img:nth-of-type(2) { opacity: 1; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -164,15 +157,17 @@
   }
   .evc-cat .evc-img:hover > img:nth-of-type(2) { transform: scale(1.08); }
   .evc-cat .evc-img:hover > img:only-of-type { transform: scale(1.05); }
-  .evc-cat .evc-item { transition: border-color .25s ease, box-shadow .25s ease; }
+  .evc-cat .evc-item {
+    transition: transform .3s var(--evc-ease), border-color .3s, box-shadow .3s;
+  }
+  .evc-cat .evc-meta::after { transition: transform .3s var(--evc-ease); }
+  .evc-cat .evc-item:hover { transform: translateY(-3px); }
+  .evc-cat .evc-item:hover .evc-meta::after { transform: translate(3px, -3px); }
 }
 /* 标题最多两行，DOM 中保留完整名称 */
 .evc-cat .evc-name {
   margin: 7px 0 0;
-  padding: 0;
   color: inherit;
-  letter-spacing: normal;
-  text-transform: none;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -182,12 +177,13 @@
   max-height: 2.8em;
   font: 400 18px/1.4 Arial, "Microsoft YaHei", sans-serif;
 }
+
+/* 以组件宽度切换列数，旧浏览器使用视口宽度 */
 @container (max-width: 900px) {
   .evc-cat .evc-list { --evc-gap: 20px; --evc-row: 24px; }
   .evc-cat .evc-item { flex-basis: calc((100% - var(--evc-gap)) / 2); }
   .evc-cat .evc-count { display: none; }
-  .evc-cat .evc-tab { padding: 9px 12px; font-size: 15px; }
-  .evc-cat .evc-name { font-size: 18px; }
+  .evc-cat .evc-tab { padding-inline: 12px; font-size: 15px; }
 }
 @container (max-width: 580px) {
   .evc-cat .evc-item { flex-basis: 100%; }
@@ -195,7 +191,7 @@
   .evc-cat .evc-bar { margin-bottom: 20px; }
   .evc-cat .evc-tabs { gap: 8px; }
   .evc-cat .evc-tab {
-    padding: 9px clamp(8px,3cqi,16px);
+    padding-inline: clamp(8px,3cqi,16px);
     font-size: clamp(13px,4cqi,15px);
   }
   .evc-cat .evc-body { padding: 15px 16px 17px; }
