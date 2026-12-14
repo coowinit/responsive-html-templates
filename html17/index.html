@@ -3,15 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Responsive basketball club introduction layout with image-led storytelling and key impact statistics.">
-  <title>Basketball Club — Image and Statistics Layout</title>
+  <meta name="description" content="A responsive basketball club introduction with image-led storytelling and key club statistics.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Basketball Club — Introduction</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main class="basketball-page">
     <section class="club-intro" aria-labelledby="club-title">
       <div class="club-intro__image club-intro__image--main">
-        <img src="images/basketball-hoop.svg" alt="Portrait image placeholder" width="502" height="581">
+        <img
+          src="images/basketball-hoop.svg"
+          alt="Basketball court image placeholder"
+          width="502"
+          height="581"
+          fetchpriority="high"
+          decoding="async"
+        >
       </div>
 
       <div class="club-intro__content">
@@ -24,28 +32,36 @@
       </div>
 
       <div class="club-intro__image club-intro__image--secondary">
-        <img src="images/basketball-player.svg" alt="Landscape image placeholder" width="608" height="463" loading="lazy">
+        <img
+          src="images/basketball-player.svg"
+          alt="Basketball player image placeholder"
+          width="608"
+          height="463"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </section>
 
     <section class="club-stats" aria-label="Club facts and achievements">
       <article class="club-stat">
-        <p class="club-stat__label">Founded in 2014</p>
-        <p class="club-stat__value">2023</p>
+        <p class="club-stat__label">Year established</p>
+        <p class="club-stat__value" data-count-up data-target="2014" data-duration="1500" aria-label="2014">2014</p>
       </article>
       <article class="club-stat">
         <p class="club-stat__label">Chicago location</p>
-        <p class="club-stat__value">Hub</p>
+        <p class="club-stat__value" data-count-up data-target="1" data-duration="1500" aria-label="1 location">1</p>
       </article>
       <article class="club-stat">
         <p class="club-stat__label">Coaching staff</p>
-        <p class="club-stat__value">28</p>
+        <p class="club-stat__value" data-count-up data-target="28" data-duration="1500" aria-label="28 coaches">28</p>
       </article>
       <article class="club-stat">
         <p class="club-stat__label">Grants secured</p>
-        <p class="club-stat__value">$15.5M</p>
+        <p class="club-stat__value" data-count-up data-target="15.5" data-prefix="$" data-suffix="M" data-decimals="1" data-duration="1500" aria-label="15.5 million dollars">$15.5M</p>
       </article>
     </section>
   </main>
+  <script src="js/count-up.js" defer></script>
 </body>
 </html>
