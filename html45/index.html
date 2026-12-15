@@ -209,6 +209,44 @@
         inline-size: 17rem;
       }
 
+      /* Why WINSON：为右侧 Flyout 子菜单预留溢出空间 */
+      .wem-nav > ul > li > details[data-flyout] > ul {
+        max-block-size: none;
+        overflow: visible;
+        border-radius: 0 0 10px 10px;
+      }
+
+      .wem-nav > ul > li > details[data-flyout] > ul > li > details {
+        position: relative;
+      }
+
+      /* 二级菜单从父级项目右侧弹出 */
+      .wem-nav > ul > li > details[data-flyout] > ul > li > details > ul {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 100%;
+        inset-inline-end: auto;
+        z-index: 2;
+        box-sizing: border-box;
+        inline-size: 17rem;
+        max-block-size: 70vh;
+        max-block-size: 70dvh;
+        margin: 0;
+        padding: .5rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--nav-surface);
+        border: 1px solid var(--nav-line);
+        border-radius: 10px;
+        box-shadow: var(--nav-shadow);
+      }
+
+      /* Flyout 分类使用向右箭头，展开后方向保持不变 */
+      .wem-nav > ul > li > details[data-flyout] > ul > li > details > summary::after,
+      .wem-nav > ul > li > details[data-flyout] > ul > li > details[open] > summary::after {
+        transform: rotate(-45deg);
+      }
+
       /* Mega 菜单拉满导航宽度 */
       .wem-nav [data-mega] > div {
         inset-inline: 0;
@@ -443,7 +481,7 @@
 
       <ul>
         <li>
-          <details>
+          <details data-flyout>
             <summary>Why WINSON</summary>
             <ul>
               <li>
@@ -689,6 +727,11 @@
           // 鼠标离开：顶层延迟关闭，嵌套立即取消打开定时器
           (topLevel ? menu : summary).addEventListener('pointerleave', event => {
             if (event.pointerType !== 'mouse') return;
+
+            // Flyout 面板虽然视觉上位于父菜单外侧，但仍是其 DOM 后代。
+            // 鼠标进入右侧子菜单时，不应触发顶层菜单关闭。
+            if (topLevel && event.relatedTarget && menu.contains(event.relatedTarget)) return;
+
             cancel(menu);
 
             if (topLevel && hovered.has(menu)) {
