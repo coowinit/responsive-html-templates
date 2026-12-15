@@ -69,6 +69,7 @@
       const panel = document.getElementById(trigger.getAttribute('aria-controls'));
       const groups = [...panel.querySelectorAll('[data-wem-group]')].map((button) => ({
         button,
+        item: button.closest('li'),
         links: document.getElementById(button.getAttribute('aria-controls')),
       }));
 
@@ -256,6 +257,24 @@
 
       for (const group of entry.groups) {
         if (!entry.isMega) {
+          // Keep the flyout open while the pointer moves from its parent row
+          // into the submenu; close it after leaving the complete row/flyout area.
+          group.item?.addEventListener('pointerenter', (event) => {
+            if (desktop.matches && event.pointerType === 'mouse') clearTimeout(groupHoverTimer);
+          });
+          group.item?.addEventListener('pointerleave', (event) => {
+            if (!desktop.matches || event.pointerType !== 'mouse' || activeGroup !== group) return;
+            if (event.relatedTarget && group.item.contains(event.relatedTarget)) return;
+            clearTimeout(groupHoverTimer);
+            groupHoverTimer = setTimeout(() => {
+              if (activeEntry === entry && activeGroup === group && !group.item.contains(document.activeElement)) {
+                activeGroup = null;
+                groupHoverOpened = false;
+                render();
+              }
+            }, 140);
+          });
+
           // Opening a group can move its siblings. Wait for actual pointer movement
           // before treating a newly positioned button as a hover target.
           group.button.addEventListener('pointermove', (event) => {
