@@ -76,7 +76,7 @@
 .blog-single-section .recent-posts li {align-items:start}
 .blog-single-section .recent-posts li>div {min-width:0}
 .blog-single-section .recent-posts time {line-height:1.4;white-space:normal}
-.blog-single-section .search-form {overflow:hidden;align-items:stretch;background:var(--blog-primary);transition:border-color var(--blog-transition),box-shadow var(--blog-transition)}
+.blog-single-section .search-form {overflow:hidden;align-items:stretch;transition:border-color var(--blog-transition),box-shadow var(--blog-transition)}
 .blog-single-section .search-form input {border-radius:0;outline-offset:0}
 .blog-single-section .search-form button {border-radius:0;transition:background-color var(--blog-transition)}
 .blog-single-section .content .wp-caption {max-width:100%}
