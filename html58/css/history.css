@@ -1,0 +1,166 @@
+@font-face {
+  font-family: TimelineSans;
+  src: url(../fonts/400.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: TimelineSans;
+  src: url(../fonts/700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.ytl {
+  --accent: #662072;
+  --ink: #070f32;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: min(1170px, calc(100% - 30px));
+  margin: 0 auto;
+  text-align: center;
+  font:
+    400 16px/1.4 TimelineSans,
+    Arial,
+    sans-serif;
+  color: #565656;
+  overflow-wrap: anywhere;
+}
+.ytl * {
+  box-sizing: border-box;
+}
+.ytl .ytl-title,
+.ytl .ytl-name,
+.ytl .ytl-year,
+.ytl .ytl-copy {
+  margin: 0;
+  padding: 0;
+  letter-spacing: normal;
+  text-transform: none;
+  font: inherit;
+  color: inherit;
+}
+.ytl .ytl-title {
+  padding: 36px 0 39px;
+  color: var(--ink);
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+.ytl .ytl-view {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.ytl .swiper-wrapper {
+  display: flex;
+  position: relative;
+  transition-property: transform;
+}
+.ytl .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+.ytl .ytl-year {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: bold;
+  color: var(--accent);
+  background: linear-gradient(#d6d6d6, #d6d6d6) center bottom 29.5px/100% 4px no-repeat;
+  padding-bottom: 19px;
+}
+.ytl .ytl-year::after {
+  content: "";
+  display: block;
+  margin: 10px auto 0;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--accent) url("../images/clock.svg") center/contain;
+}
+.ytl .ytl-card {
+  flex: 1;
+  margin: 0 10px 6px;
+  padding: 18px 20px 19px;
+  box-shadow: 0 0 6px #0002;
+  border: 1px solid #eee;
+  background: white;
+}
+.ytl .ytl-name {
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.3;
+  color: var(--accent);
+  margin-bottom: 9px;
+}
+.ytl .ytl-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto 0;
+  padding-bottom: 24px;
+}
+.ytl .ytl-dots.swiper-pagination-lock {
+  display: none;
+}
+.ytl .ytl-dot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 18px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: none;
+  box-shadow: none;
+}
+.ytl .ytl-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #ccc;
+  border-radius: 50%;
+}
+.ytl .ytl-dot.is-current::before {
+  background: var(--accent);
+  width: 10px;
+  height: 10px;
+}
+.ytl .ytl-dot:focus-visible,
+.ytl .ytl-view:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.ytl .swiper-notification {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.ytl .ytl-view:not(.swiper-initialized) .swiper-wrapper {
+  overflow: auto;
+}
+@container (max-width:699px) {
+  .ytl .ytl-title {
+    font-size: min(31px, 8.7cqw);
+    line-height: 1.13;
+    padding: 20px 0 36px;
+  }
+  .ytl .ytl-title span {
+    display: block;
+  }
+  .ytl .ytl-dots {
+    margin-top: 40px;
+  }
+  .ytl .ytl-card {
+    padding-inline: 16px;
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>复合地板样品</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f6f6f1;
+    }
+
+    main {
+      width: min(92%, 940px);
+      margin: 4vh auto;
+      color: #203d33;
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+
+    small {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(23px, 4vw, 36px);
+      font-weight: 600;
+    }
+  </style>
+  <script defer src="js/hotspots.js"></script>
+</head>
+<body>
+  <main>
+    <small>WPC / DECKING</small>
+    <h1>复合地板样品</h1>
+    <product-map
+      src="images/sample.webp"
+      alt="棕色实心复合地板样品，长边开槽"
+      selected="2"
+      points='[
+        {"x": 43, "y": 33, "title": "表面木纹", "text": "沿板材长向延伸的深浅纹理，在侧光下呈现细微起伏。"},
+        {"x": 26, "y": 52, "title": "侧边槽口", "text": "槽口沿长边贯通。选用安装扣件前，请核对实际槽宽和槽深。"},
+        {"x": 72, "y": 72, "title": "实心截面", "text": "从端面可观察芯材结构。此图为生成示意，具体构造以实物为准。"}
+      ]'>
+    </product-map>
+  </main>
+</body>
+</html>

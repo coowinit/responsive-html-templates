@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surface Texture Gallery</title>
+  <link rel="stylesheet" href="css/texture.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <section class="tx-gallery" aria-label="Surface texture gallery">
+    <header class="tx-header">
+      <h2>Surface Texture Gallery</h2>
+      <p>Choose a finish, then use the arrows or swipe to browse its samples.</p>
+    </header>
+
+    <div class="tx-layout">
+      <div class="tx-options" role="group" aria-label="Choose a finish">
+        <!-- 每组循环一个 tx-item，组内每张图片输出一个 img。 -->
+        <div class="tx-item">
+          <button class="tx-tab" type="button">Fine Grain</button>
+          <template>
+            <img src="images/101.png" alt="Fine Grain sample 101" width="1600" height="800">
+            <img src="images/102.png" alt="Fine Grain sample 102" width="1600" height="800">
+          </template>
+        </div>
+        <div class="tx-item">
+          <button class="tx-tab" type="button">Brushed Oak</button>
+          <template>
+            <img src="images/201.png" alt="Brushed Oak sample 201" width="1600" height="800">
+            <img src="images/202.png" alt="Brushed Oak sample 202" width="1600" height="800">
+            <img src="images/203.png" alt="Brushed Oak sample 203" width="1600" height="800">
+          </template>
+        </div>
+        <div class="tx-item">
+          <button class="tx-tab" type="button">Deep Grain</button>
+          <template>
+            <img src="images/301.png" alt="Deep Grain sample 301" width="1600" height="800">
+            <img src="images/302.png" alt="Deep Grain sample 302" width="1600" height="800">
+            <img src="images/303.png" alt="Deep Grain sample 303" width="1600" height="800">
+            <img src="images/304.png" alt="Deep Grain sample 304" width="1600" height="800">
+          </template>
+        </div>
+        <div class="tx-item">
+          <button class="tx-tab" type="button">Satin Finish</button>
+          <template>
+            <img src="images/401.png" alt="Satin Finish sample 401" width="1600" height="800">
+            <img src="images/402.png" alt="Satin Finish sample 402" width="1600" height="800">
+            <img src="images/403.png" alt="Satin Finish sample 403" width="1600" height="800">
+          </template>
+        </div>
+      </div>
+
+      <div class="tx-view" role="group" aria-label="Sample images">
+        <div class="swiper-wrapper">
+          <!-- 首屏预览。替换首图时同步此处，初始化后由选中组接管。 -->
+          <div class="swiper-slide">
+            <img src="images/101.png" alt="Fine Grain sample 101" width="1600" height="800">
+          </div>
+        </div>
+        <button type="button" class="tx-arrow tx-prev" aria-label="Previous image"></button>
+        <button type="button" class="tx-arrow tx-next" aria-label="Next image"></button>
+      </div>
+    </div>
+  </section>
+  <script src="js/swiper.min.js"></script>
+  <script src="js/texture.js"></script>
+</body>
+</html>
