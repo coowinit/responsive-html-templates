@@ -1,0 +1,365 @@
+/* 演示页外框，仅在 body 带 pc-demo 时生效。 */
+body.pc-demo {
+  margin: 0;
+  background: #f6f6f6;
+}
+body.pc-demo > main {
+  padding: clamp(24px, 4vw, 48px) 16px;
+}
+body.pc-demo > main > .pc-sr,
+project-cases .pc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* 外层按容器宽度分栏。站点可在组件上覆盖 --pc-* 变量。 */
+project-cases {
+  display: block;
+  --pc-base-ratio: var(--pc-ratio, 356 / 245);
+  container-type: inline-size;
+  isolation: isolate;
+  width: 100%;
+  max-width: var(--pc-width, 1116px);
+  margin-inline: auto;
+  font: 400 15px/1.8 var(--pc-font, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif);
+  color: #111;
+  text-align: left;
+}
+project-cases * {
+  box-sizing: border-box;
+}
+project-cases .pc-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--pc-columns, 3), minmax(0, 1fr));
+  gap: var(--pc-row-gap, 30px) var(--pc-gap, 24px);
+  align-items: start;
+}
+@container (max-width:900px) {
+  project-cases .pc-grid {
+    grid-template-columns: repeat(var(--pc-tablet, 2), minmax(0, 1fr));
+    gap: var(--pc-tablet-gap, 20px);
+  }
+}
+@container (max-width:560px) {
+  project-cases .pc-grid {
+    grid-template-columns: repeat(var(--pc-mobile, 1), minmax(0, 1fr));
+    gap: var(--pc-mobile-gap, 16px);
+  }
+  project-cases .pc-grid {
+    --pc-default-caption: 66px;
+  }
+}
+project-cases :is(.pc-item, details, summary, .pc-card) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+project-cases summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+}
+project-cases summary::-webkit-details-marker {
+  display: none;
+}
+project-cases summary::before,
+project-cases summary::after {
+  content: none;
+}
+project-cases :is(summary, button, .pc-info):focus-visible {
+  outline: 3px solid var(--pc-accent, #702087);
+  outline-offset: -3px;
+}
+project-cases .pc-card {
+  color: #101010;
+  text-align: center;
+  font: inherit;
+  font-size: var(--pc-title, 16px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+project-cases img {
+  display: block;
+  border: 0;
+  margin: 0;
+  max-width: 100%;
+  height: auto;
+}
+project-cases .pc-card img {
+  width: 100%;
+  aspect-ratio: var(--pc-base-ratio);
+  object-fit: cover;
+}
+project-cases .pc-card span {
+  display: grid;
+  place-items: center;
+  min-height: var(--pc-caption, var(--pc-default-caption, 84px));
+  padding: 12px;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+project-cases summary:hover span {
+  color: var(--pc-accent, #702087);
+}
+project-cases .pc-extra img {
+  width: 100%;
+  margin-top: 10px;
+}
+project-cases details .pc-info {
+  padding: 18px;
+}
+/* 弹窗为原生 dialog，只有打开时才限制页面滚动。 */
+html:has(project-cases > dialog.pc-modal[open]) {
+  overflow: hidden;
+}
+project-cases dialog.pc-modal {
+  --pc-pad: var(--pc-padding, 20px);
+  position: fixed;
+  inset: 0;
+  width: min(var(--pc-modal-width, 1140px), 100% - 12px);
+  max-width: none;
+  max-height: none;
+  height: fit-content;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: white;
+  color: #111;
+  font: inherit;
+  text-align: left;
+}
+project-cases .pc-modal:not([open]) {
+  display: none;
+}
+project-cases .pc-modal::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+project-cases .pc-panel {
+  display: grid;
+  grid-template-columns: var(--pc-media, 57.45%) minmax(0, 1fr);
+  gap: var(--pc-panel-gap, 24px);
+  padding: var(--pc-pad);
+  align-items: stretch;
+}
+project-cases .pc-view {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  align-self: start;
+  aspect-ratio: var(--pc-base-ratio);
+  max-height: calc(96vh - 2 * var(--pc-pad));
+  max-height: calc(96dvh - 2 * var(--pc-pad));
+  background: #eee;
+  overflow: hidden;
+}
+project-cases .pc-view .swiper-slide {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--pc-fit, cover);
+  cursor: default;
+}
+/* 产品参数与描述不参与桌面弹窗高度计算。 */
+project-cases .pc-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #494949;
+  font-size: var(--pc-body, 15px);
+  line-height: var(--pc-line, 1.87);
+}
+project-cases .pc-panel .pc-info {
+  contain: size;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+project-cases .pc-info h3 {
+  margin: 0 28px 18px 0;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #101010;
+}
+project-cases .pc-info dl {
+  margin: 0;
+  padding: 0;
+}
+project-cases .pc-info dl div {
+  display: flex;
+  gap: 7px;
+  line-height: 32px;
+}
+project-cases .pc-info dd {
+  min-width: 0;
+}
+project-cases .pc-info :is(p, dd, dt, h3) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+project-cases .pc-info :is(dt, dd, p) {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+project-cases .pc-info :is(dt, strong) {
+  font-weight: 600;
+  color: #303030;
+}
+project-cases .pc-info dt {
+  flex: none;
+  max-width: 42%;
+}
+project-cases .pc-info strong {
+  margin-right: 6px;
+}
+project-cases .pc-info p > strong + span {
+  color: var(--pc-accent, #702087);
+}
+project-cases .pc-info p + p {
+  margin-top: 4px;
+}
+project-cases .pc-info img {
+  width: var(--pc-sample, 180px);
+  max-height: 132px;
+  object-fit: contain;
+  object-position: left center;
+  margin: 18px 0 25px;
+}
+/* 轮播控件与键盘焦点 */
+project-cases .pc-modal button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  cursor: pointer;
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+  color: #545454;
+  line-height: 1;
+}
+project-cases .pc-modal button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 6px var(--pc-accent, #702087);
+}
+project-cases .pc-modal [hidden] {
+  display: none !important;
+}
+project-cases .pc-modal .pc-close {
+  right: 3px;
+  top: 3px;
+  width: 38px;
+  height: 38px;
+  background: #fffe;
+}
+project-cases .pc-close:hover {
+  color: var(--pc-accent, #702087);
+}
+project-cases .pc-modal .pc-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  color: #fff;
+  background: #2225;
+}
+project-cases .pc-modal .pc-arrow:is(:hover, :focus-visible) {
+  background: var(--pc-accent, #702087);
+}
+project-cases .pc-back {
+  left: 20px;
+}
+project-cases .pc-next {
+  right: 20px;
+}
+project-cases .pc-arrow::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border: solid currentColor;
+  border-width: 0 5px 5px 0;
+  transform: translateX(-2px) rotate(-45deg);
+}
+project-cases .pc-back::before {
+  transform: translateX(2px) rotate(135deg);
+}
+project-cases .pc-dots {
+  position: absolute;
+  z-index: 4;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  max-width: 90%;
+  overflow: auto;
+  scrollbar-width: none;
+}
+project-cases .pc-modal .pc-dots button {
+  position: relative;
+  width: 24px;
+  height: 28px;
+  flex: none;
+}
+project-cases .pc-dots button::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid white;
+  background: #1113;
+  box-shadow: 0 1px 3px #0003;
+}
+project-cases .pc-dots button[aria-current='true']::before {
+  background: var(--pc-accent, #702087);
+  border-color: transparent;
+}
+/* 手机端使用单一滚动区，关闭按钮始终可见。 */
+@media (max-width: 800px) {
+  project-cases .pc-panel {
+    display: block;
+    max-height: 94vh;
+    max-height: 94dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  project-cases .pc-panel .pc-info {
+    contain: none;
+    overflow: visible;
+    margin-top: var(--pc-panel-gap, 24px);
+  }
+  project-cases .pc-modal .pc-close {
+    top: 0;
+    right: 0;
+    width: 38px;
+    height: 38px;
+  }
+  project-cases .pc-modal .pc-arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  project-cases .pc-card span {
+    transition: none;
+  }
+}
