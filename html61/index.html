@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="100 种独立 CSS 按钮样式，实时预览、分类与一键复制。">
+    <title>CSS Button Library · HTML61</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/buttons.js"></script>
+    <script defer src="js/app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>Button Library</span></a>
+            <span class="header-meta">HTML61 <span class="header-dot"></span> V1.0.0</span>
+        </div>
+    </header>
+    <main class="container">
+        <section class="intro">
+            <div>
+                <h1>CSS 按钮样式库</h1>
+                <p>为下一个项目找到合适的按钮。实时预览，一键复制独立源码。</p>
+            </div>
+            <div class="intro-stat"><strong id="total-count">100</strong><span>种按钮样式</span></div>
+        </section>
+        <section class="toolbar" aria-label="按钮筛选">
+            <div class="toolbar-top">
+                <label class="search-wrap">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                    <input id="search" type="search" placeholder="搜索名称、编号或关键词…" aria-label="搜索按钮">
+                </label>
+                <div class="toolbar-options">
+                    <div class="background-controls" role="group" aria-label="预览背景">
+                        <span>预览背景</span>
+                        <button type="button" class="theme-option" data-theme="light" aria-pressed="true"><span class="swatch light" aria-hidden="true"></span>浅色</button>
+                        <button type="button" class="theme-option" data-theme="white" aria-pressed="false"><span class="swatch white" aria-hidden="true"></span>纯白</button>
+                        <button type="button" class="theme-option" data-theme="dark" aria-pressed="false"><span class="swatch dark" aria-hidden="true"></span>深色</button>
+                    </div>
+                    <button type="button" id="favorites-filter" class="favorites-filter" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="18" height="18"><path d="M20.8 8.6c0 4-8.8 9.4-8.8 9.4S3.2 12.6 3.2 8.6a4.5 4.5 0 0 1 8.8-1 4.5 4.5 0 0 1 8.8 1Z"/></svg><span>我的收藏</span><span id="favorite-count">0</span></button>
+                </div>
+            </div>
+            <div id="categories" class="categories" role="group" aria-label="按钮分类"></div>
+        </section>
+        <div class="results-line">
+            <h2 id="results-title">全部按钮</h2>
+            <span id="result-count" role="status"></span>
+        </div>
+        <section id="gallery" class="gallery" aria-label="按钮样式"></section>
+        <div id="empty" class="empty" hidden><h2 id="empty-title">没有找到匹配的按钮</h2><p id="empty-description">尝试其他关键词或查看全部分类。</p><button type="button" id="reset" class="reset-button">清除筛选</button></div>
+        <noscript>请启用 JavaScript 以浏览和复制按钮样式。</noscript>
+    </main>
+    <footer class="container footer"><span>CSS Button Library · HTML61</span><span>原生 HTML / CSS / JavaScript · 无外部依赖</span></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="code-dialog" class="code-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-head"><div><p id="dialog-id" class="eyebrow"></p><h2 id="dialog-title"></h2></div><button id="close-dialog" type="button" class="icon-button" aria-label="关闭代码窗口">×</button></div>
+        <div id="dialog-preview" class="preview dialog-preview"></div>
+        <div class="dialog-toolbar">
+            <div class="code-tabs" role="group" aria-label="代码类型">
+                <button type="button" data-format="css" aria-pressed="true">CSS</button>
+                <button type="button" data-format="html" aria-pressed="false">HTML</button>
+                <button type="button" data-format="full" aria-pressed="false">完整代码</button>
+            </div>
+            <button type="button" id="copy-code" class="primary-button">复制 CSS</button>
+        </div>
+        <textarea id="code-output" readonly spellcheck="false" aria-label="可复制的按钮代码"></textarea>
+        <p id="copy-help" class="copy-help" role="status" aria-live="polite">完整代码包含独立 CSS 和对应 HTML，可直接粘贴到 HTML 页面。</p>
+    </dialog>
+</body>
+</html>
