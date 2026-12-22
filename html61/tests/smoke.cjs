@@ -1,150 +1,279 @@
-/* Optional development test. Requires Node.js + Playwright and Chromium.
- * Run from any folder: node html61/tests/smoke.cjs
- * CHROMIUM_PATH can set a system Chromium executable instead of Playwright's.
- */
-const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
-const { pathToFileURL } = require('node:url');
-const path = require('node:path');
+const { chromium } = require("playwright"),
+  path = require("node:path"),
+  fs = require("node:fs"),
+  assert = require("node:assert/strict");
+const url = require("node:url").pathToFileURL(
+  path.resolve(__dirname, "../index.html"),
+).href;
 (async () => {
-    const browser = await chromium.launch({
-        executablePath: process.env.CHROMIUM_PATH || undefined,
-        headless: true, args: ['--no-sandbox']
-    });
-    try {
-        const page = await browser.newPage({ viewport: {width: 1440, height: 900} });
-        const errors = [];
-        page.on('pageerror', error => errors.push(error.message));
-        await page.goto(pathToFileURL(path.join(__dirname, '..', 'index.html')).href);
-        await page.locator('.button-card').first().waitFor();
-        assert.equal(await page.locator('.button-card').count(), 100);
-        const data = await page.evaluate(() => ({categories:window.BUTTON_LIBRARY.categories,buttons:window.BUTTON_LIBRARY.buttons}));
-        assert.equal(new Set(data.buttons.map(b => b.className)).size, 100);
-        assert.equal(new Set(data.buttons.map(b => b.css.replaceAll(b.className, 'SAMPLE'))).size, 100);
-        const audit = await page.evaluate(() => {
-            const {buttons} = window.BUTTON_LIBRARY;
-            return buttons.map(b => {
-                const el = document.querySelector('.' + b.className);
-                const style = document.createElement('style');
-                style.textContent = b.css;
-                document.head.append(style);
-                const rules = [...style.sheet.cssRules];
-                const scoped = rules.every(r => r.cssText.includes(b.className));
-                const valid = rules.some(r => r.selectorText === '.' + b.className && r.style.display === 'inline-flex');
-                style.remove();
-                return {id:b.id, valid, scoped, rendered: !!el && getComputedStyle(el).display === 'inline-flex', width:el?.getBoundingClientRect().width};
-            });
-        });
-        assert.ok(audit.every(x => x.valid && x.scoped && x.rendered && x.width > 0), JSON.stringify(audit.filter(x => !x.valid || !x.scoped || !x.rendered || !x.width)));
-        for (const [key] of data.categories) {
-            await page.locator('[data-category="' + key + '"]').click();
-            assert.equal(await page.locator('.button-card').count(), data.buttons.filter(b => b.category === key).length);
-        }
-        await page.locator('[data-category="all"]').click();
-        await page.locator('#search').fill('btn-001');
-        assert.equal(await page.locator('.button-card').count(), 1);
-        await page.locator('#search').fill('quote primary');
-        assert.equal(await page.locator('.button-card').count(), 1);
-        await page.locator('#search').fill('不存在-test');
-        assert.ok(await page.locator('#empty').isVisible());
-        await page.locator('#reset').click();
-        assert.equal(await page.locator('.button-card').count(), 100);
-        await page.locator('[data-theme="white"]').click();
-        assert.equal(await page.locator('.preview').first().evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(255, 255, 255)');
-        await page.locator('[data-theme="dark"]').click();
-        assert.equal(await page.locator('.preview').first().evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(32, 43, 62)');
-        await page.locator('[data-theme="light"]').click();
-        // Favorite toggle, combined filters and persistence when storage is supported.
-        const favorite = page.locator('[data-id="BTN-001"] [data-action="favorite"]');
-        const storageAvailable = await page.evaluate(() => {
-            try {localStorage.setItem('html61.favorites.test','1');localStorage.removeItem('html61.favorites.test');return true;} catch (_) {return false;}
-        });
-        await favorite.click();
-        assert.equal(await favorite.getAttribute('aria-pressed'),'true');
-        await page.locator('[data-id="BTN-013"] [data-action="favorite"]').click();
-        assert.equal(await page.locator('#favorite-count').textContent(),'2');
-        await page.locator('#favorites-filter').click();
-        assert.equal(await page.locator('.button-card').count(),2);
-        await page.locator('[data-category="basic"]').click();
-        assert.equal(await page.locator('.button-card').count(),1);
-        await favorite.click();
-        assert.ok(await page.locator('#empty').isVisible());
-        await page.locator('#reset').click();
-        assert.equal(await page.locator('.button-card').count(),100);
-        assert.equal(await page.locator('#favorite-count').textContent(),'1');
-        if (storageAvailable) {
-            await page.reload();
-            assert.equal(await page.locator('#favorite-count').textContent(),'1');
-            assert.equal(await page.locator('[data-id="BTN-013"] [data-action="favorite"]').getAttribute('aria-pressed'),'true');
-        }
-        await page.locator('[data-id="BTN-013"] [data-action="favorite"]').click();
-        assert.equal(await page.locator('#favorite-count').textContent(),'0');
-        // Mock clipboard transport only; verify exactly what is sent for all three formats.
-        await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {configurable:true,value:{writeText: async text => {window.__copied=text;}}}));
-        await page.locator('.copy-btn').first().click();
-        assert.equal(await page.evaluate(() => window.__copied), data.buttons[0].css);
-        assert.ok(await page.locator('.copy-btn').first().evaluate(e=>e.classList.contains('is-copied')));
-        const trigger = page.locator('[data-action="code"]').first();
-        await trigger.click();
-        assert.ok(await page.locator('dialog').isVisible());
-        for (const [kind, expected] of [['css',data.buttons[0].css],['html',data.buttons[0].html],['full','<style>\n/* '+data.buttons[0].id+' · '+data.buttons[0].name+' / '+data.buttons[0].nameEn+' */\n'+data.buttons[0].css+'\n</style>\n\n'+data.buttons[0].html]]) {
-            await page.locator('[data-format="'+kind+'"]').click();
-            assert.equal(await page.locator('#code-output').inputValue(),expected);
-            await page.locator('#copy-code').click();
-            assert.equal(await page.evaluate(() => window.__copied),expected);
-            assert.ok(await page.locator('#copy-code').evaluate(e=>e.classList.contains('is-copied')));
-        }
-        await page.keyboard.press('Escape');
-        assert.ok(!(await page.locator('dialog').isVisible()));
-        assert.ok(await trigger.evaluate(e => e === document.activeElement));
-        // Failed modern AND legacy clipboard -> manual copy selection.
-        await page.evaluate(() => {
-            navigator.clipboard.writeText = async () => { throw Error('denied'); };
-            document.execCommand = () => false;
-        });
-        await page.locator('.copy-btn').first().click();
-        await page.locator('dialog').waitFor();
-        assert.equal(await page.locator('#code-output').evaluate(e => e.selectionEnd - e.selectionStart), data.buttons[0].css.length);
-        await page.locator('#close-dialog').click();
-        // Real browser hover: the first preview changes background.
-        const first = page.locator('.wem-btn-001');
-        const initial = await first.evaluate(e => getComputedStyle(e).backgroundColor);
-        await first.hover();
-        await page.waitForTimeout(300);
-        assert.notEqual(await first.evaluate(e => getComputedStyle(e).backgroundColor),initial);
-        await page.mouse.move(0,0);
-        await page.evaluate(()=>window.scrollTo(0,1200));
-        assert.ok(await page.locator('.toolbar').evaluate(e=>e.getBoundingClientRect().top>=0 && e.getBoundingClientRect().top<30));
-        await page.evaluate(()=>window.scrollTo(0,0));
-        await page.emulateMedia({ reducedMotion: 'reduce' });
-        assert.equal(await page.locator('.wem-btn-095 span').evaluate(e=>getComputedStyle(e).animationName),'none');
-        for (const [width, columns] of [[1600,4],[1440,4],[1024,3],[768,2],[390,1],[320,1]]) {
-            await page.setViewportSize({width,height:900});
-            const result = await page.evaluate(() => ({
-                overflow: document.documentElement.scrollWidth > innerWidth,
-                columns: getComputedStyle(document.querySelector('.gallery')).gridTemplateColumns.split(' ').length,
-                maxWidth: document.querySelector('main').getBoundingClientRect().width,
-                clipped: [...document.querySelectorAll('.preview > button')].filter(b => b.getBoundingClientRect().width > b.parentElement.clientWidth - 8).map(b=>b.className)
-            }));
-            assert.ok(!result.overflow && result.columns===columns && result.maxWidth<=1400 && !result.clipped.length, JSON.stringify({width,...result}));
-        }
-        assert.deepEqual(errors,[]);
-        if (process.env.SCREENSHOT_DIR) {
-            await page.setViewportSize({width:1440,height:900});
-            await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'desktop.png')});
-            await page.locator('[data-category="light"]').click();
-            await page.locator('[data-theme="dark"]').click();
-            await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'dark.png')});
-            await page.locator('[data-action="code"]').first().click();
-            await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'code.png')});
-            await page.keyboard.press('Escape');
-            await page.setViewportSize({width:390,height:844});
-            await page.locator('[data-category="all"]').click();
-            await page.locator('[data-theme="light"]').click();
-            await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'mobile.png')});
-        }
-        console.log('PASS: 100 unique, scoped CSS entries; 12 category filters; search/reset; favorites + persistence; three preview backgrounds; sticky toolbar; copy payloads (mocked); manual fallback; dialog/focus; hover; reduced motion; 6 responsive widths; no JS errors.');
-    } finally {
-        await browser.close();
+  const b = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ["--no-sandbox"],
+  });
+  try {
+    const p = await b.newPage({ viewport: { width: 1360, height: 860 } }),
+      errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    p.setDefaultTimeout(12000);
+    await p.goto(url);
+    const count = await p.locator("article").count();
+    assert(count > 0);
+    for (const w of [1600, 1360, 1024, 768, 390, 360]) {
+      await p.setViewportSize({ width: w, height: 840 });
+      assert(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        "overflow " + w,
+      );
+      if (w === 390 || w === 1360) {
+        await p.locator(".actions button").first().click();
+        assert(
+          await p.evaluate(() => edit.scrollWidth <= edit.clientWidth + 1),
+          "dialog " + w,
+        );
+        await p.keyboard.press("Escape");
+      }
     }
-})().catch(error => { console.error(error); process.exitCode=1; });
+    await p.setViewportSize({ width: 1360, height: 860 });
+    console.log("PASS responsive and dialogs");
+    const first = p.locator("article").first(),
+      open = () => first.locator(".actions button").first().click(),
+      quick = () => first.locator(".actions button").last().click();
+    const paste = async () => {
+      await p.waitForFunction(() =>
+        document.querySelector("#toast").textContent.includes("剪贴板"),
+      );
+      await p.evaluate(() => {
+        document.querySelector("#toast").textContent = "";
+        let t = document.createElement("textarea");
+        t.id = "testPaste";
+        (document.querySelector("dialog[open]") || document.body).append(t);
+        t.focus();
+      });
+      await p.keyboard.press("Control+v");
+      return await p.evaluate(() => {
+        let t = document.querySelector("#testPaste");
+        t.remove();
+        return t.value;
+      });
+    };
+    await p.fill("#sample", "Explore");
+    await first.locator(".demo button").getByText("Explore").first().waitFor();
+    await quick();
+    assert((await paste()).includes("Get Started"));
+    await open();
+    assert.equal(await p.inputValue("#f-text"), "Get Started");
+    await p.fill("#f-text", "Get Price");
+    await p.click("#undo");
+    assert.equal(await p.inputValue("#f-text"), "Get Started");
+    await p.click("#redo");
+    assert.equal(await p.inputValue("#f-text"), "Get Price");
+    await p.selectOption("#f-tag", "a");
+    assert(await p.isDisabled("#copy"));
+    await p.fill("#f-url", "#");
+    assert(await p.isDisabled("#save"));
+    await p.fill("#f-url", "/contact/");
+    await p.selectOption("#f-tab", "new");
+    await p.selectOption("#f-widthMode", "fixed");
+    await p.fill("#row-width input[type=number]", "220");
+    await p.selectOption("#f-heightMode", "fixed");
+    await p.fill("#row-height input[type=number]", "52");
+    assert.equal(await p.innerText("#measure"), "220 × 52 px");
+    for (const tab of ["css", "html", "both"]) {
+      await p.click("[data-tab=" + tab + "]");
+      const source = await p.inputValue("#source");
+      await p.click("#copy");
+      assert.equal(await paste(), source);
+    }
+    await p.click("#save");
+    await quick();
+    const text = await paste();
+    assert(text.includes("Get Price") && !text.includes("Explore"));
+    await first.locator(".like").click();
+    await p.reload();
+    assert.equal(
+      await first.locator(".like").getAttribute("aria-pressed"),
+      "true",
+    );
+    await open();
+    assert.equal(await p.inputValue("#f-text"), "Get Price");
+    await p.click("#reset");
+    await p.click("#revert");
+    assert.equal(await p.inputValue("#f-text"), "Get Price");
+    await p.keyboard.press("Escape");
+    await p.click("#wipe");
+    await p.click("#doWipe");
+    assert(await p.isHidden("#wipe"));
+    await p.click("#background [title=深色]");
+    await p.click("[aria-label=编辑细线延伸]");
+    await p.click("#reset");
+    assert((await p.inputValue("#source")).includes("color: #ffffff"));
+    await p.keyboard.press("Escape");
+    await p.click("#background [title=纯白]");
+    console.log(
+      "PASS native clipboard x5, history, URL, drafts, favorite, dark reset and sizing",
+    );
+    const docs = await p.evaluate(() => {
+      const out = [];
+      for (const card of document.querySelectorAll("article")) {
+        card.querySelector(".actions button").click();
+        const change = (k, v) => {
+          let a = $("f-" + k);
+          a.value = v;
+          a.dispatchEvent(new Event("input"));
+        };
+        change("text", "Request a Free Sample");
+        change("size", 17);
+        change("tag", "a");
+        change("url", "/contact/");
+        const link = $("source").value;
+        document.querySelector("[data-tab=html]").click();
+        let html = $("source").value;
+        document.querySelector("[data-tab=css]").click();
+        let css = $("source").value;
+        change("tag", "submit");
+        document.querySelector("[data-tab=both]").click();
+        out.push({
+          id: current.id,
+          link,
+          submit: $("source").value,
+          match: link.includes(html) && link.includes(css),
+          fg: draft.fg,
+        });
+        edit.close();
+      }
+      return out;
+    });
+    assert(docs.every((i) => i.match));
+    const q = await b.newPage({ viewport: { width: 1300, height: 960 } });
+    for (const type of ["link", "submit"]) {
+      await q.setContent(
+        '<style>body{font:14px Arial}.entry a,.entry button{color:blue;text-decoration:underline}.entry svg{width:36px;fill:red}section{display:inline-block;width:220px;margin:10px}</style><body class="entry">' +
+          docs.map((d) => "<section>" + d[type] + "</section>").join(""),
+      );
+      for (const w of [180, 220, 240, 320]) {
+        const bad = await q.evaluate(
+          ({ w, type }) => {
+            const errors = [];
+            for (const s of document.querySelectorAll("section")) {
+              s.style.width = w + "px";
+              const el = s.lastChild,
+                cs = getComputedStyle(el),
+                rect = el.getBoundingClientRect();
+              if (
+                !el.matches(
+                  type === "link"
+                    ? 'a[href="/contact/"]'
+                    : "button[type=submit]",
+                ) ||
+                cs.textDecorationLine !== "none" ||
+                cs.color === "rgb(0, 0, 255)" ||
+                cs.fontSize !== "17px" ||
+                rect.width > w + 0.1 ||
+                (el.querySelector("svg") &&
+                  getComputedStyle(el.querySelector("svg")).width === "36px")
+              )
+                errors.push(el.className);
+            }
+            return errors;
+          },
+          { w, type },
+        );
+        assert.deepEqual(bad, [], type + w + bad);
+      }
+    }
+    console.log(
+      "PASS migrated",
+      count,
+      "links + submit, theme interference at 180/220/240/320px",
+    );
+    const checks = await p.evaluate(() => {
+      const failures = [];
+      for (const d of designs) {
+        const el = document.createElement("section");
+        document.body.append(el);
+        const cfg = defaults(d);
+        const code = generate(d, cfg);
+        preview(el, code);
+        let r = el.shadowRoot,
+          t = r.lastChild;
+        t.getBoundingClientRect();
+        r.firstChild.textContent = generate(d, cfg, true).css;
+        const anim = t.getAnimations({ subtree: true });
+        anim.forEach((a) => a.pause());
+        for (let ms of [0, 94, 160, 320]) {
+          anim.forEach((a) => (a.currentTime = ms));
+          const cs = getComputedStyle(t);
+          if ([110, 117, 55, 61].includes(d.id)) {
+            const hex = (rgb) =>
+              "#" +
+              rgb
+                .match(/\d+/g)
+                .slice(0, 3)
+                .map((n) => (+n).toString(16).padStart(2, "0"))
+                .join("");
+            if (contrast(hex(cs.color), hex(cs.backgroundColor)) < 4.5)
+              failures.push([d.id, ms, cs.color, cs.backgroundColor]);
+          }
+          if (d.id === 124 && ms === 320) {
+            const [a, b] = t.querySelectorAll("i");
+            if (a.getBoundingClientRect().top === b.getBoundingClientRect().top)
+              failures.push("124 letters");
+          }
+        }
+        el.remove();
+      }
+      return failures;
+    });
+    assert.deepEqual(checks, []);
+    const colors = await p.evaluate(() => {
+      const d = designs[0],
+        o = defaults(d),
+        div = document.createElement("section");
+      document.body.append(div);
+      div.innerHTML =
+        generate(d, o).both + generate(d, { ...o, bg: "#ff0000" }).both;
+      return [...div.querySelectorAll("button")].map(
+        (e) => getComputedStyle(e).backgroundColor,
+      );
+    });
+    assert.notEqual(...colors);
+    await p.locator("[aria-label=编辑定向填充]").click();
+    await p.selectOption("#f-fill", "split");
+    assert((await p.inputValue("#source")).includes("translateX(-102%)"));
+    await p.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", { value: undefined });
+      document.execCommand = () => false;
+    });
+    await p.click("#copy");
+    assert(
+      await p.evaluate(() => {
+        let t = document.querySelector("#manual textarea");
+        return (
+          t.value.length > 0 &&
+          t.value.length === t.selectionEnd &&
+          document.activeElement === t
+        );
+      }),
+    );
+    assert.deepEqual(errors, []);
+    console.log(
+      "PASS animation samples, independent versions, split variant, copy fallback",
+    );
+    await p.goto(url);
+    await p.addScriptTag({
+      content: `designs.push({id:9876,name:'扩展示例',text:'Sample',size:18,t:600,colors:{background:'#123456',text:'#ffffff',hoverBackground:'#143268',hoverText:'#ffffff'},css:'{{root}}{border-bottom:3px solid goldenrod}'});render()`,
+    });
+    await p.click("[aria-label=编辑扩展示例]");
+    assert.equal(await p.inputValue("#f-size"), "18");
+    assert.equal(await p.inputValue("#f-t"), "600");
+    assert.equal(await p.locator("article").count(), count + 1);
+    console.log("PASS added design, 18px/600ms");
+  } finally {
+    await b.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
