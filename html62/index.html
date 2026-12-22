@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS Form Library · HTML62</title>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/assets.js"></script><script defer src="js/app.js"></script>
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap header-inner"><a href="#top" class="brand"><span class="mark">⌘</span> Form Library</a><span class="version">HTML62 / 视觉样板 V0.4</span></div></header>
+<main class="wrap">
+  <section class="intro"><div><h1>CSS 表单样式库</h1><p>挑选样式、调整细节，复制独立 HTML 和 CSS。</p></div><aside><strong id="total-count">08</strong><span>首批样板 / 36 规划资源</span></aside></section>
+  <section class="toolbar" aria-label="样板筛选">
+    <div class="toolbar-top"><label class="search"><span aria-hidden="true" class="search-icon">⌕</span><input id="search" type="search" placeholder="搜索名称、ID 或场景" aria-label="搜索样板"></label>
+    <div class="backgrounds" role="group" aria-label="预览背景"><span>预览背景</span><button type="button" data-bg="light" aria-pressed="true"><i></i>浅色</button><button type="button" data-bg="white" aria-pressed="false"><i></i>纯白</button><button type="button" data-bg="dark" aria-pressed="false"><i></i>深色</button></div>
+    <button type="button" id="favorites" class="quiet" aria-pressed="false">♡ 收藏 <span id="fav-count">0</span></button></div>
+    <div class="toolbar-bottom"><div class="tabs" role="group" aria-label="资源分类"><button type="button" data-filter="all" aria-pressed="true">全部 <span id="all-count">8</span></button><button type="button" data-filter="field" aria-pressed="false">基础字段 <span id="field-count">4</span></button><button type="button" data-filter="form" aria-pressed="false">完整表单 <span id="form-count">4</span></button></div><span id="count" role="status"></span></div>
+  </section>
+  <section id="field-section"><div class="section-heading"><h2>基础字段</h2><span>独立原生控件</span></div><div class="grid-fields" id="fields"></div></section>
+  <section id="form-section"><div class="section-heading"><h2>完整表单</h2><span>可迁移的布局结构</span></div><div class="grid-forms" id="forms"></div></section>
+  <div id="empty" hidden>没有符合条件的样板。<button type="button" id="clear-filters">清除筛选</button></div>
+  <noscript>工作台需要 JavaScript；所导出的组件本身不需要 JavaScript。</noscript>
+</main>
+<footer class="wrap footer"><span>CSS Form Library · HTML62</span><span>原生 HTML / CSS · 独立离线导出 · 不处理业务数据</span></footer>
+<dialog id="editor" aria-labelledby="editor-title"><div class="editor-header"><div><div id="asset-id" class="asset-id"></div><h2 id="editor-title"></h2></div><button id="close" type="button" aria-label="关闭" class="close">×</button></div>
+  <div class="editor-grid"><div class="editor-left"><div class="preview-label"><strong>实时预览</strong><span>独立编辑实例</span></div><div id="editor-preview" class="stage"></div></div><div class="settings"><div class="setting-head"><h3>视觉参数</h3><button id="reset" type="button" class="quiet">恢复默认</button></div><div id="controls"></div><p id="contrast" class="contrast"></p><p class="helper">定制参数不会跨刷新保存。请复制所需代码。</p></div></div>
+  <div class="code-area"><div class="code-toolbar"><div class="tabs" role="group" aria-label="导出格式"><button data-format="css" aria-pressed="true" type="button">CSS</button><button data-format="html" aria-pressed="false" type="button">HTML</button><button data-format="full" aria-pressed="false" type="button">完整代码</button></div><div class="code-actions"><button id="new-instance" type="button" class="quiet">生成新实例</button><button id="copy" type="button" class="primary">复制 CSS</button></div></div><p id="export-note" class="helper"></p><textarea id="code" aria-label="导出代码" readonly spellcheck="false"></textarea></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
