@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Box Model Lab V1.2 · 盒模型可视化学习体验精细化优化版</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#5548eb" />
+          <rect
+            x="7"
+            y="7"
+            width="20"
+            height="20"
+            rx="3"
+            stroke="white"
+            stroke-width="1.7"
+            fill="none"
+            stroke-dasharray="4 2"
+          />
+          <rect x="11" y="11" width="12" height="12" rx="2" fill="white" /></svg
+        >Box Model Lab <small>V1.2</small>
+      </div>
+      <nav>
+        <button class="on" data-view="0">盒模型实验</button
+        ><button data-view="1">模式对比</button
+        ><button data-view="2">应用案例</button
+        ><button data-view="3">动手练习 <span id="progress"></span></button>
+      </nav>
+      <div class="actions">
+        <button id="help" data-i="help">入门</button
+        ><button id="reset" data-i="reset">重置</button
+        ><button id="export" class="primary" data-i="download">
+          导出 HTML
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="heading">
+          <h2 data-i="tune">盒模型设置</h2>
+          <small>单位 px</small>
+        </div>
+        <div id="controls"></div>
+        <section id="pairControls" hidden>
+          <h3>同样的留白，放在哪里？</h3>
+          <p>
+            固定
+            content-box。两张卡片的内容和边框相同，拖动滑块改变留白的位置与大小。
+          </p>
+          <label for="space">四边留白 <b id="amount"></b></label
+          ><input type="range" id="space" min="0" max="80" value="30" />
+          <div class="seg">
+            <button data-space="0">0px</button
+            ><button data-space="15">15px</button
+            ><button data-space="30">30px</button
+            ><button data-space="50">50px</button>
+          </div>
+          <p>
+            绿色背景延伸到内边距。橙色斜线是外部空间的教学标记，背景不会覆盖外边距。
+          </p>
+        </section>
+      </aside>
+      <section id="lab">
+        <div class="tools">
+          <button id="left" title="收起或展开属性" aria-label="切换属性面板">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <rect x="2" y="3" width="16" height="14" rx="2" />
+              <path d="M7 3V17" />
+            </svg>
+          </button>
+          <button id="undo" title="撤销" data-i="undo"></button
+          ><button id="redo" title="重做" data-i="redo"></button><i></i
+          ><label><input type="checkbox" id="marks" checked />尺寸标注</label
+          ><label><input type="checkbox" id="outline" />轮廓线</label
+          ><label><input type="checkbox" id="diff" />变化对比</label
+          ><label id="nearLabel"
+            ><input type="checkbox" id="near" />相邻元素</label
+          ><span class="push"></span
+          ><button id="zoom" title="切换原大与适应画布" data-i="fit"></button
+          ><button id="right" data-i="code" title="切换代码面板"></button>
+        </div>
+        <div class="seg" id="compareNav" hidden>
+          <button data-study="0">Box-sizing 对比</button
+          ><button data-study="1">Padding / Margin 对比</button>
+        </div>
+        <div id="lesson" hidden></div>
+        <div id="canvas">
+          <div id="ruler">
+            <div class="seg">
+              <button data-ruler="c">内容区</button
+              ><button data-ruler="b">边框盒</button
+              ><button data-ruler="m">含外边距</button>
+            </div>
+            <b id="reading"></b>
+          </div>
+          <div class="seg" id="nearNav" hidden>
+            <button data-flow="0">水平 Flex</button
+            ><button data-flow="1">垂直普通流</button
+            ><button data-flow="2">垂直 Flex</button>
+          </div>
+          <div id="stage"></div>
+          <div id="legend"></div>
+        </div>
+        <div id="tip" data-i="info"><span id="instruction"></span></div>
+        <section id="calc">
+          <div class="heading">
+            <div id="sheets">
+              <button data-sheet="0">尺寸计算</button
+              ><button data-sheet="1">本次变化</button
+              ><button data-sheet="2">原理解析</button>
+            </div>
+            <span class="push"></span>
+            <div class="seg">
+              <button data-axis="0" class="on">宽度</button
+              ><button data-axis="1">高度</button>
+            </div>
+            <button id="collapse" title="折叠计算面板" data-i="down"></button>
+          </div>
+          <div id="math"></div>
+        </section>
+      </section>
+      <section id="code">
+        <div class="heading">
+          <h2 data-i="code">实时代码</h2>
+          <button id="copy" data-i="copy">复制</button>
+        </div>
+        <div class="seg">
+          <button data-code="0" class="on">核心 CSS</button
+          ><button data-code="2">完整 CSS</button
+          ><button data-code="1">HTML</button>
+        </div>
+        <label class="comments"
+          ><input type="checkbox" checked id="comments" />中文注释</label
+        >
+        <pre id="source"></pre>
+        <div id="explain">
+          <div data-i="book">属性解析</div>
+          <h3 id="attr"></h3>
+          <div id="desc"></div>
+        </div>
+      </section>
+    </main>
+    <dialog>
+      <div class="heading">
+        <h2>一分钟认识盒模型</h2>
+        <button data-i="close" title="关闭"></button>
+      </div>
+      <p>
+        从中心向外看，蓝色是内容，绿色是内边距，黄色是边框，橙色是外边距。彩色区域是教学标记，导出的页面只保留实际样式。
+      </p>
+      <p>
+        ①
+        双击画布数字直接编辑，触屏可轻点。拖动白色手柄，观察下方算式。默认四边联动，点击链条图标可单独调节一边。选中手柄后也可以用方向键微调。
+      </p>
+      <p>
+        ② 切换到「模式对比」，观察相同的 width
+        如何产生不同的可见宽度。缩放只影响预览。
+      </p>
+      <p>
+        ③
+        在「应用案例」里调整真实元素，再尝试「动手练习」。重置恢复当前场景，练习进度只在本次页面内保留。
+      </p>
+      <button class="primary" id="begin">分步实验</button
+      ><button>自由探索</button>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <input type="number" id="direct" aria-label="编辑画布数值" hidden />
+    <div id="float"></div>
+    <script src="js/media.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
