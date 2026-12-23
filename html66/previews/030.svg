@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225">
+<rect x="0" y="0" width="400" height="225" rx="0" fill="#f9fbff"/>
+<rect x="22" y="24" width="86" height="177" rx="5" fill="#edf1f9"/>
+<rect x="32" y="42" width="65" height="9" rx="4.5" fill="#5f708e"/>
+<rect x="33" y="70" width="10" height="10" rx="2" fill="#7568df"/>
+<rect x="50" y="72" width="42" height="5" rx="2.5" fill="#aab9d1"/>
+<rect x="33" y="95" width="10" height="10" rx="2" fill="#aab9d1"/>
+<rect x="50" y="97" width="42" height="5" rx="2.5" fill="#aab9d1"/>
+<rect x="33" y="120" width="10" height="10" rx="2" fill="#aab9d1"/>
+<rect x="50" y="122" width="42" height="5" rx="2.5" fill="#aab9d1"/>
+<rect x="33" y="145" width="10" height="10" rx="2" fill="#aab9d1"/>
+<rect x="50" y="147" width="42" height="5" rx="2.5" fill="#aab9d1"/>
+<rect x="120" y="24" width="79.3333" height="83.5" rx="5" fill="#dde5f3"/>
+<g transform="translate(159.667 65.75) scale(1.20)" stroke="#94a6c3" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M-16 11 -4 -4 3 4 8 -2 16 11Z"/><circle cx="6" cy="-9" r="3"/></g>
+<rect x="209.333" y="24" width="79.3333" height="83.5" rx="5" fill="#dde5f3"/>
+<g transform="translate(249 65.75) scale(1.20)" stroke="#94a6c3" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M-16 11 -4 -4 3 4 8 -2 16 11Z"/><circle cx="6" cy="-9" r="3"/></g>
+<rect x="298.667" y="24" width="79.3333" height="83.5" rx="5" fill="#dde5f3"/>
+<g transform="translate(338.333 65.75) scale(1.20)" stroke="#94a6c3" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M-16 11 -4 -4 3 4 8 -2 16 11Z"/><circle cx="6" cy="-9" r="3"/></g>
+<rect x="120" y="117.5" width="79.3333" height="83.5" rx="5" fill="#dde5f3"/>
+<g transform="translate(159.667 159.25) scale(1.20)" stroke="#94a6c3" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M-16 11 -4 -4 3 4 8 -2 16 11Z"/><circle cx="6" cy="-9" r="3"/></g>
+<rect x="209.333" y="117.5" width="79.3333" height="83.5" rx="5" fill="#dde5f3"/>
+<g transform="translate(249 159.25) scale(1.20)" stroke="#94a6c3" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M-16 11 -4 -4 3 4 8 -2 16 11Z"/><circle cx="6" cy="-9" r="3"/></g>
+<rect x="298.667" y="117.5" width="79.3333" height="83.5" rx="5" fill="#dde5f3"/>
+<g transform="translate(338.333 159.25) scale(1.20)" stroke="#94a6c3" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M-16 11 -4 -4 3 4 8 -2 16 11Z"/><circle cx="6" cy="-9" r="3"/></g>
+</svg>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="浏览经典网页布局线框图，预览响应式 Flexbox 与 Grid 示例，复制 HTML 和 CSS 或下载独立网页与组件源码。">
+<title>Layout Gallery V1.2.2 · 网页布局组件库</title>
+<link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+<h2 class="gallery-title"><span aria-hidden="true"><i></i><i></i><i></i></span>Layout Gallery</h2>
+<p>从 SVG 线框图看懂网页结构，通过实景预览学习 Flexbox 和 Grid 响应式布局。点击案例可复制代码或下载完整网页。</p>
+<main></main>
+<button id="top" data-icon="up" title="回到顶部" hidden></button>
+<dialog aria-labelledby="title">
+  <div class="bar head">
+    <button id="prev" data-icon="left" title="上一个案例（←）"></button>
+    <button id="next" data-icon="right" title="下一个案例（→）"></button>
+    <b id="title"></b><select id="variant" aria-label="布局变体"></select>
+    <div class="devices">
+      <button id="full" data-icon="desktop" title="自适应宽度">自适应</button>
+      <button id="tablet" data-icon="tablet" title="平板 · 最大 768px">平板</button>
+      <button id="mobile" data-icon="mobile" title="手机 · 最大 390px">手机</button>
+    </div>
+    <button id="open" data-icon="open" title="新标签页预览"></button>
+    <button id="close" data-icon="close" title="关闭（Esc）"></button>
+  </div>
+  <div class="stage"><iframe title="布局实际效果"></iframe></div>
+  <pre tabindex="0" aria-label="案例源代码"></pre>
+  <div class="bar tools">
+    <button id="preview">预览</button><button id="html">HTML</button><button id="css">CSS</button>
+    <small id="hint"></small>
+    <button id="copy" data-icon="copy"><span>复制 HTML</span></button>
+    <button id="both" data-icon="layers" title="复制 style 和 HTML 片段"><span>复制组合代码</span></button>
+    <div class="menu">
+      <button id="download" data-icon="down" aria-expanded="false">下载</button>
+      <div id="options" hidden>
+        <small id="local-tip" hidden>离线导出时，请在 images 文件夹内全选 WebP 图片。仅在当前页面读取。</small>
+        <button id="single" data-icon="file">单文件 HTML · 内含图片</button>
+        <button id="source" data-icon="zip">源码 ZIP · 分离样式和图片</button>
+      </div>
+    </div>
+  </div>
+  <output role="status"></output>
+</dialog>
+<script src="js/cases.js"></script>
+<script src="js/gallery.js"></script>
+</body></html>
