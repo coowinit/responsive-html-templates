@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Container Lab V1.2 Final · 容器布局可视化交互教学增强版</title>
+<link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/workbench.css"><link rel="stylesheet" href="css/learn.css"></head>
+<body>
+<header>
+<div class="row"><button class="brand" data-a="menu" title="打开实验室菜单"><i>◫</i> Container Lab <small>V1.2 Final</small></button>
+<button data-a="library" data-svg="plus" title="添加组件"></button><button id="undo" data-a="undo" data-svg="undo" title="撤销 Ctrl+Z"></button><button id="redo" data-a="redo" data-svg="redo" title="重做 Ctrl+Y"></button><button data-a="history" data-svg="history" title="操作记录"></button></div>
+<div class="row devices"><button data-dev="0" data-svg="desktop" title="桌面 1080px"></button><button data-dev="1" data-svg="tablet" title="平板 820px"></button><button data-dev="2" data-svg="phone" title="手机 390px"></button></div>
+<div class="row"><button data-a="cases">案例</button><button data-a="lessons">练习</button><button data-a="guide" data-svg="help" title="一分钟入门"></button><button id="navbtn" data-a="nav" data-svg="layers" title="结构树"></button><button data-a="learn" id="learn" data-svg="code" title="学习模式 · 查看代码"></button><button data-a="preview" id="preview" data-svg="eye" title="纯预览"></button><button data-a="export" class="primary">导出 ↓</button></div>
+</header>
+<main>
+<aside id="left"><div id="caption"></div><div id="panetabs"></div><div id="panel"></div></aside>
+<section id="middle">
+<div class="row subnav"><button data-a="fold" data-svg="sidebar" title="折叠属性栏"></button><div id="crumb"></div><small id="pixels" class="push"></small><button data-a="zoom" id="zoom"></button><button data-a="guides" id="guides">盒模型</button></div>
+<div id="ruler" class="row"><label><input type="checkbox" id="edges" checked>边界</label><label><input type="checkbox" id="axis" checked>辅助线</label><input id="slider" type="range" aria-label="画布宽度" min="320" max="1440"><input type="number" min="320" max="1440" id="measure" aria-label="画布像素宽度"><small id="deviceName"></small></div><div id="workspace"><div id="surface"><div class="screen"><iframe title="网页布局画布" sandbox="allow-same-origin"></iframe></div><div id="overlay"></div><div class="gripper" data-dir="-1" title="拖动模拟屏宽"></div><div class="gripper" data-dir="1" title="拖动模拟屏宽"></div></div><div id="welcome"></div></div>
+<div id="dropnote"></div><div id="handle"></div>
+<div class="row legend"><span>▢ 选中</span><span>▧ 父级</span><span>▢ 直接子项</span><span id="boxlegend">内边距 / 外边距</span><small class="push" id="stats"></small></div>
+<div id="bottom"><div class="row"><button data-info="why">布局解析</button><button data-info="change">本次变化</button><button data-info="task">动手练习</button><button data-a="check" class="push">检查答案</button><button id="minimize" data-svg="down" title="收起教学区" aria-controls="info" aria-expanded="true"></button></div><div id="info"></div></div>
+</section>
+<aside id="code"><div class="row"><b>&lt;/&gt;　实时代码</b><label class="push"><input type="checkbox" id="comments" checked> 中文注释</label><button data-a="copy">复制</button></div><div class="tabs"><button data-tab="local">当前 CSS</button><button data-tab="css">完整 CSS</button><button data-tab="media">响应式</button><button data-tab="html">HTML</button></div><pre id="source"></pre><div id="help"></div></aside>
+</main>
+<div id="structure"><div class="row" id="grip"><button data-a="collapse" data-svg="fold" title="收起或展开全部"></button><b>结构 <small>Structure</small></b><button data-a="new" data-svg="plus" title="添加容器"></button><button data-a="nav" data-svg="close" title="隐藏结构树"></button></div><div class="row names"><label><input type="checkbox" id="types" checked> 显示布局类型</label><button class="push" data-a="dock">归位</button></div><div id="tree"></div><small class="foot">双击改名 · 拖动排序或嵌套</small><div id="nodeActions" role="group" aria-label="选中节点操作"><button data-a="duplicate" title="复制到同级下一项" disabled><span data-icon="copy"></span>复制</button><button data-a="up" title="在同级中上移" disabled><span data-icon="moveUp"></span>上移</button><button data-a="down" title="在同级中下移" disabled><span data-icon="moveDown"></span>下移</button><button data-a="move" title="移动到其他容器" disabled><span data-icon="transfer"></span>移动到</button><button data-a="delete" title="删除选中项及其内容" disabled><span data-icon="bin"></span>删除</button></div></div>
+<dialog><div class="row"><b id="title"></b><button class="push" data-a="close">✕</button></div><div id="modal"></div></dialog>
+<div id="toast" role="status"></div><input hidden type="file" id="upload" accept="image/png,image/jpeg,image/webp"><input hidden type="file" id="import" accept=".json">
+<script src="js/layout.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/workbench.js"></script>
+<script src="js/learn.js"></script><script src="js/practice.js"></script><script src="js/actions.js"></script></body></html>
