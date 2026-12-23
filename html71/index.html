@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Background Lab V1.2 Final · CSS 背景与图片定位可视化学习体验精细化优化版
+    </title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="10" fill="#6052e8" />
+          <g fill="none" stroke="white" stroke-width="2">
+            <rect x="6.5" y="7" width="21" height="20" rx="4" />
+            <path d="M7 23l7-8 6 7 4-4 3 4" />
+          </g>
+          <circle fill="white" cx="22" cy="12.5" r="2.4" /></svg
+        >Background Lab <small title="V1.2 Final">V1.2</small>
+      </div>
+      <nav id="tabs"></nav>
+      <div class="actions">
+        <button id="help" data-i="help" title="入门说明">入门</button
+        ><button id="reset" data-i="reset" title="重置当前实验">重置</button
+        ><button
+          id="export"
+          class="primary"
+          data-i="download"
+          title="导出完整网页"
+        >
+          导出 HTML
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="bar">
+          <b data-i="tune">实验设置</b><button id="guide">属性速查</button>
+        </div>
+        <div id="controls"></div>
+      </aside>
+      <section id="lab">
+        <div class="bar tools">
+          <div class="actions">
+            <button id="undo" title="撤销" data-i="undo"></button
+            ><button id="redo" title="重做" data-i="redo"></button>
+            <div id="devices"></div>
+          </div>
+          <div class="actions">
+            <button id="fit" data-i="fit">适应</button
+            ><button id="toggle" data-i="code">代码</button>
+          </div>
+        </div>
+        <div id="lesson" hidden></div>
+        <div id="board">
+          <div id="legendInfo" hidden></div>
+          <div id="dragInfo" hidden></div>
+          <div id="stage"></div>
+          <div id="compare"></div>
+          <iframe hidden id="fixed" title="固定背景滚动实验"></iframe>
+        </div>
+        <div id="legend">
+          <button id="frameOnly">仅看容器</button
+          ><select id="level" aria-label="辅助线">
+            <option value="2">详细解析</option>
+            <option value="1">基础辅助</option>
+            <option value="0">纯净预览</option></select
+          ><span title="用来计算背景尺寸和位置的区域">定位区域</span
+          ><span title="第一张背景图的完整边界">完整图片</span
+          ><span title="绘制范围以外的图片">裁切区域</span
+          ><span title="百分比模式下图片与定位区的对应点">定位点</span
+          ><span id="blankKey">留白</span><span id="tileKey">图块</span
+          ><small id="scale"></small>
+        </div>
+        <div id="tip" data-i="info"><span></span></div>
+        <section id="analysis">
+          <div class="bar">
+            <div id="sub"></div>
+            <button id="fold" aria-controls="detail" data-i="down" title="折叠或展开解析"></button>
+          </div>
+          <div id="detail"></div>
+        </section>
+      </section>
+      <section id="code">
+        <div class="bar">
+          <b data-i="code">实时代码</b><button id="back">返回画布</button
+          ><button id="copy" data-i="copy">复制</button>
+        </div>
+        <div id="langs"></div>
+        <label><input type="checkbox" checked id="comments" />中文注释</label>
+        <pre id="source"></pre>
+        <article>
+          <b data-i="book">知识卡片</b>
+          <h3></h3>
+          <p></p>
+          <code></code>
+          <div id="useNote"></div>
+        </article>
+      </section>
+    </main>
+    <dialog>
+      <div class="bar">
+        <b>背景实验 · 入门与属性速查</b
+        ><button id="close" data-i="close" title="关闭"></button>
+      </div>
+      <div id="manual"></div>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+    <script src="js/app.js"></script>
+  </body>
+</html>
