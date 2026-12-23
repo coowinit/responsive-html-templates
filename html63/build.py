@@ -1,6 +1,12 @@
+"""从分目录源码生成无需网络的 HTML。"""
 from pathlib import Path
+import re
 p=Path(__file__).resolve().parent
-h=(p/'index.html').read_text(encoding='utf-8')
-for src,tag,old in [('css/style.css','style','<link rel="stylesheet" href="css/style.css">'),('js/app.js','script','<script src="js/app.js"></script>')]:
- h=h.replace(old,'<'+tag+'>\n'+(p/src).read_text(encoding='utf-8')+'\n</'+tag+'>')
-(p/'Flexbox-Lab.html').write_text(h,encoding='utf-8')
+html=(p/'index.html').read_text(encoding='utf8')
+def bundle(match):
+    path=match.group(1) or match.group(2)
+    data=(p/path).read_text(encoding='utf8')
+    kind='style' if path.endswith('.css') else 'script'
+    return f'<{kind}>\n{data}\n</{kind}>'
+html=re.sub(r'<link rel="stylesheet" href="([^"]+)">|<script src="([^"]+)"></script>',bundle,html)
+(p/'Flexbox-Lab.html').write_text(html,encoding='utf8')

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flexbox Lab · Flex 布局实验室</title>
+<title>Flexbox Lab V2.1 Final · 弹性布局可视化学习体验优化版</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#fff;--ink:#1d263b;--mut:#647189;--line:#e1e6ef;--sub:#f6f8fc;--blue:#5149e4;--soft:#eeefff;--dot:#dbe1ed;--axis:#db5065;--cross:#2580dc}
@@ -155,30 +155,243 @@ aside{padding:16px}
 .choice button span{min-width:0}
 
 </style>
-</head>
-<body>
+<style>
+main{grid-template-columns:clamp(264px,21vw,322px) minmax(0,1fr) clamp(335px,27vw,444px)}
+#controls{border-right:1px solid var(--line)}
+#left,#right{padding:0;border:0;margin-top:19px}
+#right{border-top:1px solid var(--line);padding-top:16px}
+.switch{display:flex;background:var(--sub);border-radius:9px;padding:4px}
+.switch button{flex:1}
+#split{display:none}
+.demoBar{background:var(--bg);padding:7px 15px;border-bottom:1px solid var(--line)}
+.demoBar b{font-size:13px}
+#code{display:flex;flex-direction:column;min-height:0;min-width:0;background:#141d30}
+#code .bar,.codeTitle{display:flex;align-items:center;flex-wrap:wrap;padding:10px 14px;gap:4px}
+.codeTitle{color:white;padding:16px;border-bottom:1px solid #ffffff19}
+.codeTitle b:before{content:'</> ';color:#a397ff;font: bold 16px monospace}
+#code button{font-size:12px;padding:6px 8px}
+.codeTitle button{background:#ffffff10}
+#code .bar button.on{background:#5149df}
+#source{flex:1;min-height:0;position:relative;padding:14px}
+#source pre{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.95 Consolas,monospace}
+#source pre i{width:24px;font-size:11px}
+.decl{cursor:pointer;border-radius:4px}
+.decl:hover,.decl:focus{background:#37445c}
+.flash{animation:flash21 1.9s ease-out}
+@keyframes flash21{from{background:#6550ca}to{background:transparent}}
+#explain21{background:#1d2941;border-top:1px solid #ffffff21;padding:20px;font-size:13px;line-height:1.75}
+#explain21 b{color:#86dfec;font: bold 14px monospace}
+#explain21 small{color:#9baeca}
+/* 两个动作使用相同的 28px 方框与 16px 图形。 */
+#controls details{padding:0;border-top:1px solid var(--line)}
+#controls details[open]{padding-bottom:12px}
+#controls summary{margin:0;min-height:44px;gap:0;display:flex;align-items:center;font:650 14px/20px system-ui,"Microsoft YaHei",sans-serif;list-style:none}
+#controls summary::-webkit-details-marker,#controls summary:after{display:none;content:none}
+#controls summary>svg{margin-right:7px;flex:none}
+#controls summary button,#controls summary .arrow23{box-sizing:border-box;display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;line-height:0;padding:0;border:0;color:var(--mut);border-radius:6px}
+#controls summary button{margin-left:auto}
+#controls summary .arrow23{margin-left:4px}
+#controls summary :is(.arrow23,button) svg{color:inherit;display:block;width:16px;height:16px;transition:transform .18s ease;transform-origin:center}
+#controls details[open] .arrow23 svg{transform:rotate(180deg)}
+#controls summary:hover{background:var(--sub)}
+#controls summary :is(button,.arrow23):hover,#controls details[open] summary .arrow23{color:var(--blue);background:var(--soft)}
+#controls details::details-content{transition:content-visibility .2s allow-discrete,block-size .2s ease;interpolate-size:allow-keywords;overflow:clip;block-size:0}
+#controls details[open]::details-content{block-size:auto}
+#controls{padding:15px;scrollbar-width:thin}
+#controls summary{font-size:14px;list-style:none}
+#controls details .choice{margin:4px 0 10px}
+#controls .group{margin:0 0 5px;font:12px Consolas,monospace}
+#controls .field{position:relative;margin:8px 0}
+#controls .one{display:none;position:absolute;right:1px;padding:3px;background:var(--bg);color:var(--blue);line-height:0}
+#controls .field:hover .one{display:block}
+#controls .field:has(select) .one{right:21px}
+#controls .desc{display:block;font-size:11px;line-height:1.45;color:var(--mut)}
+#controls .entry{display:flex;gap:5px;margin-bottom:12px}
+.entry button{flex:1;border:1px solid var(--line);font-size:13px}
+#start,.switch button.on{background:var(--soft);color:var(--blue)}
+.switch button.on{background:var(--bg);box-shadow:0 2px 6px #1111}
+.quick{display:flex;flex-wrap:wrap;gap:4px}
+.quick button{border:1px solid var(--line);font:12px monospace}
+.basic .pro,[hidden]{display:none!important}
+#code .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:7px 10px}
+#code .codeTitle{padding:14px 10px}
+.codeTitle label{font-size:12px;cursor:pointer}
+#code .codeTitle button{padding:5px 8px}
+#code #source{flex:1;height:auto;min-height:0;position:relative;overflow:auto}
+#code pre{font:13px/1.8 Consolas,monospace;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+#code pre i{width:23px;font-size:11px}
+#code .hideNums i{display:none}
+#code .decl{display:inline-block;width:100%;cursor:pointer}
+#code .comment{display:block;padding:5px 0 0 32px;color:#9ad7bb;white-space:normal;font:12px/1.6 monospace}
+#code .decl:is(:hover,.hot){background:#433e87}
+#code u{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+#code u:hover{background:#ffe59c;color:#252434}
+#explain21{padding:16px;min-height:120px}
+#explain21 b,#source b{color:#8cdcec}
+#explain21 p{margin:6px 0;color:#e1ebff}
+#explain21 small,#source small{color:#b8c9df}
+#source table{width:100%;border-collapse:collapse;text-align:right;font:13px/2 monospace}
+#source td,#source th{border-bottom:1px solid #ffffff21}
+#desk{padding:8px 15px 13px;border-top:1px solid var(--line)}
+#desk .row{gap:4px;margin-bottom:6px;flex-wrap:wrap}
+#desk button{font-size:12px}
+#desk .on,#layers button.on{background:#5747df;color:white}
+#info{padding:10px 14px;background:var(--soft);border-radius:9px;line-height:1.75;font-size:13px;height:77px;overflow:auto}
+#info b,#desk [data-act=more],#caption{color:var(--blue)}
+#hint{padding:9px 15px;font-size:12px;min-height:40px}
+del,ins{padding:1px 4px;border-radius:3px;background:#ffdddf;color:#9f2a33;text-decoration:none}
+ins{background:#d4f8e7;color:#0b6342}
+#layers,#task{padding:7px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+#task{background:var(--soft)}
+#task .row,#content .row,.demoBar,#legend,#center>.bar,#tools{flex-wrap:wrap}
+#layers button,#task button{padding:4px 7px;font-size:12px}
+#center>.bar{min-height:48px;gap:5px}
+.demoBar{gap:6px;font-size:13px}
+#tools,#legend{padding:7px 12px;gap:9px}
+#legend button{padding:4px 5px}
+#view .frame{padding:42px 30px 32px 48px}
+#view .tile.selected{outline:2px solid var(--blue);outline-offset:3px}
+#view .overlay{z-index:5}
+.mark{position:absolute;pointer-events:none;border-radius:6px;text-align:center;color:white;font:600 12px/24px system-ui}
+.mark.line{background:#4833cc35;outline:2px solid #6b52f5}
+.mark.positive{background:repeating-linear-gradient(45deg,#13cd8ea6 0 4px,#19c68980 4px 10px)}
+.mark.negative{background:repeating-linear-gradient(45deg,#e7456188 0 4px,#ff99a366 4px 10px);max-width:100%}
+.mark.outlineFx{border:2px dashed #222b72}
+#view:is([data-axis=main],[data-focus=main]) .overlay svg>g:first-of-type,#view:is([data-axis=cross],[data-focus=cross]) .overlay svg>g:nth-of-type(2){stroke-width:2.5;filter:drop-shadow(0 0 3px #7356ff66)}
+#view[data-focus=gap] .zones{filter:saturate(2)}
+#controls .hot{outline:2px solid #8c79ef;outline-offset:1px;border-radius:6px}
+#tip{position:fixed;pointer-events:none;white-space:pre-line;background:#121c32ef;color:white;border-radius:8px;font-size:12px;line-height:1.8;padding:8px 12px;z-index:4000}
+dialog{width:min(800px,95vw)}
+#content progress{width:100%;accent-color:var(--blue)}
+#content .cards button{white-space:normal}
+#content .cards b,#content .cards small{display:block}
+#content .cards small{margin-top:6px;line-height:1.65}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.scroll{overflow:auto;padding:6px 0}
+.model,#play{background:var(--soft);border:1px dashed #9084ec;overflow:visible}
+.model>div,#play>div{border-radius:6px;color:white;display:grid;place-items:center;font-weight:600}
+#play{height:210px;max-width:100%;margin:12px auto}
+#play>div{background:#574bea;width:74px;height:40px;flex:none}
+#play>div:nth-child(even){background:#198c88}
+#sample{background:#141d30;color:#c3f0d1;padding:16px;border-radius:9px;margin:15px 0;white-space:pre-wrap}
+.scale{display:flex;background:var(--sub);height:28px;border-radius:6px;overflow:hidden;margin-bottom:12px}
+.scale i{background:#4977e7}
+.scale i.gain{background:#14b78d}
+.scale i.loss{background:repeating-linear-gradient(45deg,#d9364d 0 4px,#ec6f7f 4px 10px)}
+.saved{padding:7px;border-top:1px solid var(--line)}
+@media(max-width:1280px){header{padding:0 10px}nav{gap:2px}header button{padding:6px 5px}#controls{padding:10px}#center>.bar button,.demoBar button{padding:4px}#code .codeTitle b:before{content:''}}
+@media(max-width:1140px){header{height:auto;min-height:60px;flex-wrap:wrap}main{grid-template-columns:250px minmax(0,1fr) 290px}header strong{font-size:16px}header button{font-size:12px}#code .codeTitle{padding:9px 6px}#code .codeTitle label{font-size:11px}#code .codeTitle button{padding:5px}#desk button{padding:4px}#tools,#legend{gap:4px}}
+@media(min-width:951px) and (max-height:860px){#center>.bar,#tools,.demoBar,#legend{min-height:34px;padding:3px 8px}#desk{padding:4px 10px}#desk .row{margin-bottom:3px}#info{height:59px;padding:5px 10px}#hint{min-height:29px;padding:5px 10px}#view .frame{padding-block:32px 22px}#view{min-height:180px}#explain21{padding:10px}}
+@media(max-width:950px){main{display:flex;flex-direction:column;height:auto}header{padding:8px;justify-content:center}nav{flex-wrap:wrap;justify-content:center}#center{order:-2;flex:none;height:900px}#controls,#code,#center{width:100%;max-width:none}#controls{overflow:visible}#code{order:-1;flex:none;height:560px}.duo{grid-template-columns:1fr}#task .row{gap:4px}}
+@media(max-width:540px){#tools button,#desk button,.demoBar button{font-size:11px;padding:4px}#caption{font-size:11px}#info{height:94px}#desk{padding:6px}#view .frame{padding-inline:36px 17px}#legend{font-size:11px}#code pre{font-size:12px}}
+.mark.loss{border:2px dashed #ff536e;text-shadow:0 1px 2px #0006;background:linear-gradient(#c01c42 21px,transparent 21px);font:600 12px/20px system-ui}
+
+</style><style>
+@media(min-width:951px){
+ main{--left:clamp(300px,22vw,320px);--right:clamp(340px,26vw,380px);grid-template-columns:var(--left) minmax(0,1fr) var(--right)}
+ main.hideLeft{--left:0px}main.hideRight{--right:0px}
+ .hideLeft #controls,.hideRight #code{display:none}
+ #center{grid-column:2}#code{grid-column:3}
+}
+@media(min-width:951px) and (max-width:1170px){main{--left:254px;--right:299px}}
+@media(max-width:950px){.foldBtn{display:none}}
+.expanded .foldBtn{display:none}
+#center>.bar button{padding:5px 6px;white-space:nowrap}
+#center>.bar{gap:3px}
+#center>.bar [data-do=add]{margin-left:6px}
+.foldBtn{font-size:17px;color:var(--mut)}
+#right h2{border-top:2px solid var(--line);padding-top:16px;flex-wrap:wrap}
+#right h2 small{color:var(--blue);overflow-wrap:anywhere}
+#right .chips{margin-bottom:14px}
+.quickLabel{color:var(--mut);font-size:12px;border-left:1px solid var(--line);padding-left:12px}
+.demoBar{gap:4px}
+#code .decl strong{font-weight:500;color:#ffc891}
+#code .decl sup{color:#e9b9ff;vertical-align:baseline;font-size:inherit}
+#code .decl em{color:#92dbff}
+#code .comment{color:#99b9ad}
+#code .decl + b{color:#87def8}
+#splitFlex{padding:10px 14px;background:#1b2a45;color:#e0ecff;font-size:12px}
+#splitFlex button{background:#30435e;color:#e3eeff;border:0;padding:4px 7px;font-size:12px}
+#splitFlex button:hover{background:#6356db}
+#splitFlex .row{gap:4px;flex-wrap:wrap}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}
+#splitFlex .parts button{font:11px/1.5 monospace;overflow-wrap:anywhere;padding:6px 0}
+.parts strong{display:block;color:#83f3da;font-size:15px}
+#splitFlex small{display:block;margin-top:6px;color:#b4c8de}
+#source article{font-size:13px;line-height:1.75;color:#c3cee1;padding:5px 4px 18px;border-bottom:1px solid #33425b}
+#source h4{color:white;margin:18px 0 6px}
+#source article p{padding:10px;background:#253553;border-radius:7px}
+.ratio{display:grid;grid-template-columns:24px auto 1fr 58px;gap:7px;align-items:center;font:12px/2.5 monospace}
+.ratio i{background:#2e3b55;height:7px;border-radius:5px}
+.ratio u{display:block;height:100%;background:#6ad6bc;border-radius:5px}
+#info{height:83px;line-height:1.65}
+#info .try{float:right;background:var(--bg);color:var(--blue);font-size:12px;padding:4px 8px}
+#info span,#feedback code{color:var(--blue)}
+#hold{touch-action:none;user-select:none}
+#hold:active{color:var(--blue);background:var(--soft)}
+#desk .row{gap:3px;flex-wrap:wrap}
+#desk button{padding:5px 7px;font-size:12px}
+#feedback{display:block;line-height:1.6}
+#code{min-height:0}
+@media(max-width:1190px){.quickLabel{display:none}#desk button{font-size:11px;padding:4px}#info{height:98px}}
+@media(max-width:950px){#code{min-height:650px}}
+@media(max-width:540px){#splitFlex{padding:8px}.demoBar{gap:2px}#info{height:112px}}
+.rule21{display:block;border-top:1px solid #ffffff21;margin:0 0 10px}.try{margin-left:6px}#feedback{overflow-wrap:anywhere}
+#hold.isHeld{color:var(--blue);background:var(--soft)}
+#controls summary .arrow23,#controls summary button{align-self:center}
+#controls summary:focus-visible,button:focus-visible,.decl:focus-visible,.tile:focus-visible{outline:2px solid #8975ff;outline-offset:2px}
+.handle{touch-action:none}
+#controls details summary{cursor:pointer}
+#task,#hint,#legend,#center>.bar,#tools,.demoBar{flex-shrink:0}
+#stage{overflow:auto}
+#controls .field:focus-within .one{display:block}
+#right h2 small{max-width:62%}
+#content .saved b{overflow-wrap:anywhere}
+#task .row b{overflow-wrap:anywhere;max-width:100%}
+@media(min-width:951px) and (max-width:1100px){
+ #center>.bar{padding:4px;gap:1px}
+ #center>.bar button{font-size:12px;padding:4px}
+ #center>.bar [data-do=add]{margin-left:2px}
+ #legend{gap:6px;font-size:11px}
+ #legend button{font-size:11px;padding:2px 4px}
+ #desk{padding:5px}
+ #desk button{padding:4px 3px}
+ #code .bar button{padding:5px 1px}
+ #code .codeTitle{gap:3px}
+}
+@media(max-width:950px){
+ #center{height:clamp(740px,94dvh,880px)}
+ #controls{height:auto;flex:none}
+ #controls .field .one{display:block}
+ #play{overflow:auto}
+ #content{max-width:100%;overflow:auto}
+ #legend{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,#controls details::details-content{transition:none!important;animation:none!important}}
+
+</style></head>
+<body class="basic">
 <header>
-<strong><svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><rect width="32" height="32" rx="9"/><path stroke="white" stroke-width="4" d="M8 8v16m8-13v10m8-14v18"/></svg>Flexbox Lab <small>V1.1</small></strong>
-<nav><button data-do="free" class="on">自由实验</button><button data-do="learn">属性学习</button><button data-do="examples">案例库</button></nav>
-<div class="row"><button data-do="theme" title="切换深浅主题" aria-label="切换主题"><svg width="16" height="16" viewBox="0 0 20 20" style="vertical-align:middle"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg></button><button data-do="reset">↺ 重置</button><button class="primary" data-do="export">导出 HTML</button></div>
+<strong><svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><rect width="32" height="32" rx="9"/><path stroke="white" stroke-width="4" d="M8 8v16m8-13v10m8-14v18"/></svg>Flexbox Lab <small title="V2.1 Final">V2.1</small></strong>
+<nav><button data-do="free" class="on">布局实验</button><button data-act="path">学习路径</button><button data-do="learn">属性学习</button><button data-do="examples">布局案例</button><button data-act="pairs">写法对比</button><button data-act="quiz">练习挑战</button><button data-act="progress" id="progress">进度</button></nav>
+<div class="row"><button data-act="plans">我的方案</button><button data-do="theme" title="切换深浅主题" aria-label="切换主题"><svg width="16" height="16" viewBox="0 0 20 20" style="vertical-align:middle"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg></button><button data-do="reset">↺ 重置</button><button class="primary" data-do="export">导出 HTML</button></div>
 </header>
 <main>
-<aside id="left"></aside>
+<aside id="controls"><div class="entry"><button id="start" data-act="intro">▷ 一分钟入门</button><button data-act="space">弹性空间实验</button></div><div class="switch"><button class="on" data-level="0">基础模式</button><button data-level="1">进阶模式</button></div><div id="left"></div><div id="right"></div></aside>
 <section id="center">
-<div class="bar"><button class="soft" data-do="add">＋ 添加元素</button><button data-do="duplicate">复制</button><button data-do="remove">删除</button><span class="push"></span><button data-do="compare">对比</button><button data-do="guides">辅助线⌄</button><button data-do="expand" title="展开或还原画布" aria-label="展开画布">⛶</button></div>
-<div id="stage">
-<div id="tools"><select id="device" aria-label="容器宽度"><option value="100%">自适应宽度</option><option value="375px">手机 375</option><option value="768px">平板 768</option><option value="1024px">笔记本 1024</option><option value="1440px">桌面 1440</option><option value="" disabled>自定义</option></select><span id="measure"></span><span class="push"></span><button data-do="equal">统一尺寸</button><button data-do="random">随机尺寸</button></div>
+<div class="bar"><button id="leftToggle" class="foldBtn" title="收起或展开属性" aria-label="切换属性面板">◧</button><button data-act="undo" title="撤销">↶</button><button data-act="redo" title="重做">↷</button><button class="soft" data-do="add">＋ 添加元素</button><button data-do="duplicate">复制</button><button data-do="remove">删除</button><span class="push"></span><button data-do="compare" title="固定当前画布进行对比">对比</button><button data-do="guides">辅助线⌄</button><button data-do="expand" title="展开或还原画布" aria-label="展开画布">⛶</button><button id="rightToggle" class="foldBtn" title="收起或展开代码" aria-label="切换代码面板">◨</button></div>
+<div id="task" hidden></div><div class="row demoBar"><button class="soft" data-act="layers">认识 Flexbox</button><b id="caption">自由实验</b><span class="push"></span><small class="quickLabel">快速实验</small><button data-act="grow">放大</button><button data-act="shrink">收缩</button><button data-act="wrap">换行</button></div><div id="layers" hidden></div><div id="stage">
+<div id="tools"><select id="device" aria-label="容器宽度"><option value="100%">自适应宽度</option><option value="375px">手机 375</option><option value="768px">平板 768</option><option value="1024px">笔记本 1024</option><option value="1200px">桌面 1200</option><option value="" disabled>自定义</option></select><span id="measure"></span><span class="push"></span><button data-do="equal">统一尺寸</button><button data-do="random">随机尺寸</button></div>
 <div id="view"></div>
 <div id="legend"></div>
 </div>
 <div id="hint" role="status"></div>
-<div id="code"><div id="split" tabindex="0" role="separator" aria-label="调整代码区高度" aria-orientation="horizontal" title="上下拖动调整高度，双击恢复默认高度"></div>
-<div class="bar"><button data-tab="CSS">CSS</button><button data-tab="HTML">HTML</button><button data-tab="calc">空间计算</button><span class="push"></span><button data-do="edit">编辑</button><button data-do="copy">复制代码</button><button data-do="fold" aria-label="折叠代码">⌄</button></div>
-<div id="source"></div>
-</div>
-</section>
-<aside id="right"></aside>
+<section id="desk"><div class="row"><button data-info="why" class="on">为什么会这样</button><button data-info="diff">本次变化</button><button data-info="item">选中元素</button><span class="push"></span><button id="hold" title="按住查看上次修改前的画布" disabled>按住看修改前</button><button data-act="more">查看全部 ›</button></div><div id="info"></div></section></section>
+<div id="code"><div class="codeTitle"><b>实时生成</b><label><input type="checkbox" id="comments" checked> 中文注释</label><label><input type="checkbox" id="nums" checked> 行号</label><span class="push"></span><button data-do="edit">编辑</button><button data-do="copy">复制</button></div>
+<div class="bar"><button data-tab="CSS">核心 CSS</button><button data-tab="full">完整 CSS</button><button data-tab="HTML">HTML</button><button data-tab="guide">代码讲解</button><button data-tab="calc">空间计算</button><button data-act="short" id="short">简写 flex</button></div>
+<section id="splitFlex" hidden></section><div id="source"></div><div id="explain21"></div></div>
 </main>
+<div id="tip" hidden></div>
 <dialog><div class="bar"><b id="title"></b><span class="push"></span><button data-do="close" aria-label="关闭">✕</button></div><div id="content"></div></dialog>
 <div id="toast" role="status"></div>
 <script>
@@ -198,8 +411,9 @@ let state=fresh(),sel=[0],snapshot=null,tab='CSS',linked=true,lesson='',demo=nul
 const guides={axes:true,size:true,gap:true,space:true,pad:false};
 const guideNames={axes:'主轴与交叉轴',size:'子元素实际尺寸',gap:'行列间距',space:'主轴剩余空间',pad:'容器内边距'};
 const selected=()=>state.items[sel[0]];
-function save(){try{localStorage.setItem('flex-lab-v11',JSON.stringify({state,guides,dark:document.body.classList.contains('dark')}))}catch{}}
-try{const last=JSON.parse(localStorage.getItem('flex-lab-v11'));if(last?.state?.items?.length){state=last.state;Object.assign(guides,last.guides);document.body.classList.toggle('dark',last.dark);linked=state.c[R]===state.c[K]}}catch{}
+let baseline=fresh(),savedCaption='自由实验';
+function save(){trackState();try{localStorage.setItem('flex-lab-v21',JSON.stringify({state,baseline,caption,guides,dark:document.body.classList.contains('dark')}))}catch{}}
+try{const last=JSON.parse(localStorage.getItem('flex-lab-v21'));if(last?.state?.items?.length){state=last.state;baseline=last.baseline||fresh();savedCaption=last.caption||'自由实验';Object.assign(guides,last.guides);document.body.classList.toggle('dark',last.dark);linked=state.c[R]===state.c[K]}}catch{}
 function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2400)}
 function modal(title,html){$('#title').textContent=title;$('#content').innerHTML=html;$('dialog').showModal()}
 function glyph(p,v,i){
@@ -216,9 +430,13 @@ body+='<rect stroke="none" fill="currentColor" rx="1" x="'+(p===A?4+7*k:xs[k])+'
 if(p===A&&i===4)body+='<path d="M1 17h26"/>';
 if(p===L)body='<g transform="rotate(90 14 12) scale(.84 1) translate(2 0)">'+body+'</g>';
 }
+if([J,A,L].includes(p)){
+ const col=state.c[D].startsWith('column'),rev=state.c[D].endsWith('reverse'),wr=state.c[W]==='wrap-reverse';
+ body='<g transform="translate(14 12) scale('+(col?.8:1)+') '+(col?'matrix(0 1 1 0 0 0) ':'')+'scale('+(rev?-1:1)+' '+(wr?-1:1)+') translate(-14 -12)">'+body+'</g>'
+}
 return '<svg width="27" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">'+body+'</svg>'
 }
-function group(p){let v=state.c[p];return '<div class="group">'+p+'<small>'+names[p]+'</small></div><div class="choice">'+choices[p].map((x,i)=>'<button data-p="'+p+'" data-v="'+x+'" title="'+x+'" aria-label="'+p+' '+x+'" aria-pressed="'+(x===v)+'" class="'+(x===v?'on':'')+'">'+glyph(p,x,i)+'<span>'+x.replace('-','-<wbr>')+'</span></button>').join('')+'</div>'}
+function group(p){let v=state.c[p];return '<div class="group">'+p+'<small>'+names[p]+'</small></div><div class="choice">'+choices[p].map((x,i)=>'<button data-p="'+p+'" data-v="'+x+'" title="'+(tr[x]||x)+'" aria-label="'+p+' '+x+'" aria-pressed="'+(x===v)+'" class="'+(x===v?'on':'')+'">'+glyph(p,x,i)+'<span>'+x.replace('-','-<wbr>')+'</span></button>').join('')+'</div>'}
 function field(p,o=state.c,label=names[p]||p){
 let a=' data-key="'+p+'" aria-label="'+label+'"',v=o[p];
 return '<label class="field">'+label+(choices[p]?'<select'+a+'>'+choices[p].map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')+'</select>':'<input'+a+' value="'+esc(v)+'" title="'+p+'">')+'</label>'}
@@ -237,17 +455,7 @@ const helpText={
  'max-width':'限制最大宽度。none 表示不设上限。'
 };
 function panel(){
-const opened=$('#left details')?.open,extra=$('#right details')?.open;
-$('#left').innerHTML='<h2>容器属性<small>Container</small></h2>'+field('display')+[D,W,J,A,L].map(group).join('')+'<hr><div class="group">gap <label><input id="link" type="checkbox" '+(linked?'checked':'')+'>同步间距</label></div>'+[R,K].map((p,i)=>'<label class="field">'+(i?'列距':'行距')+'<input type="range" min="0" max="100" data-slide="'+p+'" value="'+parseFloat(state.c[p])+'"><input aria-label="'+p+'" data-key="'+p+'" value="'+state.c[p]+'"></label>').join('')+'<hr><h3>容器尺寸</h3>'+field('width')+field('height')+'<details '+(opened?'open':'')+'><summary>盒模型与边界</summary>'+['min-width','max-width','padding','border','box-sizing'].map(p=>field(p)).join('')+'</details>';
-let s=selected().style;
-$('#right').innerHTML='<h2>子元素属性<small>Item</small></h2><div class="row"><span class="mut">选择元素</span><span class="push"></span><button data-do="all">全选</button></div><div class="chips">'+state.items.map((o,i)=>'<button data-index="'+i+'" class="'+(sel.includes(i)?'sel':'')+'" style="--c:'+colors[i%7]+'">'+num(i+1)+'</button>').join('')+'</div><div class="mut">'+(sel.length>1?'已选 '+sel.length+' 项，修改将批量应用':'按住 Ctrl / ⌘ 点击可多选')+'</div><hr>'+(sel.length===1?'<label class="field">内容<input id="label" maxlength="60" value="'+esc(selected().label)+'"></label>':'')+field('width',s)+field('height',s)+'<hr><h3>弹性与排序</h3>'+[G,S,B,'order',Y].map(p=>field(p,s,p)).join('')+'<div class="note"><code>flex: '+s[G]+' '+s[S]+' '+s[B]+'</code></div><details '+(extra?'open':'')+'><summary>间距与尺寸限制</summary>'+['margin','padding','min-width','min-height','max-width'].map(p=>field(p,s)).join('')+'</details><button class="wide" data-do="applyAll">将当前样式应用到全部</button><button class="wide" data-do="restore">重置所选元素</button>';
-for(const el of all('#right [data-key],#label')){
- const hint=document.createElement('small');
- hint.className='desc';hint.id='tip-'+(el.dataset.key||'label');
- hint.textContent=helpText[el.dataset.key]||'修改画布中的文字，按回车确认。';
- el.setAttribute('aria-describedby',hint.id);
- el.closest('label').after(hint)
-}
+buildPanel();
 $('#device').value=[...$('#device').options].some(x=>x.value===state.c.width)?state.c.width:'';
 $('[data-do=compare]').classList.toggle('on',!!snapshot);
 $('[data-do=remove]').disabled=sel.length===state.items.length;
@@ -255,13 +463,13 @@ $('[data-do=remove]').disabled=sel.length===state.items.length;
 function apply(p,v,isItem=false){
 if(isItem)sel.forEach(i=>state.items[i].style[p]=v);
 else{state.c[p]=v;if(linked&&[R,K].includes(p))state.c[R]=state.c[K]=v}
-lesson='';lastKey=p
+lesson='';lastScope=isItem?'item':'container';lastKey=p;pending21={p,i:isItem?sel[0]:-1};
 }
-let lastKey='';
+let lastKey='',lastScope='';
 function valid(p,v){
 if(choices[p])return choices[p].includes(v);
 if(!/^[a-zA-Z0-9.% #+-]+$/.test(v)||/inherit|initial|revert|unset/i.test(v))return false;
-if([G,S].includes(p))return /^\d*\.?\d+$/.test(v);
+if([G,S].includes(p))return /^\d*\.?\d+$/.test(v)&&Number.isFinite(+v)&&CSS.supports(p,v);
 if(p==='order')return /^-?\d+$/.test(v);
 return CSS.supports(p,v)
 }
@@ -273,14 +481,14 @@ if(valid(p,v))apply(p,v,right);else toast('无效的 '+p+' 值，已恢复');
 el.value=(right?selected().style:state.c)[p];
 if([R,K].includes(p))for(let k of [R,K]){$('[data-slide="'+k+'"]').value=n(state.c[k]);$('[data-key="'+k+'"]').value=state.c[k]}
 if(!right&&p==='width')$('#device').value=state.c.width;
-const s=selected().style;$('#right code').textContent='flex: '+s[G]+' '+s[S]+' '+s[B];draw()
+const s=selected().style;$('#shortInput').value=s[G]+' '+s[S]+' '+s[B];draw()
 }
 const rules=o=>Object.entries(o).map(([k,v])=>k+': '+v+';').join(' ');
 function boxHTML(st,frozen){
 return '<div class="pane"><div class="frame"><div class="box" style="'+esc(rules(st.c))+'">'+st.items.map(({label,style},i)=>'<div class="tile '+(!frozen&&sel.includes(i)?'selected':'')+'" '+(frozen?'':'tabindex="0" role="button" data-index="'+i+'"')+' style="background:'+colors[i%7]+';'+esc(rules(style))+'">'+inner({label,style},st.bottom)+'<span></span></div>').join('')+'</div><div class="overlay"></div></div></div>'
 }
 function syncMenus(){
-for(const el of all('select')){
+for(const el of all('main select')){
  if(!el.closest('.selectbox')){
   const wrap=document.createElement('span');
   wrap.className='selectbox';
@@ -292,13 +500,13 @@ for(const el of all('select')){
 // 在布局更新前记录位置，更新后仅对预览元素执行 FLIP 过渡。
 function draw(){
 const before=all('.pane:last-child .tile').map(rect);
-const animate=!drag&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const animate=motion&&!sliding&&!drag&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 syncMenus();
 let scroll=all('.pane').map(p=>[p.scrollLeft,p.scrollTop]);
 $('#view').innerHTML=(snapshot?boxHTML(snapshot,true):'')+boxHTML(state,false);
 all('.pane').forEach((p,i)=>p.scrollTo(...(scroll[i]||[0,0])));
-measure();save();
+measure();save();pulse21();
 const after=all('.pane:last-child .tile');
 if(animate&&before.length===after.length){
  const boxes=after.map(rect);
@@ -309,17 +517,17 @@ if(animate&&before.length===after.length){
   if(Math.abs(dx)+Math.abs(dy)+Math.abs(a.width-b.width)+Math.abs(a.height-b.height)<0.5)return;
   tile.style.transformOrigin='top left';
   const zones=tile.closest('.pane').querySelector('.zones');
-if(zones&&!zones.getAnimations().length)zones.animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:320});
-tile.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+a.width/b.width+','+a.height/b.height+')'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.22,.8,.32,1)'});
+if(zones&&!zones.getAnimations().length)zones.animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:260});
+tile.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+a.width/b.width+','+a.height/b.height+')'},{transform:'none'}],{duration:250,easing:'cubic-bezier(.22,.8,.32,1)'});
  })
 }
 }
 function render(){panel();draw()}
 const rect=e=>e.getBoundingClientRect(), n=v=>parseFloat(v)||0;
 function measure(){
-const boxes=all('.box');
+const boxes=all('#view .box');
 boxes.forEach((box,idx)=>{
-let frozen=idx!==boxes.length-1,st=frozen?snapshot:state,c=st.c,cs=getComputedStyle(box),r=rect(box),w=r.width,h=r.height,over=box.nextElementSibling;
+let frozen=!!holding||idx!==boxes.length-1,st=holding||(frozen?snapshot:state),c=st.c,cs=getComputedStyle(box),r=rect(box),w=r.width,h=r.height,over=box.nextElementSibling;
 Object.assign(over.style,{left:px(box.offsetLeft),top:px(box.offsetTop),width:w+'px',height:h+'px'});
 let col=c[D].startsWith('column'),rev=c[D].endsWith('reverse'),wr=c[W]==='wrap-reverse',flex=c.display!=='block';
 let tiles=[...box.children];
@@ -331,7 +539,7 @@ let svg='',tag=snapshot?(frozen?'A · ':'B · '):'';
 function axis(vertical,main,reverse){
 let d=vertical?h:w,co=main?'var(--axis)':'var(--cross)',a=reverse?d:0,b=d-a,t=reverse?6:-6;
 if(d<55)return;
-svg+='<g transform="'+(vertical?'translate(-14 0) rotate(90)':'translate(0 -12)')+'" fill="'+co+'"><path stroke="'+co+'" fill="none" d="M'+a+' 0H'+b+'l'+t+' -4m'+(-t)+' 4l'+t+' 4"/><text text-anchor="middle" font-size="11" x="'+d/2+'" y="'+(vertical?14:-5)+'">'+(vertical?'':tag)+(main?'主轴':'交叉轴')+'</text></g>'
+svg+='<g transform="'+(vertical?'translate(-14 0) rotate(90)':'translate(0 -12)')+'" fill="'+co+'"><path stroke="'+co+'" fill="none" d="M'+a+' 0H'+b+'l'+t+' -4m'+(-t)+' 4l'+t+' 4"/><text text-anchor="middle" font-size="11" x="'+d/2+'" y="'+(vertical?14:-5)+'">'+(vertical?'':tag)+(main?'主轴':'交叉轴')+'</text>'+(d>180?'<text x="7" y="-5" font-size="10">'+(reverse?'终点':'起点')+'</text><text text-anchor="end" x="'+(d-7)+'" y="-5" font-size="10">'+(reverse?'起点':'终点')+'</text>':'')+'</g>'
 }
 if(guides.axes&&flex){axis(col,true,rev);axis(!col,false,wr)}
 else if(tag)svg+='<text fill="var(--ink)" y="-8">'+tag+'</text>';
@@ -339,7 +547,7 @@ let x=n(cs.paddingLeft)+n(cs.borderLeftWidth),y=n(cs.paddingTop)+n(cs.borderTopW
 const shade=(a,b,d,e,color)=>'<rect x="'+a+'" y="'+b+'" width="'+Math.max(0,d)+'" height="'+Math.max(0,e)+'" fill="'+color+'"/>';
 if(guides.pad)svg+='<path fill="#ffad353d" fill-rule="evenodd" d="M0 0H'+w+'V'+h+'H0Z M'+x+' '+y+'h'+iw+'v'+ih+'h-'+iw+'Z"/>';
 let order=rs.map((q,i)=>i).sort((a,b)=>n(st.items[a].style.order)-n(st.items[b].style.order)),lines=[[]];
-order.forEach((i,k)=>{let prev=rs[order[k-1]],prop=col?'top':'left';if(k&&c[W]!=='nowrap'&&(rs[i][prop]-prev[prop])*(rev?-1:1)<=0)lines.push([]);lines.at(-1).push(i)});
+order.forEach((i,k)=>{let prev=rs[order[k-1]],prop=col?'top':'left';if(k&&c[W]!=='nowrap'&&(rs[i][prop]-prev[prop])*(rev?-1:1)<0.001&&((col?rs[i].right:rs[i].bottom)<=(col?prev.left:prev.top)+.01||(col?rs[i].left:rs[i].top)>=(col?prev.right:prev.bottom)-.01))lines.push([]);lines.at(-1).push(i)});
 // 在每一条弹性行内扣除实际外边距和 gap，只显示可供对齐的区域。
 const axesSvg=svg;
 svg='';
@@ -398,7 +606,9 @@ over.innerHTML='<svg width="100%" height="100%" style="overflow:visible">'+svg+'
 if(frozen)return;
 $('#measure').textContent=Math.round(w)+' × '+Math.round(h)+' px';
 $('#legend').innerHTML=(guides.axes&&flex?'<span style="color:var(--axis)">⟶ 主轴</span><span style="color:var(--cross)">⟶ 交叉轴</span>':'')+(flex?'<button data-toggle="gap" style="--sample:#a77aef" aria-pressed="'+guides.gap+'">间距 '+(cs.rowGap===cs.columnGap?cs.rowGap:cs.rowGap+' / '+cs.columnGap)+'</button><button data-toggle="space" style="--sample:#5cc9a5" aria-pressed="'+guides.space+'">剩余空间</button>':'')+(guides.pad?'橙色 · 内边距 ':'')+'<span>'+tiles.length+' 个元素</span>';
-explain(lines,rs,col,col?ih:iw,n(col?cs.rowGap:cs.columnGap),tiles);source()
+const gap=gapPx(col),available=col?ih:iw;
+layout={box,tiles,rs,r,lines,col,rev,wr,over,available,gap,iw,ih,x,y};
+explain(lines,rs,col,available,gap,tiles);report();source()
 })
 }
 let calc='';
@@ -412,14 +622,14 @@ let rem=available-gap*(line.length-1)-line.reduce((a,i)=>a+n(sizes[i]),0);
 return '<div>第 '+(j+1)+' 行 · 主轴内部 '+px(available)+(simple?' − 间距 '+px(gap*(line.length-1))+' − 基准总长 '+px(available-rem-gap*(line.length-1))+' = '+px(rem):' · 含自动尺寸或盒模型约束，仅展示实测结果')+'</div><table><tr><th>元素</th><th>基准</th><th>grow / shrink</th><th>实际'+(col?'高度':'宽度')+'</th><th>变化</th></tr>'+line.map(i=>'<tr><td>'+num(i+1)+'</td><td>'+sizes[i]+'</td><td>'+styles[i][G]+' / '+styles[i][S]+'</td><td>'+px(rs[i][dim])+'</td><td>'+(simple?px(rs[i][dim]-n(sizes[i])):'—')+'</td></tr>').join('')+'</table>'
 }).join('<br>')+'<br>正空间按 grow 分配，负空间按 shrink × 基准尺寸加权。最小、最大尺寸可能限制分配。';
 demo=null;
-let msg=lesson||'点击色块编辑子元素，拖动画布右边或底边调整容器。';
+let msg=(lesson&&JSON.stringify(state)===JSON.stringify(baseline)?lesson:'')||'点击色块编辑子元素，拖动画布右边或底边调整容器。';
 function warn(s,fn){msg=s;demo=fn}
 if(c.display==='block')warn('普通块布局下，Flex 属性不会生效。',()=>c.display='flex');
 else if(lastKey===L&&c[W]==='nowrap')warn('nowrap 禁止换行，align-content 不生效。',()=>{c[W]='wrap';styles.forEach(s=>{s[B]='38%';s[cross]='48px'})});
 else if(lastKey===A&&c[A]==='stretch'&&styles.every(s=>s[cross]!=='auto'))warn('拉伸需要交叉轴尺寸为 auto。',()=>styles.forEach(s=>s[cross]='auto'));
-else if(lastKey===J&&lines.length===1&&simple&&(free<=0||styles.some(s=>n(s[G])>=1)))warn('主轴没有多余空间可供对齐，尝试缩小基准尺寸并关闭放大。',()=>styles.forEach(s=>{s[B]='32px';s[G]='0'}));
+else if(lastKey===J&&lines.length===1&&simple&&(available-rs.reduce((sum,r)=>sum+r[dim],0)-gap*(rs.length-1)<.5))warn('主轴没有多余空间可供对齐，尝试缩小基准尺寸并关闭放大。',()=>styles.forEach(s=>{s[B]='32px';s[G]='0'}));
 else if(lastKey===G&&simple&&free<=0&&lines.length===1)warn('没有正的剩余空间可供放大。',()=>styles.forEach(s=>s[B]='30px'));
-else if(lastKey===dim&&selected().style[B]!=='auto')warn('flex-basis 优先决定主轴基准尺寸。',()=>styles.forEach(s=>s[B]='auto'));
+else if(lastKey===dim&&lastScope==='item'&&selected().style[B]!=='auto')warn('flex-basis 优先决定主轴基准尺寸。',()=>styles.forEach(s=>s[B]='auto'));
 else if(lastKey===S&&tiles.some(e=>e.scrollWidth>e.clientWidth||e.scrollHeight>e.clientHeight))msg='内容已被压缩，检查最小尺寸、换行和 shrink 系数。';
 $('#hint').innerHTML='<b>ⓘ '+(demo?'提示':lesson?'实验':'操作')+'</b>'+esc(msg)+(demo?' <button data-do="demo">一键演示 →</button>':'')
 }
@@ -430,13 +640,9 @@ let shared=Object.fromEntries(Object.keys(item).filter(k=>state.items.every(o=>o
 return [block('.container',state.c),block('.item',shared),...state.items.map((o,i)=>{let diff=Object.fromEntries(Object.entries(o.style).filter(([k])=>!(k in shared)));return Object.keys(diff).length?block('.item:nth-child('+(i+1)+')',diff):''})].filter(Boolean).join('\n\n')
 }
 function html(){return '<div class="container">\n'+state.items.map(o=>'  <div class="item">'+inner(o,state.bottom)+'</div>').join('\n')+'\n</div>'}
-function source(){
-all('[data-tab]').forEach(e=>e.classList.toggle('on',e.dataset.tab===tab));
-$('[data-do=edit]').hidden=tab!=='CSS';$('[data-do=copy]').hidden=tab==='calc';
-$('#source').innerHTML=tab==='calc'?calc:'<pre>'+ (tab==='CSS'?css():html()).split('\n').map((l,i)=>'<i>'+num(i+1)+'</i>'+(l.startsWith('.')?'<b>'+l+'</b>':esc(l).replace(/^  ([\w-]+): (.*);$/,'  <em>$1</em>: <span>$2</span>;'))).join('\n')+'</pre>'
-}
+function source(){showCode()}
 function parseCSS(txt){
-let next=clone(state),matches=[...txt.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+txt=txt.replace(/\/\*[\s\S]*?\*\//g,'');let next=clone(state),matches=[...txt.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
 if(!matches.length||txt.replace(/([^{}]+)\{([^{}]*)\}/g,'').trim())throw Error('请检查 CSS 大括号');
 for(let [,selector,body] of matches){
 let key=selector.trim(),i=key.match(/^\.item:nth-child\((\d+)\)$/)?.[1];
@@ -444,7 +650,11 @@ let targets=key==='.container'?[next.c]:key==='.item'?next.items.map(o=>o.style)
 if(!targets[0])throw Error('不支持此选择器 '+key);
 for(let line of body.split(';').filter(l=>l.trim())){
 let [p,v,...rest]=line.split(':').map(x=>x.trim());
-if(rest.length||!v||!Object.hasOwn(targets[0],p)||!valid(p,v))throw Error('请检查声明 '+line.trim());
+if(!rest.length&&p==='flex'&&key!=='.container'){
+ const values=parseFlex(v);targets.forEach(t=>Object.assign(t,values));continue}
+if(!rest.length&&p==='gap'&&key==='.container'&&valid('gap',v)){
+ const [a,b=a]=v.split(/\s+/);next.c[R]=a;next.c[K]=b;continue}
+if(rest.length||!v||targets.some(t=>!Object.hasOwn(t,p))||!valid(p,v))throw Error('请检查声明 '+line.trim());
 targets.forEach(t=>t[p]=v)
 }}
 state=next;linked=state.c[R]===state.c[K];lesson='';lastKey=''
@@ -453,8 +663,7 @@ function download(){
 let data='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flexbox 实验结果</title><style>*{box-sizing:border-box}body{margin:0}.item{display:grid;place-content:center;text-align:center;overflow:hidden;overflow-wrap:anywhere;font:600 20px system-ui;color:white;border-radius:8px}'+colors.map((x,i)=>'.item:nth-child(7n+'+(i+1)+'){background:'+x+'}').join('')+css()+'</style>'+html()+'</html>';
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html;charset=utf-8'}));a.download='flex-layout.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-async function copy(){
-let txt=tab==='CSS'?css():html();
+async function copy(txt=codeText()){
 try{await navigator.clipboard.writeText(txt)}catch{
 let t=document.createElement('textarea');document.body.append(t);t.value=txt;t.select();let ok=document.execCommand('copy');t.remove();if(!ok){modal('请手动复制','<textarea readonly>'+esc(txt)+'</textarea>');return}}
 toast('已复制 '+tab)
@@ -466,14 +675,14 @@ const lessons=[
 [D,'试试 column-reverse，观察顺序和主轴起点。',{[D]:'column'},3,{height:'54px'}],
 [W,'改变宽度，观察子项何时移到下一行。',{[W]:'wrap'},6,{width:'28%',height:'52px'}],
 [J,'切换三种 space 选项，对比边缘与中间的距离。',{[J]:'space-between'},3,{width:'18%'}],
-[A,'高低不同的子项如何在行内对齐？切换 start、center 和 end。',{[A]:'flex-start'},4],
+[A,'高低不同的子项如何在行内对齐？切换 flex-start、center 和 flex-end。',{[A]:'flex-start'},4],
 [L,'每行占据独立的空间。切换多行对齐，对比行与行之间的距离。',{[L]:'space-between',[W]:'wrap'},6,{width:'26%',height:'48px'}],
-['gap','取消同步，分别调整行距与列距。',{[W]:'wrap',[R]:'30px'},6,{width:'25%',height:'60px'}],
+['gap','分别调整行距与列距，再开启同步比较。',{[W]:'wrap',[R]:'30px'},6,{width:'25%',height:'60px'}],
 ['order','第二项的 order 为 -1，显示在最前，HTML 顺序保持原样。',{},3,{}, {1:{order:'-1'}}],
 [Y,'第二项独立靠近交叉轴末端，其他子项继续居中。',{},3,{}, {1:{[Y]:'flex-end'}}],
-[G,'三项基准尺寸相同，第二项分到两份剩余空间。查看下方空间计算。',{},3,{[G]:'1',width:'60px'},{1:{[G]:'2'}}],
+[G,'三项基准尺寸相同，第二项分到两份剩余空间。查看右侧空间计算。',{},3,{[G]:'1',width:'60px'},{1:{[G]:'2'}}],
 [S,'缩小画布，观察第二项以更高的权重收缩。',{},3,{width:'380px'},{1:{[S]:'2'}}],
-[B,'第二项的基准尺寸为 50%，试试改成 auto。',{},3,{width:'60px'},{1:{[B]:'50%'}}],
+[B,'第二项从 50% 基准开始，试试改成 auto。',{},3,{width:'60px'},{1:{[B]:'50%'}}],
 ['flex 简写','flex: 1 1 0px 将基准设为零，再平分可用空间。',{},3,{[G]:'1',[B]:'0px'}],
 ['margin: auto','末项的左外边距自动吸收剩余空间。',{},3,{width:'20%'},{2:{margin:'0 0 0 auto'}}],
 ['嵌套布局','外层控制三个面板，每个面板内部独立纵向排列。',{},3,{width:'27%',height:'160px',display:'flex',[D]:'column',[J]:'center',[A]:'center',[R]:'8px'}, {},['标题|摘要|操作','标题|摘要|操作','标题|摘要|操作']]
@@ -494,10 +703,11 @@ const examples=[
 ];
 function preset(entry){
 let [title,msg,c,count,common={},specific={},labels]=entry;
-state=fresh();Object.assign(state.c,c);
+state=fresh();short=false;Object.assign(state.c,c);
 state.items=Array.from({length:count},(_,i)=>({label:labels?.[i]||num(i+1),style:{...(state.items[i]?.style||item),...common,...specific[i]}}));
 if(title==='底部按钮对齐')state.bottom=true;
-sel=[specific[1]?1:0];linked=state.c[R]===state.c[K];lesson=msg;lastKey='';snapshot=null;guides.axes=true;tab=[G,S,B].includes(title)?'calc':'CSS';$('dialog').close();render()
+baseline=clone(state);caption=title;layer='';lock=null;infoTab='why';if([G,S,B,L,Y,'order','flex 简写','margin: auto'].includes(title))setMode(true);
+sel=[Number(Object.keys(specific)[0]||0)];linked=state.c[R]===state.c[K];lesson=msg;lastKey='';snapshot=null;guides.axes=true;tab=[G,S,B].includes(title)?'calc':'CSS';$('dialog').close();render()
 }
 function inner(o,bottom){
 return o.style.display==='flex'?o.label.split('|').map((v,i,a)=>'<div'+(bottom&&i===a.length-1?' style="margin-top:auto"':'')+'>'+esc(v)+'</div>').join(''):'<div>'+esc(o.label)+'</div>'
@@ -507,12 +717,13 @@ if(multi)sel=sel.includes(i)?(sel.length===1?sel:sel.filter(k=>k!==i)):[i,...sel
 else sel=[i];render()
 }
 function action(a){
+if(a!=='copy')unlock();
 let s=state.items;
 switch(a){
 case 'close':$('dialog').close();return;
 case 'theme':document.body.classList.toggle('dark');break;
-case 'reset':state=fresh();sel=[0];snapshot=null;lesson=lastKey='';linked=true;tab='CSS';Object.assign(guides,{axes:true,size:true,gap:true,space:true,pad:false});$('#code').classList.remove('fold');break;
-case 'free':lesson=lastKey='';snapshot=null;break;
+case 'reset':layer='';state=clone(baseline);sel=[0];snapshot=null;lesson=lastKey='';linked=state.c[R]===state.c[K];tab='CSS';Object.assign(guides,{axes:true,size:true,gap:true,space:true,pad:false});$('#code').classList.remove('fold');break;
+case 'free':leaveTask();baseline=fresh();state=clone(baseline);sel=[0];layer='';tab='CSS';short=false;linked=true;caption='自由实验';lesson=lastKey='';snapshot=null;break;
 case 'learn':case 'examples':
 modal(a==='learn'?'属性学习 · 选择实验':'案例库 · 载入布局','<p class="mut">选择后将替换当前画布。可继续修改所有参数。</p><div class="cards">'+(a==='learn'?lessons:examples).map(([t,m],i)=>'<button data-bank="'+a+'" data-id="'+i+'"><b>'+num(i+1)+'　'+t+'</b><small>'+m+'</small></button>').join('')+'</div>');return;
 case 'export':download();return;
@@ -521,17 +732,17 @@ if(s.length>=40)return toast('最多支持 40 个元素');
 s.push(a==='add'?{label:num(s.length+1),style:{...item}}:clone(selected()));sel=[s.length-1];break;
 case 'remove':if(sel.length<s.length){state.items=s.filter((_,i)=>!sel.includes(i));sel=[0]}break;
 case 'compare':snapshot=snapshot?null:clone(state);if(snapshot)toast('A 已冻结，修改参数可对比 B');break;
-case 'guides':modal('画布辅助线',Object.keys(guides).map(p=>'<label class="field">'+guideNames[p]+'<input type="checkbox" data-guide="'+p+'" '+(guides[p]?'checked':'')+'></label>').join('')+'<p class="mut">紫色表示设定间距的示意范围，绿色表示各行扣除子项、外边距和设定间距后沿主轴分配的空间。多行间距按可见边界估算。</p><button data-do="close" class="primary wide">完成</button>');return;
+case 'guides':modal('画布辅助线','<label class="field">布局过渡动画<input type="checkbox" id="motion" '+(motion?'checked':'')+'></label>'+Object.keys(guides).map(p=>'<label class="field">'+guideNames[p]+'<input type="checkbox" data-guide="'+p+'" '+(guides[p]?'checked':'')+'></label>').join('')+'<p class="mut">紫色表示设定间距的示意范围，绿色表示各行扣除子项、外边距和设定间距后沿主轴分配的空间。多行间距按可见边界估算。</p><button data-do="close" class="primary wide">完成</button>');return;
 case 'equal':case 'random':s.forEach(o=>{for(let k of ['width','height'])o.style[k]=a==='equal'?'96px':px(62+Math.random()*96);Object.assign(o.style,{[B]:'auto',[G]:'0',[S]:'1'})});break;
 case 'all':sel=s.map((_,i)=>i);break;
 case 'applyAll':s.forEach(o=>o.style={...selected().style});break;
-case 'restore':sel.forEach(i=>s[i].style={...item});break;
+case 'restore':sel.forEach(i=>s[i].style=clone(baseline.items[i]?.style||item));break;
 case 'expand':document.body.classList.toggle('expanded');break;
-case 'demo':demo?.();lastKey='';break;
+case 'demo':demo?.();lesson=lastKey='';break;
 case 'fold':$('#code').classList.toggle('fold');return;
-case 'copy':copy();return;
-case 'edit':modal('编辑 CSS','<p class="mut">按当前选择器和属性修改值，未填写的属性保留原值。使用面板支持的长属性与数值，后面的规则按顺序覆盖。</p><textarea spellcheck="false">'+esc(css())+'</textarea><p id="error" style="color:var(--axis)"></p><button class="primary" data-do="commit">应用到画布</button>');return;
-case 'commit':try{parseCSS($('textarea').value);$('dialog').close()}catch(e){$('#error').textContent=e.message;return}break;
+case 'copy':copyMenu();return;
+case 'edit':modal('编辑 CSS','<p class="mut">按当前选择器和属性修改值，未填写的属性保留原值。也支持 flex 和 gap 简写。按书写顺序覆盖。</p><textarea spellcheck="false">'+esc(codeText())+'</textarea><p id="error" style="color:var(--axis)"></p><button class="primary" data-do="commit">应用到画布</button>');return;
+case 'commit':try{parseCSS($('dialog textarea').value);$('dialog').close()}catch(e){$('#error').textContent=e.message;return}break;
 }
 render()
 }
@@ -541,8 +752,8 @@ let d=b.dataset;
 if(d.toggle){guides[d.toggle]=!guides[d.toggle];draw()}
 else if(d.index!==undefined)choose(+d.index,e.metaKey||e.ctrlKey);
 else if(d.p){apply(d.p,d.v);render()}
-else if(d.bank)preset((d.bank==='learn'?lessons:examples)[+d.id]);
-else if(d.tab){tab=d.tab;$('#code').classList.remove('fold');source();$('#source').scrollTop=0}
+else if(d.bank)loadCourse(d.bank,+d.id);
+else if(d.tab){unlock();tab=d.tab;$('#code').classList.remove('fold');source();$('#source').scrollTop=0}
 else if(d.do)action(d.do)
 });
 document.addEventListener('keydown',e=>{
@@ -552,67 +763,588 @@ if(e.target.matches('input')&&e.key==='Enter')e.target.blur()
 });
 document.addEventListener('change',e=>{
 let el=e.target,d=el.dataset;
-if(d.key)update(el);
+if(d.slide){sliding=false;save();pending21=null}else if(d.key)update(el);
 else if(d.guide){guides[d.guide]=el.checked;draw()}
-else if(el.id==='device'){state.c.width=el.value;render()}
+else if(el.id==='device'){apply('width',el.value);render()}
 else if(el.id==='label'){el.value=selected().label=el.value||num(sel[0]+1);draw()}
 else if(el.id==='link'){linked=el.checked;if(linked)state.c[K]=state.c[R];render()}
 });
 document.addEventListener('input',e=>{
-let p=e.target.dataset.slide;if(!p)return;
+let p=e.target.dataset.slide;if(!p)return;sliding=true;
 apply(p,e.target.value+'px');for(let k of [R,K]){$('[data-slide="'+k+'"]').value=parseFloat(state.c[k]);$('[data-key="'+k+'"]').value=state.c[k]}draw()
 });
 let drag;
 document.addEventListener('pointerdown',e=>{
-if(!e.target.matches('.handle'))return;
+if(!e.target.matches('.handle')||holding)return;
 let b=e.target.parentNode.previousElementSibling,x=e.target.matches('.x');
 drag={x,start:x?e.clientX:e.clientY,factor:b.offsetHeight+60<b.closest('.pane').clientHeight?2:1,init:n(getComputedStyle(b)[x?'width':'height'])};document.body.style.userSelect='none';e.preventDefault()
 });
 document.addEventListener('pointermove',e=>{
 if(!drag)return;
 let {x,start,init}=drag,p=x?'width':'height';
-state.c[p]=px(Math.min(3000,Math.max(100,init+((x?e.clientX:e.clientY)-start)*(x?1:drag.factor))));
+lastScope='container';lastKey=p;state.c[p]=px(Math.min(3000,Math.max(100,init+((x?e.clientX:e.clientY)-start)*(x?1:drag.factor))));
 $('#left [data-key="'+p+'"]').value=state.c[p];if(x)$('#device').value='';draw()
 });
-function stop(){drag=null;document.body.style.userSelect=''}
+function stop(){if(drag){drag=null;save();syncMenus();measure()}document.body.style.userSelect=''}
 for(let ev of ['pointerup','pointercancel','blur'])window.addEventListener(ev,stop);
-render();
-new ResizeObserver(()=>measure()).observe($('#view'));
-
-// 代码面板支持鼠标、触控及键盘调节。
-const divider=$('#split'), code=$('#code');
-let resizing=null, preferred=0;
-try{preferred=Number(localStorage.getItem('flex-v11-height'))||0}catch{}
-function sizeCode(){
- const max=Math.max(72,$('#center').clientHeight-390);
- const height=Math.max(72,Math.min(max,preferred));
- if(preferred)code.style.setProperty('--codeHeight',height+'px');
- else code.style.removeProperty('--codeHeight');
- divider.setAttribute('aria-valuemin',72);
- divider.setAttribute('aria-valuemax',max);
- divider.setAttribute('aria-valuenow',$('#source').offsetHeight);
-}
-function setCodeHeight(h){
- preferred=h?Math.max(72,Math.min(h,Math.max(72,$('#center').clientHeight-390))):0;
- sizeCode();
- try{localStorage.setItem('flex-v11-height',preferred)}catch{}
-}
-divider.onpointerdown=e=>{
- if(e.button!==0)return;
- divider.setPointerCapture(e.pointerId);
- resizing=e.clientY+$('#source').offsetHeight;
- divider.classList.add('active');document.body.style.userSelect='none'
-};
-divider.onpointermove=e=>{if(resizing!==null)setCodeHeight(resizing-e.clientY)};
-divider.onlostpointercapture=()=>{resizing=null;divider.classList.remove('active');document.body.style.userSelect=''};
-divider.ondblclick=()=>setCodeHeight(0);
-divider.onkeydown=e=>{
- if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
- e.preventDefault();
- setCodeHeight(e.key==='Home'?72:e.key==='End'?9999:$('#source').offsetHeight+(e.key==='ArrowUp'?20:-20))
-};
-new ResizeObserver(sizeCode).observe($('#center'));
-sizeCode();
 
 </script>
-</body></html>
+<script>
+'use strict';
+let layout,sliding=false,caption=savedCaption,layer='',infoTab='why',advanced=false,lock=null,short=false,previous='',focusKey=J,modeChanged=false;
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('fx2-'+k))??d}catch{return d}};
+function write(k,v){try{localStorage.setItem('fx2-'+k,JSON.stringify(v));return true}catch{toast('本地保存失败，请导出 JSON');return false}}
+const openGroups=read('panels',{}),axes=['主轴','交叉轴'],levels=all('[data-level]');
+const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="'+path+'"/></svg>';
+const resetIcon=svg('M4 4v6h6M4 10a8 8 0 1 1 1 6'),chev=svg('M6 9l6 6 6-6');
+function setMode(on){
+ advanced=on;document.body.classList.toggle('basic',!on);levels.forEach(b=>b.classList.toggle('on',+b.dataset.level===+on));write('level',on)
+}
+function details(id,name,keys,body,open=false,extra=false){
+ return '<details data-group="'+id+'" class="'+(extra?'pro':'')+'" '+((openGroups[id]??open)?'open':'')+'><summary>'+svg(['M3 4h18v16H3z','M3 12h18l-5-5m5 5-5 5','M3 6h14a5 5 0 0 1 0 10H5l4-4m-4 4 4 4','M3 5v14m18-14v14M8 9h2v6H8zm6 0h2v6h-2z','M5 3h14M5 21h14M8 7h8v3H8zm0 7h8v3H8z','M3 5h18M3 12h18M3 19h18','M4 4v16M20 4v16M8 12h8','M4 5h16v14H4zM8 9h8v6H8z','M3 12h18m-5-5 5 5-5 5M8 7l-5 5 5 5','M5 5h14M5 12h10M5 19h6','M3 4h18v16H3zM7 8h10v8H7z'][id])+name+'<button data-reset="'+keys.join(',')+'" title="重置此组" aria-label="重置'+name+'">'+resetIcon+'</button><span class="arrow23">'+chev+'</span></summary>'+body+'</details>'
+}
+$('#controls').addEventListener('toggle',e=>{if(e.target.isConnected&&e.target.matches('details')){openGroups[e.target.dataset.group]=e.target.open;write('panels',openGroups)}},true);
+function buildPanel(){
+ const col=state.c[D].startsWith('column'),s=selected().style;
+ names[J]='主轴 · '+(col?'垂直':'水平');names[A]='交叉轴 · '+(col?'水平':'垂直');
+ const fields=(keys,obj)=>keys.map(k=>field(k,obj)).join('');
+ const basic=['display','width','height','padding','min-width','max-width','border','box-sizing'];
+ $('#left').innerHTML='<h2>容器属性<small>Container</small></h2>'+details(0,'基础布局 · Box',basic,fields(basic.slice(0,4),state.c)+'<div class="pro">'+fields(basic.slice(4),state.c)+'</div>')+
+ [D,W,J,A,L].map((p,i)=>details(i+1,['排列方向','换行方式','主轴对齐','交叉轴对齐','多行对齐'][i],[p],group(p),i<4,i===4)).join('')+
+ details(6,'元素间距 · Gap',[R,K],'<label class="mut"><input type="checkbox" id="link" '+(linked?'checked':'')+'>同步行列间距</label>'+[R,K].map((p,i)=>'<label class="field">'+(i?'列距':'行距')+'<input type="range" min="0" max="100" data-slide="'+p+'" value="'+n(state.c[p])+'"><input aria-label="'+p+'" data-key="'+p+'" value="'+esc(state.c[p])+'"></label>').join(''),true);
+ const limits=['margin','padding','min-width','min-height','max-width'];
+ $('#right').innerHTML='<h2>子元素属性<small>已选 '+sel.map(i=>num(i+1)).join("、")+'</small></h2><div class="row"><small>Ctrl / ⌘ 点击多选</small><span class="push"></span><button data-do="all">全选</button></div><div class="chips">'+state.items.map((o,i)=>'<button data-index="'+i+'" class="'+(sel.includes(i)?'sel':'')+'" style="--c:'+colors[i%7]+'">'+num(i+1)+'</button>').join('')+'</div>'+
+ details(7,'基础尺寸 · Size',['width','height'],(sel.length===1?'<label class="field">内容<input id="label" maxlength="60" value="'+esc(selected().label)+'"></label>':'<small>批量编辑 '+sel.length+' 项</small>')+fields(['width','height'],s),true)+
+ details(8,'弹性伸缩 · Flex',[G,S,B],[G,S,B].map(k=>field(k,s,k)).join('')+'<label class="field">flex 简写<input id="shortInput" value="'+esc([s[G],s[S],s[B]].join(' '))+'"></label><div class="quick">'+['1','auto','none','initial','1 1 0','0 0 200px','1 1 auto'].map(v=>'<button data-flex="'+v+'">'+v+'</button>').join('')+'</div>',true,true)+
+ details(9,'对齐与排序',[Y,'order'],field(Y,s,Y)+field('order',s,'order'),false,true)+details(10,'间距与限制',limits,fields(limits,s),false,true)+
+ '<button class="wide" data-do="applyAll">应用到全部子项</button><button class="wide" data-do="restore">重置所选子项</button>';
+ for(const el of all('#right [data-key],#label')){
+ const hint=document.createElement('small');hint.className='desc';hint.textContent=helpText[el.dataset.key]||'修改色块文字，回车确认。';el.closest('label').after(hint)
+ }
+ for(const el of all('#controls [data-key]')){
+ const b=document.createElement('button');b.innerHTML=resetIcon;b.className='one';b.title='恢复 '+el.dataset.key;
+ b.onclick=e=>{e.stopPropagation();e.preventDefault();resetFields([el.dataset.key],!!el.closest('#right'))};el.closest('label').append(b)
+ }
+}
+function resetFields(keys,right){
+ for(const k of keys)if(right)sel.forEach(i=>state.items[i].style[k]=baseline.items[i]?.style[k]??item[k]);else state.c[k]=baseline.c[k];
+ linked=state.c[R]===state.c[K];lastKey='';render()
+}
+function parseFlex(v){
+ if(v.trim()==='initial')return {[G]:'0',[S]:'1',[B]:'auto'};
+ const temp=document.createElement('div').style;
+ if(!/^[\w. %+\-]+$/.test(v)||/inherit|revert|unset/i.test(v))throw Error('请检查 flex 的值');
+ temp.flex=v;
+ if(!temp.flexGrow||!valid(B,temp.flexBasis))throw Error('请输入有效的 flex 简写，例如 1 1 0px');
+ return {[G]:temp.flexGrow,[S]:temp.flexShrink,[B]:temp.flexBasis}
+}
+function applyFlex(v){try{const triple=parseFlex(v);sel.forEach(i=>Object.assign(state.items[i].style,triple));lastKey=G;lesson='';short=true;tab='CSS';pending21={p:G,i:sel[0]};render()}catch(e){toast(e.message);panel();syncMenus()}}
+const help={...helpText,display:'flex 让直接子元素参与弹性布局。',[D]:'排列方向决定主轴，起点可能在右边或下方。',[W]:'wrap 允许换行，wrap-reverse 还会翻转交叉轴。',[J]:'把伸缩和自动外边距处理后剩下的主轴空间分给间隙。',[A]:'控制每一行内子项沿交叉轴如何对齐。',[L]:'控制可换行容器中整组弹性行在交叉轴上的分布。',gap:'只在相邻项目或行之间留空，双值先行距后列距。',[R]:'行间距作用在垂直方向。',[K]:'列间距作用在水平方向。',flex:'三个参数依次表示放大系数、收缩系数、主轴基准尺寸。',border:'容器边框。','box-sizing':'border-box 使设置的宽高包含内边距和边框。'};
+const tr={row:'从左向右','row-reverse':'从右向左',column:'从上向下','column-reverse':'从下向上',nowrap:'单行排列',wrap:'允许换行','wrap-reverse':'反向换行',center:'居中','flex-start':'靠近起点','flex-end':'靠近终点',stretch:'拉伸',baseline:'基线对齐','space-between':'两端对齐','space-around':'每项两侧等距','space-evenly':'所有空隙相等',auto:'自动'};
+function remark(k,v){
+ if(k==='flex'){const t=parseFlex(v);return '放大 '+t[G]+'，收缩 '+t[S]+'，基准 '+t[B]}
+ if(k==='display')return v==='block'?'普通块布局':'建立弹性容器';
+ if(k==='gap')return '行列间距 '+v;
+ return ({[G]:'放大系数',[S]:'收缩系数',[B]:'主轴基准',[Y]:'单项对齐'}[k]||names[k]||k)+' · '+(tr[v]||v)
+}
+const block2=(name,o)=>name+' {\n'+Object.entries(o).map(([k,v])=>'  '+k+': '+v+';').join('\n')+'\n}';
+function generate(full){
+ const c=state.c,o=full?{...c}:{display:c.display,[D]:c[D],[W]:c[W],[J]:c[J],[A]:c[A]};
+ if(!full){
+ if(c[R]===c[K])o.gap=c[R];else{o[R]=c[R];o[K]=c[K]}
+ for(const k in c)if(![R,K].includes(k)&&c[k]!==base[k])o[k]=c[k]
+ }
+ const styles=state.items.map(({style:s},i)=>{
+ const r={};for(const k in s)if(full||![G,S,B,Y,'order','margin','padding','min-width','max-width','min-height','display'].includes(k)||s[k]!==item[k])r[k]=s[k];
+ if(!full&&caption==="自由实验"&&s[B]==='auto'&&s[G]==='0'&&s[S]==='1')for(const dim of ["width","height"])if(s[dim]===fresh().items[i]?.style[dim])delete r[dim]
+ if(short){for(const k of [G,S,B])delete r[k];r.flex=[s[G],s[S],s[B]].join(' ')}
+ return r
+ });
+ const common={};for(const k in styles[0])if(styles.every(s=>s[k]===styles[0][k]))common[k]=styles[0][k];
+ const blocks=[block2('.container',o)];if(Object.keys(common).length)blocks.push(block2('.item',common));
+ styles.forEach((s,i)=>{const diff=Object.fromEntries(Object.entries(s).filter(([k])=>!(k in common)));if(Object.keys(diff).length)blocks.push(block2('.item:nth-child('+(i+1)+')',diff))});
+ return blocks.join('\n\n')
+}
+function codeText(){return tab==='HTML'?html():generate(tab==='full')}
+function annotated(){return codeText().split('\n').map(l=>{const m=l.match(/^  ([\w-]+): (.*);$/);return m?'  /* '+remark(m[1],m[2])+' */\n'+l:l}).join('\n')}
+function copyMenu(){
+ if(tab==='HTML')return copy();modal('复制 CSS','<button class="primary" id="pure">复制纯净代码</button> <button class="soft" id="notes">复制带注释的代码</button>');
+ const pieces=generate(true).split('\n\n');
+ for(const [label,value] of [['仅容器',pieces[0]],['仅子元素',pieces.slice(1).join('\n\n')]]){
+ const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{$('dialog').close();copy(value)};$('#content').append(btn)}
+ for(const id of ['pure','notes'])$('#'+id).onclick=()=>{$('dialog').close();copy(id==='pure'?codeText():annotated())}
+}
+function explainKey(p,v,part){
+ focusKey=p;
+ let note=help[p]||'观察画布中这个属性对应的布局变化。';
+ if(p==='flex'&&v){const a=parseFlex(v),k=[G,S,B][part];note=k?k+' = '+a[k]+'。'+help[k]:'展开为 '+[a[G],a[S],a[B]].join(' / ')+'。'+note}
+ $('#explain21').innerHTML='<b>'+esc(p)+'</b><p>'+esc(note)+'</p><small>'+(lock?'已锁定 · Esc 解除':'点击属性锁定 · 核心 CSS 省略示例宽高')+'</small>'
+}
+let prevMap={};
+function showCode(){
+ breakdown();
+ all('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ const src=$('#source'),editable=['CSS','full'].includes(tab);
+ $('#explain21').hidden=!editable;$('[data-do=edit]').hidden=!editable;$('[data-do=copy]').hidden=!editable&&tab!=='HTML';
+ $('#short').classList.toggle('on',short);
+ if(!editable){
+ previous='';
+ src.innerHTML=tab==='calc'?mathView():tab==='guide'?Object.entries(help).map(([p,s])=>'<p><b>'+p+'</b><br>'+s+'</p>').join(''):'<pre>'+esc(html())+'</pre>';return
+ }
+ const txt=codeText(),comments=$('#comments').checked;
+ if(previous===txt)return;
+ let owner=-1,map={},change;
+ src.innerHTML='<pre>'+txt.split('\n').map((l,i)=>{
+ if(l.startsWith('.'))owner=l.startsWith('.container')?-1:l.startsWith('.item ')?-2:+l.match(/\d+/)[0]-1;
+ const m=l.match(/^  ([\w-]+): (.*);$/),id='<i>'+num(i+1)+'</i>';
+ if(!m)return (l.startsWith('.item')?'<span class="rule21"></span>':'')+id+'<b>'+esc(l)+'</b>';
+ const [,p,v]=m,key=owner+' '+p;map[key]=v;
+ const changed=previous&&prevMap[key]!==v;if(changed&&!change)change=[p,v];
+ const val=p==='flex'?v.split(' ').map((x,j)=>'<u data-part="'+j+'">'+esc(x)+'</u>').join(' '):paint21(v);
+ return (comments?'<small class="comment">/* '+esc(remark(p,v))+' */</small>':'')+'<span class="decl '+(changed?'flash':'')+'" data-prop="'+p+'" data-owner="'+owner+'" data-value="'+esc(v)+'" tabindex="0">'+id+'  <em>'+p+'</em>: <span>'+val+'</span>;</span>'
+ }).join('\n')+'</pre>';
+ previous=txt;prevMap=map;explainKey(...(change||[lastKey||D,state.c[lastKey||D]]));
+ const line=src.querySelector('.flash');if(line)src.scrollTop=Math.max(0,line.offsetTop-65)
+}
+function calcLine(ids){
+ const {col,rs,gap,available}=layout,dim=col?'height':'width',a=ids.map(i=>{
+ const s=state.items[i].style,txt=s[B]==='auto'?s[dim]:s[B],known=/^[\d.]+px$/.test(txt)&&/^0(px)?$/.test(s.margin)&&/^0(px)?$/.test(s.padding);
+ return {i,base:known?n(txt):null,actual:rs[i][dim],grow:n(s[G]),shrink:n(s[S])}
+ });
+ const known=a.every(o=>o.base!==null),total=a.reduce((t,o)=>t+o.base,0),free=available-gap*(ids.length-1)-total;
+ return {a,known,total,free}
+}
+const fmt=v=>Math.round(v*100)/100;
+function issues(){
+ const {lines,available,gap,col,rs}=layout,c=state.c,s=selected().style,dim=col?'height':'width',a=[],add=(x,y)=>a.push([x,y]);
+ if(c.display==='block')return [['为什么弹性属性没生效？','当前容器为 block，改为 flex 后再试。']];
+ if(c[W]==='nowrap'&&lastKey===L)add('为什么多行对齐没变化？','nowrap 强制单行排列，align-content 无法分配多行空间。');
+ if(c[A]==='stretch'&&s[col?'width':'height']!=='auto')add('为什么没有拉伸？','选中项设置了固定交叉轴尺寸。尝试改为 auto，并检查 align-self。');
+ if(s.margin.includes('auto'))add('为什么子项被推到另一端？','自动外边距先吸收对应方向的可用空间，再进行对齐。');
+ if(s[B]!=='auto')add('为什么指定的'+(col?'高度':'宽度')+'不生效？','flex-basis 为 '+s[B]+'，优先作为主轴基准。切换 auto 可观察差别。');
+ const line=lines.find(t=>t.includes(sel[0]))||lines[0],{a:rows,free,known}=calcLine(line);
+ if(known){
+ const t=rows.find(r=>r.i===sel[0]),delta=t?fmt(t.actual-t.base):0;
+ if(delta&&state.items.every(o=>['min-width','min-height','max-width'].every(k=>o.style[k]===item[k])))add('第 '+num(sel[0]+1)+' 项为什么'+(delta>0?'变大':'变小')+'？','基准 '+t.base+'px，实测 '+fmt(t.actual)+'px。'+(delta>0?'按 grow 分配剩余空间，增加 ':'按 shrink × 基准尺寸加权收缩，减少 ')+Math.abs(delta)+'px。');
+ if(rows.some(t=>t.grow)&&new Set(rows.map(t=>t.base)).size>1)add('为什么相同的 grow 不一定等宽？','grow 分配额外空间，原始基准尺寸可能不同。');
+ if(rows.reduce((a,t)=>a+t.actual,0)+gap*(rows.length-1)>=available-.5)add('为什么主轴对齐没变化？','本行没有剩余空间。先减小子项基准或关闭放大。');
+ if(c[W]!=='nowrap'&&rows[0].base>0&&calcLine(rs.map((_,i)=>i)).a.every(r=>r.base===rows[0].base)&&state.items.every(o=>['min-width','max-width','min-height'].every(k=>o.style[k]===item[k]))&&c[col?R:K].endsWith('px')&&c[dim]!=='auto'){
+ const width=rows[0].base,cap=Math.max(0,Math.floor((available+gap)/(width+gap)));
+ a.unshift(['何时能再放一项？','主轴内容区 '+fmt(available)+'px，每项基准 '+width+'px，间距 '+fmt(gap)+'px。可放约 '+cap+' 项，再放一项需 '+fmt((cap+1)*width+cap*gap)+'px。'])
+ }}
+ if(lines.length>1&&state.items.some(o=>n(o.style[G])))add('为什么最后一行变宽？','每行独立计算剩余空间，末行项目较少时每项可能分到更多。');
+ if(state.items.some((o,i)=>layout.tiles[i].scrollWidth>layout.tiles[i].clientWidth+1))add('为什么文字放不下？','检查内容、最小宽度与收缩系数。长文本可尝试 min-width: 0 和允许断行。');
+ if(c[W]==='nowrap')add('为什么元素一直在一行？','nowrap 强制维持一条弹性行。空间不足时，允许收缩的元素会先变小。');
+ add('主轴现在朝哪里？',tr[c[D]]+'。justify-content 控制'+(col?'垂直':'水平')+'主轴，align-items 控制'+(col?'水平':'垂直')+'交叉轴。');
+ return a
+}
+const structures=['容器','子项','主轴','交叉轴','弹性行','剩余空间','基准尺寸'];
+function report(){
+ const {col,rev,wr,lines,rs,available}=layout;
+ $('#caption').textContent=caption;
+ $('#layers').hidden=!layer;
+ if(layer)$('#layers').innerHTML=structures.map((v,i)=>'<button class="'+(layer===v?'on':'')+'" data-layer="'+i+'">'+v+'</button>').join('')+'<button data-act="layers">✕</button>';
+ $('#legend').insertAdjacentHTML('beforeend','<span>'+lines.length+' 条弹性行</span><button data-toggle="pad" style="--sample:#f1a129" aria-pressed="'+guides.pad+'">内边距</button>');
+ const q=rs[sel[0]],s=selected().style;
+ const desc=['容器的直接子元素参与排布，主轴内容区为 '+px(available)+'。','点击色块选择项目。每个子项可以单独设置伸缩与对齐。','主轴'+tr[state.c[D]]+'，justify-content 分配主轴余量。','交叉轴'+(col?(wr?'从右向左':'从左向右'):(wr?'从下向上':'从上向下'))+'，align-items 控制行内对齐。','当前共 '+lines.length+' 条弹性行，每行独立分配空间。','绿色表示伸缩和外边距处理后可用于对齐的空间。','绿色斜纹表示增加量，红色标签表示缩减量。复杂尺寸请查看空间计算。'];
+ if(layer)$('#hint').textContent=desc[structures.indexOf(layer)];
+ $('#view').dataset.axis=layer==='主轴'?'main':layer==='交叉轴'?'cross':'';
+ if(layer)highlight(layer,sel[0]);
+ all('[data-info]').forEach(b=>b.classList.toggle('on',b.dataset.info===infoTab));
+ 
+ $('#info').innerHTML=infoTab==='diff'?diffView():infoTab==='item'?'<b>子项 '+num(sel[0]+1)+' · '+esc(selected().label)+'</b>　'+px(q.width)+' × '+px(q.height)+'<br>flex: '+esc([s[G],s[S],s[B]].join(' '))+'　·　order: '+s.order+'　·　align-self: '+s[Y]:'';
+ coach21();
+}
+function mark(x,y,w,h,cl='',label=''){
+ const el=document.createElement('i');el.className='mark '+cl;Object.assign(el.style,{left:x+'px',top:y+'px',width:Math.max(0,w)+'px',height:Math.max(0,h)+'px'});el.textContent=label;layout.over.append(el)
+}
+function clearMark(){all('.mark').forEach(e=>e.remove());all('.hot').forEach(e=>e.classList.remove('hot'));$('#view').dataset.focus=''}
+function highlight(k,idx){
+ const {col,rev,r,rs,lines,box}=layout;
+ const fit=(q,cl='',label='')=>mark(q.left-r.left,q.top-r.top,q.width,q.height,cl,label);
+ if(state.c.display==='block'&&k!=='display')return;
+ if(k==='弹性行'||k===W||k===L){lines.forEach((ids,j)=>{const a=ids.map(i=>rs[i]),lo=Math.min(...a.map(q=>col?q.left:q.top)),hi=Math.max(...a.map(q=>col?q.right:q.bottom));col?mark(lo-r.left,0,hi-lo,r.height,'line','列 '+(j+1)):mark(0,lo-r.top,r.width,hi-lo,'line','行 '+(j+1))});return}
+ if(k==='基准尺寸'||[G,S,B,'flex'].includes(k)){
+ for(const ids of lines)for(const t of calcLine(ids).a){
+ const q=rs[t.i],base=t.base;if(base===null){fit(q,'outlineFx');continue}
+ const len=Math.abs(t.actual-base),start=(col?q.top-r.top:q.left-r.left)+(rev?t.actual-base:0),z=start+(rev?Math.min(0,base-t.actual):Math.min(base,t.actual));
+ const bar=(a,b,cl)=>col?mark(q.left-r.left+5,a,q.width-10,b,cl):mark(a,q.top-r.top+5,b,q.height-10,cl);
+ if(len>.5&&t.actual>base)bar(z,len,'positive');
+ if(t.actual<base-.5){fit(q,'loss','−'+Math.round(len)+'px')}else bar(start,base,'outlineFx')
+ }return}
+ if(k==='容器'||k==='display')mark(0,0,r.width,r.height,'line');
+ else if(k==='子项'||k==='order')rs.forEach((q,i)=>fit(q,'line',k==='order'?'顺序 '+state.items[i].style.order:num(i+1)));
+ else if([D,J,A,'gap',K,R,'padding'].includes(k)&&idx===-1){
+ $('#view').dataset.focus=k===A?'cross':k===D||k===J?'main':'gap';
+ if(k==='padding'){const cs=getComputedStyle(box);const el=document.createElement('i');el.className='mark';el.style.cssText='inset:0;border:solid #ffad3555;border-width:'+cs.padding;layout.over.append(el)}
+ }else if(rs[idx]&& !['主轴','交叉轴','剩余空间'].includes(k))fit(rs[idx],'line')
+}
+function unlock(){lock=null;clearMark();if(layer&&layout)highlight(layer,sel[0])}
+function connect(el,pin=false){
+ if(pin&&layer){layer='';$('#layers').hidden=true;$('#view').dataset.axis=''}
+ if(!el||!layout||holding||layer||$('dialog').open||(!pin&&lock))return;
+ const d=el.dataset,from=el.closest('#source'),tile=d.index!==undefined;
+ let i=tile?+d.index:from?+d.owner:el.closest('#right')?sel[0]:-1;
+ let p=tile?'flex':d.prop||d.p||d.key||d.slide||d.toggle||(el.id==='shortInput'?'flex':null);
+ if(!p)return;
+ if(pin&&lock===el){unlock();return}
+ if(pin){$('main').classList.remove('hideLeft');lock=el;if(i>=0&&i!==sel[0]){sel=[i];render()}}
+ clearMark();
+ const keys=p==='flex'?[G,S,B,'flex']:p==='gap'?[K,R,'gap']:[p,...([G,S,B].includes(p)?['flex']:[K,R].includes(p)?['gap']:[])];
+ const field=all((i===-1?'#left':'#right')+' [data-key],#left [data-p].on').filter(b=>keys.includes(b.dataset.key||b.dataset.p));
+ for(const f of field){
+ const group=f.closest('details');if(pin&&group){if(f.closest('.pro'))setMode(true);group.open=true}
+ (group&&!group.open?group.querySelector('summary'):f.closest('.field,.choice')||f).classList.add('hot')
+ }
+ if(pin&&field[0]){
+ const focus=field[0];
+ if(innerWidth<=950)requestAnimationFrame(()=>focus.scrollIntoView({block:'center'}));
+ else $('#controls').scrollTop+=rect(focus).top-rect($('#controls')).top-140;
+ }
+ if(i>=0)$('#right [data-index="'+i+'"]')?.classList.add('hot');
+ const lines=all('.decl').filter(b=>keys.includes(b.dataset.prop)&&(+b.dataset.owner===i||i>=0&&b.dataset.owner==='-2'));
+ for(const b of lines)b.classList.add('hot');
+ if(!from&&lines[0]){const y=lines[0].offsetTop,src=$('#source');if(y<src.scrollTop||y>src.scrollTop+src.clientHeight-40)src.scrollTop=y-50}
+ if(tab==='CSS'||tab==='full')explainKey(p,d.value||(p==='flex'?[G,S,B].map(k=>selected().style[k]).join(' '):''),null);
+ if(tile)highlight('tile',i);else highlight(p,i<0&&i!==-1?sel[0]:i)
+}
+const hoverTargets='.decl,#controls [data-key],#controls [data-p],#shortInput,[data-slide],.tile[data-index],.chips button,[data-toggle]';
+document.addEventListener('pointerover',e=>{connect(e.target.closest(hoverTargets));const part=e.target.closest('[data-part]');if(part&&!lock)explainKey('flex',part.parentElement.parentElement.dataset.value,+part.dataset.part)});
+document.addEventListener('pointerout',e=>{if(!lock&&!layer&&e.target.closest(hoverTargets))clearMark()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.decl')&&lock)unlock()},true);
+document.addEventListener('click',e=>{
+ const line=e.target.closest('.decl');if(line){connect(line,true);if(e.target.dataset.part)explainKey('flex',line.dataset.value,+e.target.dataset.part)}
+});
+$('#view').addEventListener('pointermove',e=>{
+ const b=e.target.closest('.tile[data-index]'),tip=$('#tip');if(!b||drag||holding){tip.hidden=true;return}
+ const i=+b.dataset.index,s=state.items[i].style,q=layout.rs[i];tip.textContent='子项 '+num(i+1)+'　'+px(q.width)+' × '+px(q.height)+'\nflex: '+s[G]+' '+s[S]+' '+s[B]+'　order: '+s.order;tip.hidden=false;tip.style.left=Math.max(3,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14))+'px';tip.style.top=Math.min(innerHeight-tip.offsetHeight-8,e.clientY+15)+'px'
+});
+$('#view').onpointerleave=()=>$('#tip').hidden=true;
+
+</script>
+<script>
+'use strict';
+let motion=read('motion21',true),pending21=null,hintLevel=0,holding=null,highlightTimer;
+const main21=$('main'), hold=$('#hold');
+for(const side of ['left','right']){
+ const t=$('#'+side+'Toggle'),cl=side==='left'?'hideLeft':'hideRight';
+ t.onclick=()=>{main21.classList.toggle(cl);t.setAttribute('aria-expanded',String(!main21.classList.contains(cl)))}
+}
+function paint21(v){return esc(v).replace(/(-?[\d.]+)(px|em|rem|%|vh|vw)?/g,(_,val,u)=>'<strong>'+val+'</strong>'+(u?'<sup>'+u+'</sup>':''))}
+function pulse21(){
+ if(!pending21)return;
+ const {p,i}=pending21;pending21=null;
+ const el=$((i<0?'#left':'#right')+' [data-key="'+p+'"]')||$('[data-p="'+p+'"].on');
+ if(!el||layer||sliding)return;
+ connect(el);clearTimeout(highlightTimer);
+ highlightTimer=setTimeout(()=>{if(!lock&&!layer)clearMark()},1500)
+}
+function breakdown(){
+ const el=$('#splitFlex');el.hidden=!short||!['CSS','full'].includes(tab);if(el.hidden)return;
+ const s=selected().style;
+ el.innerHTML='<div class="row"><b>子项 '+num(sel[0]+1)+' · flex 拆解</b><span class="push"></span><button id="longhand">切回长写</button></div><div class="parts">'+[G,S,B].map((k,i)=>'<button data-jump="'+k+'">'+k+'<strong>'+esc(s[k])+'</strong>'+['放大系数','收缩系数','主轴基准'][i]+'</button>').join('')+'</div><div class="row">'+['1','auto','none','initial','0 0 200px'].map(v=>'<button data-flex="'+v+'">'+v+'</button>').join('')+'</div><small>'+(s[B]==='0%'?'0% 在主轴尺寸不确定时可能按内容计算，0px 则始终为零。':'点击简写试用，作用于所选子项。')+'</small>';
+ $('#longhand').onclick=()=>runTool('short')
+}
+function mathView(){
+ if(state.c.display==='block')return '请将容器设为 flex，再查看空间分配。';
+ const {lines,gap,available,col}=layout;
+ return lines.map((ids,j)=>{
+ const {a,known,free,total}=calcLine(ids),grow=free>=0,weight=t=>grow?t.grow:t.shrink*t.base,sum=a.reduce((s,t)=>s+weight(t),0),gaps=gap*(ids.length-1);
+ const reliable=known&&a.every(t=>Math.abs(t.actual-t.base-(sum?free*weight(t)/sum:0))<.04);
+ const table='<table><tr><th>子项</th><th>基准</th><th>变化</th><th>实测 px</th></tr>'+a.map(t=>'<tr><td>'+num(t.i+1)+'</td><td>'+(known?t.base:'—')+'</td><td>'+(known?(t.actual>t.base?'+':'')+fmt(t.actual-t.base):'—')+'</td><td>'+fmt(t.actual)+'</td></tr>').join('')+'</table>';
+ let out='<article><b>弹性行 '+(j+1)+'　·　'+(col?'高度':'宽度')+' '+fmt(available)+'px</b>';
+ if(!known)return out+'<p>基准受内容、百分比或边距影响，仅列浏览器实测尺寸。</p>'+table+'</article>';
+ out+='<h4>01　'+(grow?'计算剩余空间':'计算空间缺口')+'</h4>可用 '+fmt(available)+' − 间距 '+fmt(gaps)+' − 基准 '+fmt(total)+'<br>= '+fmt(free)+'px';
+ if(!reliable)return out+'<p>尺寸限制或系数之和不足 1 等因素可能影响分配。以下变化以实测为准。</p>'+table+'</article>';
+ out+='<h4>02　'+(grow?'放大系数':'收缩系数 × 基准')+'分配</h4>';
+ if(!sum||!free)out+=!free?'没有多余空间，也无需收缩。':grow?'没有放大权重，余量留给自动外边距或对齐。':'没有收缩权重，内容可能溢出。';
+ else out+=a.map(t=>{const percent=100*weight(t)/sum;return '<div class="ratio">'+num(t.i+1)+'<span>'+(grow?t.grow:'('+t.shrink+' × '+t.base+')')+' / '+fmt(sum)+'</span><i><u style="width:'+percent+'%"></u></i>'+fmt(percent)+'%</div>'}).join('');
+ return out+'<h4>03　基准加上变化量</h4>'+table+'<p>'+ (grow?'按比例分的是剩余空间。最终宽度或高度还包含原来的基准。':'基准越大，同一收缩系数对应的权重也越大。')+'</p></article>'
+ }).join('')
+}
+function coach21(){
+ const {lines,col,rev,wr,available,gap,rs}=layout,c=state.c,s=selected().style,dim=col?'height':'width',cross=col?'width':'height',idx=sel[0],line=lines.find(l=>l.includes(idx))||lines[0];
+ const main=col?(rev?'↑':'↓'):(rev?'←':'→'),other=col?(wr?'←':'→'):(wr?'↑':'↓');
+ if(c.display!=='block'&&guides.axes){const labels=all('#legend span');labels[0].textContent=main+' 主轴';labels[1].textContent=other+' 交叉轴'}
+ if(infoTab!=='why')return;
+ const show=(p,title,msg,trial)=>{$('#info').innerHTML='<button data-jump="'+p+'" class="try">试一试 ›</button><b>'+esc(title)+'</b><br>'+esc(msg)+' <span>'+esc(trial)+'</span>'};
+ if(c.display==='block')return show('display','当前是普通块布局','弹性属性只对弹性容器生效。','切换为 flex。');
+ const {a,known}=calcLine(line),t=a.find(v=>v.i===idx),delta=fmt(t.actual-t.base);
+ const room=available-line.reduce((v,i)=>{const cs=getComputedStyle(layout.tiles[i]);return v+rs[i][dim]+n(cs[col?'marginTop':'marginLeft'])+n(cs[col?'marginBottom':'marginRight'])},0)-gap*(line.length-1);
+ const autoIdx=line.find(i=>{const a=state.items[i].style.margin.split(/\s+/);if(col)return a[0]==='auto'||a[2]==='auto';return (a[1]||a[0])==='auto'||a[3]==='auto'});
+ if(autoIdx!==undefined&&(lastKey===J||!lastKey))return show('margin','第 '+num(autoIdx+1)+' 项设有自动外边距','主轴上的 auto 外边距会先吸收正的余量。','选中该项并将 margin 改为 0。');
+ if(c[W]!=='nowrap'&&(lastKey!==W||!wr)&&(drag||['width','height',W,B,R,K].includes(lastKey)||caption==='换行临界点')){
+ const allRows=calcLine(state.items.map((_,i)=>i)),w=allRows.a[0].base,per=lines.map(l=>l.length).join(' / ');
+ if(allRows.known&&w>0&&allRows.a.every(r=>r.base===w)&&state.items.every(o=>['min-width','max-width','min-height'].every(k=>o.style[k]===item[k]))&&c[col?R:K].endsWith('px')&&c[dim]!=='auto'){
+ const count=Math.floor((available+gap)/(w+gap)),target=Math.min(count+1,rs.length),need=target*w+(target-1)*gap;
+ return show(dim,'每行项数 '+per+'　·　内容区 '+fmt(available)+'px',target+' × '+w+' + '+(target-1)+' × '+gap+' = '+fmt(need)+'px。',count<rs.length?'再增加 '+fmt(need-available)+'px 可放下 '+target+' 项。':'全部放下了，缩至 '+fmt(need)+'px 以下观察换行。')
+ }
+ return show(W,'每行项数 '+per,'当前内容区 '+fmt(available)+'px，按实际排布显示。','拖动容器边界观察行数。')
+ }
+ if(lastKey===W&&c[W]==='wrap-reverse'&&!drag)return show(W,'交叉轴已反向 '+other,'第一条弹性行从交叉轴的新起点开始。','对比 wrap，观察行序。');
+ if(lastKey===L&&c[W]==='nowrap')return show(W,'多行对齐为什么没变化？','nowrap 强制单行，align-content 不参与排布。','开启 wrap。');
+ if(lastKey===L)return show(cross,'整组弹性行沿交叉轴 '+other+' 分布','开启换行时，即使只排出一行，align-content 也可分配交叉轴余量。','增大交叉轴尺寸试试。');
+ if(lastKey===J&&room<.5)return show(G,'主轴没有可分配的余量','项目与间距已占满主轴。','检查 grow 或减小基准尺寸。');
+ 
+ if(lastKey===dim&&lastScope==='item'&&s[B]!=='auto')return show(B,'主轴基准优先于 '+dim,'当前 flex-basis 为 '+s[B]+'。','改成 auto 比较差异。');
+ if(lastKey===A&&s[Y]!=='auto')return show(Y,'选中项有自己的对齐规则','align-self 会覆盖容器的 align-items。','切回 auto 观察。');
+ if(lastKey===A&&c[A]==='stretch'&&s[cross]!=='auto')return show(cross,'为什么色块没有拉伸？','选中项的 '+cross+' 是 '+s[cross]+'。','将交叉轴尺寸设为 auto。');
+ if(known&&delta&&![D,J,A,W].includes(lastKey)){
+ const grows=delta>0,key=grows?G:S,reason=grows?'分得剩余空间':'按系数 × 基准收缩';
+ if((grows?t.grow:t.shrink)>0&&a.every(r=>['min-width','max-width','min-height'].every(k=>state.items[r.i].style[k]===item[k])))return show(key,'子项 '+num(idx+1)+'　'+t.base+'px → '+fmt(t.actual)+'px',reason+'，'+(grows?'增加':'减少')+Math.abs(delta)+'px。','将 '+key+' 改成 0 观察。')
+ }
+ if(course?.m==='quiz'&&!lastKey)return show([J,D,W,R,Y,G,B,W][course.i],'先观察，再动手',challenges[course.i][1],'完成后点击检查答案。');
+ if(lastKey===W&&c[W]==='nowrap')return show(W,'为什么只排一行？','nowrap 禁止换行，空间不足时允许收缩的子项会变小。','改成 wrap。');
+ if([G,S,B].includes(lastKey))return show(lastKey,'子项 '+num(idx+1)+' · '+lastKey+' = '+s[lastKey],help[lastKey],'尝试调整数值。');
+ show(lastKey===J?A:J,'主轴 '+main+'　'+tr[c[D]]+'　·　交叉轴 '+other,'justify-content 沿主轴'+tr[c[J]]+'，align-items 沿交叉轴'+tr[c[A]]+'。',lastKey===J?'试试改变交叉轴对齐。':'试试两端对齐。')
+}
+function jump21(p){
+ main21.classList.remove('hideLeft');layer='';unlock();
+ const side=[G,S,B,Y,'order','margin'].includes(p)||([ 'width','height'].includes(p)&&lastKey===A)?'#right':'#left';
+ const input=$(side+' [data-key="'+p+'"]')||$('[data-p="'+p+'"].on');
+ if(!input)return;
+ if(input.closest('.pro'))setMode(true);
+ input.closest('details').open=true;input.scrollIntoView({block:'center'});input.focus({preventScroll:true});connect(input,true);setTimeout(()=>{if(lock===input&&input.isConnected)input.focus({preventScroll:true})},230);$('#layers').hidden=true;$('#view').dataset.axis=''
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)jump21(b.dataset.jump)});
+document.addEventListener('change',e=>{if(e.target.id==='motion'){motion=e.target.checked;write('motion21',motion)}});
+function before21(){
+ if(holding||!past.length)return;$('#tip').hidden=true;
+ holding=JSON.parse(past.at(-1)).state;
+ $('#view').innerHTML=boxHTML(holding,true);measure();
+ $('#info').innerHTML='<b>修改前 → 当前值</b>'+diffView();hold.classList.add('isHeld');$('#measure').textContent='正在查看修改前';$('#legend').textContent='预览上一步 · 右侧保留当前代码'
+}
+function after21(){if(!holding)return;holding=null;hold.classList.remove('isHeld');draw()}
+hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);before21()};
+hold.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();before21()}};
+hold.onkeyup=hold.onblur=after21;
+for(const ev of ['pointerup','pointercancel','blur'])window.addEventListener(ev,after21);
+const guideCases=[
+ ['justify-content: center','把主轴改为 flex-end，观察上下位置是否改变。'],
+ ['justify-content: space-between','切到 center，比较两端留白。'],
+ ['margin-left: auto','选中登录项，清零 margin，观察它向谁靠近。'],
+ ['flex: 1 1 0px','把第二项 grow 调到 2，比较三列宽度。'],
+ ['flex-shrink: 0','缩小容器，观察侧栏是否保持 130px。'],
+ ['flex-grow: 1','把中间项 grow 改为 0，看看余量去了哪里。'],
+ ['flex-wrap: wrap','拖窄容器，再切换 nowrap，观察每行项数。'],
+ ['align-items: stretch','切换 center，比较三张卡片的高度。'],
+ ['margin-top: auto','调整容器高度，观察卡片内按钮与卡片底边的关系。'],
+ ['flex-shrink: 0','缩小容器，观察图文中哪一项先变窄。'],
+ ['flex-direction: column','把内容区 grow 设为 0，观察页脚位置。'],
+ ['flex: 1 1 160px','缩窄容器，比较最后一行与首行的卡片宽度。']
+];
+function caseGuide(i){const [css,doIt]=guideCases[i];$('#feedback').innerHTML=esc(examples[i][1])+' <code>'+css+'</code>　'+doIt}
+const answers21=[
+ ['找出当前水平方向对应的轴。',J,'justify-content: center','整组沿主轴居中。'],
+ ['观察红色箭头，目标是向下。',D,'flex-direction: column','主轴从上指向下。'],
+ ['允许空间不足时另起一行。',W,'flex-wrap: wrap','空间足够时仍可保持一行。'],
+ ['行距和列距相同，可以同步修改。','gap','gap: 20px','单值同时设置行列间距。'],
+ ['选中第 2 项，其他项保持不同的对齐方式。',Y,'align-self: flex-end','单项覆盖容器的交叉轴对齐。'],
+ ['中间项应分得两倍的剩余空间。',G,'第一、三项 flex-grow: 1，第二项 flex-grow: 2','比例只作用于余量。'],
+ ['依次检查放大、收缩和基准。','flex','flex: 0 0 130px','第一项不参与伸缩。'],
+ ['先开启换行，再全选三个子项。','flex-wrap 和 flex','容器 flex-wrap: wrap，子项 flex: 1 1 160px','各行独立分配空间。']
+];
+function quizHelp(){
+ const [a,p,code,msg]=answers21[course.i];hintLevel=Math.min(3,hintLevel+1);
+ $('#feedback').textContent=[a,'检查 '+p+' 属性。',code+'。'+msg][hintLevel-1];
+ $('[data-act=help]').textContent=hintLevel===1?'进一步提示':'查看答案'
+}
+function quizResult(ok){
+ const i=course.i,[a,p,code,msg]=answers21[i];
+ $('#feedback').textContent=ok?'✓ '+code+'　'+msg:i===0?(state.c[D]!=='row'?'请先把主轴设为从左向右。':'align-items 控制交叉轴。要沿水平主轴居中，请调整 justify-content。'):a+' 检查 '+p+'。'
+}
+
+</script>
+<script>
+'use strict';
+const past=[],future=[],changes=[],plans=read('plans',[]),done=new Set(read('progress',[]));
+let last=null,course=null;
+function record(){return JSON.stringify({state,baseline,caption})}
+function compareChanges(ref){
+ const old=JSON.parse(ref).state,list=[];
+ function diff(a,b,label){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))if(a[k]!==b[k])list.push('<div>'+label+'　<code>'+esc(k)+'</code>　<del>'+esc(a[k]??'默认')+'</del> → <ins>'+esc(b[k]??'默认')+'</ins></div>')}
+ diff(old.c,state.c,'容器');if(old.items.length!==state.items.length)list.push('子项数量 '+old.items.length+' → '+state.items.length);
+ state.items.forEach((o,i)=>{if(old.items[i])diff({...old.items[i].style,内容:old.items[i].label},{...o.style,内容:o.label},num(i+1))});
+ return list
+}
+function diffView(){return (past.length?compareChanges(past.at(-1)).join(''):'')||'调整属性后，这里会列出修改前后的值。'}
+function trackState(){
+ if(sliding||drag)return;
+ const now=record();
+ if(last&&now!==last){
+ if(course?.m==='quiz'&&$('#feedback')?.textContent.startsWith('✓'))$('#feedback').textContent=challenges[course.i][1]+' 修改后请重新检查。';
+ const list=compareChanges(last);
+ if(list.length){changes.unshift(list.join(''));changes.length=Math.min(8,changes.length);if(infoTab==='diff')$('#info').innerHTML=list.join('')}
+ past.push(last);if(past.length>50)past.shift();future.length=0
+ }
+ last=now;buttons()
+}
+function buttons(){$('#hold').disabled=!past.length;$('[data-act=undo]').disabled=!past.length;$('[data-act=redo]').disabled=!future.length}
+function travel(back){
+ const src=back?past:future,dst=back?future:past;if(!src.length||holding)return;
+ dst.push(last);last=src.pop();const data=JSON.parse(last);if(course&&data.caption!==caption)leaveTask();state=data.state;baseline=data.baseline;caption=data.caption;sel=[0];linked=state.c[R]===state.c[K];snapshot=null;layer='';lesson=lastKey='';if(course?.m==='quiz'&&$('#feedback'))$('#feedback').textContent=challenges[course.i][1];unlock();render();buttons()
+}
+function projectUI(){
+ modal('我的方案','<div class="row"><input id="planName" placeholder="方案名称" maxlength="50"><button data-man="save" class="primary">保存当前</button></div><p>方案保存在本浏览器。更换设备前请导出 JSON。</p>'+plans.map((o,i)=>'<div class="row saved"><b>'+esc(o.name)+'</b><span class="push"></span>'+['加载','重命名','删除'].map((v,j)=>'<button data-man="'+j+'" data-i="'+i+'">'+v+'</button>').join('')+'</div>').join('')+'<hr><button class="soft" data-man="export">导出当前 JSON</button> <button data-man="import">导入 JSON</button><input id="file" type="file" hidden accept=".json"><p id="err"></p>')
+}
+function loadPlan(st){
+ const check=(o,m)=>o&&Object.keys(m).every(k=>typeof o[k]==='string')&&Object.entries(o).every(([k,v])=>Object.hasOwn(m,k)&&typeof v==='string'&&v.length<180&&valid(k,v));
+ if(!check(st?.c,base)||!Array.isArray(st.items)||!st.items.length||st.items.length>40||!st.items.every(o=>typeof o.label==='string'&&o.label.length>0&&o.label.length<=60&&check(o.style,o.style.display?{...item,display:'flex',[D]:'row',[A]:'center',...(J in o.style?{[J]:'center'}:{}),...(R in o.style?{[R]:'8px'}:{})}:item)))throw Error('方案格式或 CSS 值无效。');
+ leaveTask();state=clone(st);baseline=clone(st);caption='我的方案';layer='';snapshot=null;sel=[0];lesson=lastKey='';linked=state.c[K]===state.c[R];$('dialog').close();render()
+}
+function manage(d){
+ const a=d.man,i=+d.i,name=$('#planName').value.trim(),err=s=>$('#err').textContent=s;
+ if(a==='export'){const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));el.download='flex-plan.json';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),2000);return}
+ if(a==='import'){const f=$('#file');f.value='';f.onchange=async()=>{try{if(f.files[0].size>200000)throw Error();loadPlan(JSON.parse(await f.files[0].text()))}catch{err('无法载入，请使用本实验室导出的 JSON。')}};f.click();return}
+ if(a==='0'){try{loadPlan(plans[i].state)}catch(e){err(e.message)}return}
+ if(a==='2'){if(!confirm('删除此方案？'))return;plans.splice(i,1)}
+ else{if(!name)return err('在顶部输入名称后重试。');if(plans.some((o,j)=>o.name===name&&j!==i))return err('名称已存在。');
+ if(a==='save')plans.push({name,state:clone(state)});else plans[i].name=name}
+ write('plans',plans);projectUI()
+}
+const experiments={
+ grow:['放大分配','600px − 300px = 300px，按 1 : 2 : 1 分配。',{width:'600px',padding:'0px',[R]:'0px',[K]:'0px'},3,{width:'100px',height:'120px',[G]:'1'},{1:{[G]:'2'}}],
+ shrink:['加权收缩','400px 容器放入 600px 的内容，按 shrink × 基准分摊 200px。',{width:'400px',padding:'0px',[R]:'0px',[K]:'0px'},3,{width:'200px',height:'120px'},{1:{[S]:'2'}}],
+ wrap:['换行临界点','拖动右侧手柄，内容宽度到 768px 时可放入四项。',{width:'600px',height:'auto',padding:'0px',[W]:'wrap',[J]:'flex-start'},8,{[B]:'180px',[S]:'0',height:'60px'}]
+};
+function experiment(k){
+ leaveTask();preset(experiments[k]);if(k!=='wrap'){layer='基准尺寸';setMode(true);openGroup(8);tab='calc';$('main').classList.remove('hideRight')}render()
+}
+function openGroup(i){main21.classList.remove('hideLeft');const g=$('[data-group="'+i+'"]');if(g.classList.contains('pro'))setMode(true);g.open=true;openGroups[i]=true;$('#controls').scrollTop+=rect(g).top-rect($('#controls')).top-30}
+const pairs=[
+ [D,'row','column','主轴从水平变成垂直。'],[D,'row','row-reverse','起点移到右边，HTML 顺序保留。'],[W,'nowrap','wrap','观察项目在同一行收缩，或进入下一行。'],[W,'wrap','wrap-reverse','第一行的位置由交叉轴起点决定。'],
+ [J,'space-between','space-around','比较两端留白。'],[J,'space-around','space-evenly','around 的边缘空隙是内部空隙的一半。'],
+ ['对齐','align-items','align-content','左侧让每行内的子项居中，右侧让整组弹性行居中。'],[G,'0','1','正的剩余空间可以分配给子项。'],[S,'0','1','第一个样本的子项不允许压缩，可能超出外框。'],
+ [B,'auto','0px','相同的放大系数，不同的起始基准。'],['flex','1','auto','比较零基准与参考宽度的 auto 基准。'],['间距','gap','margin','每项两侧都加外边距时，容器边缘也会出现空白。']
+];
+function cards(title,arr,key){
+ modal(title,'<div class="cards">'+arr.map(([a,b],i)=>'<button data-'+key+'="'+i+'"><b>'+num(i+1)+'　'+esc(a)+'</b><small>'+esc(b)+'</small></button>').join('')+'</div>')
+}
+function pair(i){
+ const [p,a,b,note]=pairs[i];modal('写法对比 · '+p,'<label class="row">共同宽度 <output></output><input id="range" type="range" min="210" max="480" value="290"></label><div class="duo">'+[a,b].map((v,k)=>'<section><b>'+(k?'B':'A')+' · '+v+'</b><div class="scroll"><div class="model"></div></div><small></small></section>').join('')+'</div><p>'+note+'</p><button data-act="pairs">返回对比目录</button> <button class="primary" data-complete="pair-'+i+'">标记已学</button>');
+ function show(){
+ const w=$('#range').value+'px';$('output').textContent=w;
+ all('.model').forEach((box,k)=>{
+ const v=k?b:a;box.style.cssText='display:flex;align-items:center;gap:8px;height:194px;width:'+w+';';const s=box.style;
+ if(i<6)s.setProperty(p,v);
+ if(i===6){s.flexWrap='wrap';s.alignItems=k?'flex-start':'center';s.alignContent=k?'center':'stretch'}
+ if(i===11)s.gap=k?'0':'16px';
+ box.innerHTML='';for(let j=0;j<([2,3,6].includes(i)?6:3);j++){
+ const el=document.createElement('div');el.textContent=num(j+1);el.style.cssText='background:'+colors[j]+';height:40px;width:'+([2,3,6].includes(i)?'30%':i===8?'172px':i===9||i===10?[42,90,48][j]+'px':'42px')+';min-width:0';
+ if(i===7||i===8)el.style.setProperty(p,v);
+ if(i===9){el.style.flexGrow='1';el.style.flexBasis=v}
+ if(i===10)el.style.flex=v;
+ if(i===11&&k)el.style.margin='8px';
+ box.append(el)}
+ box.parentElement.nextElementSibling.textContent='实测宽度 '+[...box.children].map(el=>fmt(rect(el).width)).join(' / ')+' px'
+ })}
+ $('#range').oninput=show;show()
+}
+const challenges=[
+ ['主轴居中','保持横向排列，将整组子项沿主轴居中。',()=>state.c[J]==='center'&&state.c[D]==='row',J],
+ ['方向切换','将主轴改为从上往下。',()=>state.c[D]==='column',D],
+ ['允许换行','把换行方式改为 wrap。',()=>state.c[W]==='wrap',W],
+ ['统一间距','将行距、列距都设成 20px。',()=>[R,K].every(k=>/^20(?:\.0+)?px$/i.test(state.c[k])),'gap'],
+ ['独立对齐','让第 2 个元素独立靠近交叉轴末端。',()=>state.items[1]?.style[Y]==='flex-end'&&state.items.every((o,i)=>i===1||(o.style[Y]==='auto'?state.c[A]:o.style[Y])!=='flex-end'),Y],
+ ['分配剩余空间','让三项的放大系数依次为 1、2、1。',()=>state.items.map(o=>+o.style[G]).join()==='1,2,1',G],
+ ['固定侧栏','将第一项设为不放大、不缩小、基准 130px。',()=>+state.items[0].style[G]===0&&+state.items[0].style[S]===0&&/^130(?:\.0+)?px$/i.test(state.items[0].style[B]),'flex: 0 0 130px'],
+ ['综合练习','允许换行，所有子项的 flex 为 1 1 160px。',()=>state.c[W]==='wrap'&&state.items.length===3&&state.items.every(o=>+o.style[G]===1&&+o.style[S]===1&&/^160(?:\.0+)?px$/i.test(o.style[B])),'全选后设置 flex，再开启 wrap']
+];
+const pathSteps=[['认识容器','learn',0],['主轴与交叉轴','learn',1],['对齐方式','learn',4],['换行与间距','learn',3],['弹性伸缩','learn',10],['基准尺寸','learn',12],['实际应用','examples',2],['独立练习','quiz',7]];
+function progress(){write('progress',Array.from(done));$('#progress').textContent='进度 '+done.size+'/48'}
+function finish(key){done.add(key);progress();toast('已记录学习进度')}
+function leaveTask(){course=null;$('#task').hidden=true;$('#task').innerHTML=''}
+function loadCourse(m,i){
+ hintLevel=0;
+ const path=m==='path';let stage=i;
+ if(path)[,m,i]=pathSteps[i];
+ const quiz=m==='quiz',entry=({learn:lessons,examples,quiz:challenges})[m][i];
+ course={m,i,stage,path};preset(quiz?[entry[0],entry[1],{[J]:'flex-start'},3,{width:'80px',height:'50px'}]:entry);
+ if(quiz&&i>=5){setMode(true);openGroup(8)}
+ if(m==='learn'&&[8,9,10,11,12,13,14].includes(i))openGroup(i<10?9:i===14?10:8);
+ if(m==='learn'&&i===13){short=true;previous='';source()}
+ if(m==='learn'&&i<=7)openGroup([0,1,1,2,3,4,5,6][i]);
+ if(quiz&&i<4)openGroup([3,1,2,6][i]);
+ if(quiz&&i===4){sel=[1];render();openGroup(9)}
+ const task=$('#task');task.hidden=false;
+ task.innerHTML='<div class="row"><b>'+esc(entry[0])+'</b><span class="push"></span>'+(quiz?'<button data-act="help">提示</button><button data-act="check" class="primary">检查答案</button>':'<button data-complete="'+m+'-'+i+'">'+(done.has(m+'-'+i)?'✓ 已学':'标记已学')+'</button>')+((path?stage<7:i<({learn:15,examples:11,quiz:7})[m])?'<button data-act="next">下一步 ›</button>':'')+'<button data-act="exit">✕</button></div><small id="feedback">'+esc(entry[1])+'</small>';
+ coach21();if(m==='examples')caseGuide(i);else $('#hint').textContent='修改属性后查看右侧代码和画布变化。'
+}
+function spaceLab(){
+ modal('弹性空间实验','<div class="row"><label>模式 <select id="kind"><option>放大</option><option>收缩</option></select></label><label>第二项系数 <input id="weight" type="range" min="0" max="5" value="2"></label><output></output></div><p id="formula"></p><div id="scale"></div><p>蓝色为保留尺寸，绿色为增加，红色斜纹为减少。每条使用同一比例尺，无额外间距或尺寸限制。</p><button class="primary" id="useSpace">载入实验区</button>');
+ const kind=$('#kind'),slider=$('#weight');
+ function update(){
+ const shrink=kind.selectedIndex,base=shrink?200:100,amount=shrink?200:300,total=+slider.value+2;
+ $('output').textContent=slider.value;$('#formula').textContent=shrink?'总基准 600px − 可用 400px，需收缩 200px。':'可用 600px − 总基准 300px，多出 300px。';
+ $('#scale').innerHTML=[1,+slider.value,1].map((v,i)=>{const delta=amount*v/total,res=base+(shrink?-delta:delta);
+ return '<p><b>'+num(i+1)+'</b>　'+base+(shrink?' − ':' + ')+fmt(delta)+' = '+fmt(res)+'px　·　权重 '+v+' / '+total+'</p><div class="scale"><i style="width:'+Math.min(base,res)/3+'%"></i><i class="'+(shrink?'loss':'gain')+'" style="width:'+delta/3+'%"></i></div>'}).join('')
+ }
+ kind.onchange=slider.oninput=update;$('#useSpace').onclick=()=>{const k=kind.selectedIndex?S:G,example=clone(experiments[k===S?'shrink':'grow']);example[5][1][k]=slider.value;example[1]='调整第二项系数，观察各项尺寸。';leaveTask();preset(example);layer='基准尺寸';setMode(true);openGroup(8);tab='calc';main21.classList.remove('hideRight');render()};update()
+}
+function intro(){
+ modal('一分钟入门 · 第一个弹性布局','<div class="walk"><progress max="6"></progress><p id="question"></p><div id="play">'+[1,2,3,4].map(i=>'<div>'+num(i)+'</div>').join('')+'</div><div class="row" id="answers"></div><pre id="sample"></pre><button data-do="close">跳过引导</button></div>');
+ const play=$('#play'),s=play.style;
+ const steps=[['点击 flex，让色块排成一行。','display',['block','flex'],'flex'],['试试 column，再选 row 继续。',D,['column','row'],'row'],['沿水平主轴居中排列。',J,['flex-start','center','flex-end'],'center'],['沿交叉轴居中排列。',A,['flex-start','center','flex-end'],'center'],['把相邻子项间距改为 16px。','gap',['8px','16px','24px'],'16px'],['容器变窄了。选择 wrap，允许子项换行。',W,['nowrap','wrap'],'wrap']];
+ function step(i){
+ const [msg,k,values,target]=steps[i]||['完成！调整容器宽度，观察换行。'];
+ $('progress').value=Math.min(6,i+1);$('#question').textContent=(i<6?i+1+' / 6　':'')+msg;
+ if(i===5)s.width='230px';
+ $('#answers').innerHTML=i<6?'<b>'+k+'</b>'+values.map(v=>'<button class="soft">'+v+'</button>').join(''):'<button class="primary">载入实验区</button>';
+ $('#sample').textContent='.container {\n  '+s.cssText.split('; ').join(';\n  ')+'\n}';
+ $('#answers').onclick=e=>{
+ if(!e.target.matches('button'))return;
+ if(i===6){leaveTask();preset(['入门练习','拖动右边界观察换行。',{width:'230px',[W]:'wrap',padding:'0px'},4,{width:'74px',height:'40px',[S]:'0'}]);return}
+ const v=e.target.textContent;s.setProperty(k,v);step(i+(v===target?1:0))
+ }}
+ step(0)
+}
+function runTool(a){
+ switch(a){
+ case 'intro':return intro();
+ case 'space':return spaceLab();
+ case 'grow':case 'shrink':case 'wrap':return experiment(a);
+ case 'undo':case 'redo':return travel(a==='undo');
+ case 'layers':layer=layer?'':'容器';guides.axes=true;unlock();draw();return;
+ case 'short':short=!short;tab='CSS';previous='';source();return;
+ case 'plans':return projectUI();
+ case 'more':return modal(infoTab==='diff'?'最近修改记录':'当前实验详情',infoTab==='diff'?changes.join('<hr>')||'还没有修改记录。':infoTab==='item'?'<pre>'+esc(JSON.stringify(selected().style,null,2))+'</pre>':issues().map(([a,b])=>'<h3>'+esc(a)+'</h3><p>'+esc(b)+'</p>').join(''));
+ case 'path':return cards('学习路径 · 八个阶段',pathSteps.map(([name,m,i])=>[name,({learn:lessons,examples,quiz:challenges})[m][i][1]]),'step');
+ case 'pairs':return cards('写法对比 · 12 组',pairs.map(([p,a,b])=>[p,a+' 与 '+b]),'pair');
+ case 'quiz':return cards('练习挑战 · 8 题',challenges,'quiz');
+ case 'progress':return modal('学习进度 · '+done.size+' / 48','<progress max="48" value="'+done.size+'"></progress><p>课程和对比可手动标记，挑战通过后自动记录。点击标题重新练习。</p>'+Object.entries({learn:lessons,examples,pair:pairs,quiz:challenges}).map(([m,arr],i)=>'<h3>'+['属性学习','布局案例','写法对比','练习挑战'][i]+'</h3>'+arr.map(([name,b,c],j)=>'<button class="soft" data-resume="'+m+'" data-id="'+j+'">'+(done.has(m+'-'+j)?'✓ ':'')+esc(m==='pair'?b+' / '+c:name)+'</button>').join(' ')).join(''));
+ case 'exit':leaveTask();action('free');return;
+ case 'help':return quizHelp();
+ case 'check':{if(state.c.display==='block'){$('#feedback').textContent='当前是 block。请先用 flex 或 inline-flex 建立弹性容器。';return}const ok=challenges[course.i][2]();$('#feedback').textContent=ok?'✓ 完成！符合本题的属性条件。':'再试一次。'+challenges[course.i][1];quizResult(ok);if(ok)finish('quiz-'+course.i);return}
+ case 'next':return course.path?loadCourse('path',course.stage+1):loadCourse(course.m,course.i+1)
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.act)runTool(d.act);
+ if(d.level)setMode(d.level==='1');
+ if(d.info){infoTab=d.info;measure()}
+ if(d.layer){layer=structures[+d.layer];guides.axes=true;if(layer==='剩余空间')guides.space=true;draw()}
+ if(d.flex)applyFlex(d.flex);
+ if(d.reset){e.preventDefault();resetFields(d.reset.split(','),!!b.closest('#right'))}
+ if(d.step)loadCourse('path',+d.step);
+ if(d.pair)pair(+d.pair);
+ if(d.quiz)loadCourse('quiz',+d.quiz);
+ if(d.man)manage(d);
+ if(d.resume)d.resume==='pair'?pair(+d.id):loadCourse(d.resume,+d.id);
+ if(d.complete){finish(d.complete);b.textContent='✓ 已学'}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='shortInput')applyFlex(e.target.value);
+ if(e.target.id==='comments'){previous='';source()}
+ if(e.target.id==='nums')$('#source').classList.toggle('hideNums',!e.target.checked)
+});
+document.addEventListener('keydown',e=>{
+ if($('dialog').open)return;
+ if(e.key==='Escape'){after21();layer='';unlock();draw()}
+ if(e.key==='Enter'&&e.target.matches('.decl'))e.target.click();
+ if(!e.target.matches('input,textarea,select')&&(e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();travel(e.key.toLowerCase()==='z'&&!e.shiftKey)}
+});
+setMode(read('level',false));progress();render();new ResizeObserver(measure).observe($('#view'));
+
+</script></body></html>

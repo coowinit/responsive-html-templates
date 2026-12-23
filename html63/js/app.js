@@ -14,8 +14,9 @@ let state=fresh(),sel=[0],snapshot=null,tab='CSS',linked=true,lesson='',demo=nul
 const guides={axes:true,size:true,gap:true,space:true,pad:false};
 const guideNames={axes:'主轴与交叉轴',size:'子元素实际尺寸',gap:'行列间距',space:'主轴剩余空间',pad:'容器内边距'};
 const selected=()=>state.items[sel[0]];
-function save(){try{localStorage.setItem('flex-lab-v11',JSON.stringify({state,guides,dark:document.body.classList.contains('dark')}))}catch{}}
-try{const last=JSON.parse(localStorage.getItem('flex-lab-v11'));if(last?.state?.items?.length){state=last.state;Object.assign(guides,last.guides);document.body.classList.toggle('dark',last.dark);linked=state.c[R]===state.c[K]}}catch{}
+let baseline=fresh(),savedCaption='自由实验';
+function save(){trackState();try{localStorage.setItem('flex-lab-v21',JSON.stringify({state,baseline,caption,guides,dark:document.body.classList.contains('dark')}))}catch{}}
+try{const last=JSON.parse(localStorage.getItem('flex-lab-v21'));if(last?.state?.items?.length){state=last.state;baseline=last.baseline||fresh();savedCaption=last.caption||'自由实验';Object.assign(guides,last.guides);document.body.classList.toggle('dark',last.dark);linked=state.c[R]===state.c[K]}}catch{}
 function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2400)}
 function modal(title,html){$('#title').textContent=title;$('#content').innerHTML=html;$('dialog').showModal()}
 function glyph(p,v,i){
@@ -32,9 +33,13 @@ body+='<rect stroke="none" fill="currentColor" rx="1" x="'+(p===A?4+7*k:xs[k])+'
 if(p===A&&i===4)body+='<path d="M1 17h26"/>';
 if(p===L)body='<g transform="rotate(90 14 12) scale(.84 1) translate(2 0)">'+body+'</g>';
 }
+if([J,A,L].includes(p)){
+ const col=state.c[D].startsWith('column'),rev=state.c[D].endsWith('reverse'),wr=state.c[W]==='wrap-reverse';
+ body='<g transform="translate(14 12) scale('+(col?.8:1)+') '+(col?'matrix(0 1 1 0 0 0) ':'')+'scale('+(rev?-1:1)+' '+(wr?-1:1)+') translate(-14 -12)">'+body+'</g>'
+}
 return '<svg width="27" height="22" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">'+body+'</svg>'
 }
-function group(p){let v=state.c[p];return '<div class="group">'+p+'<small>'+names[p]+'</small></div><div class="choice">'+choices[p].map((x,i)=>'<button data-p="'+p+'" data-v="'+x+'" title="'+x+'" aria-label="'+p+' '+x+'" aria-pressed="'+(x===v)+'" class="'+(x===v?'on':'')+'">'+glyph(p,x,i)+'<span>'+x.replace('-','-<wbr>')+'</span></button>').join('')+'</div>'}
+function group(p){let v=state.c[p];return '<div class="group">'+p+'<small>'+names[p]+'</small></div><div class="choice">'+choices[p].map((x,i)=>'<button data-p="'+p+'" data-v="'+x+'" title="'+(tr[x]||x)+'" aria-label="'+p+' '+x+'" aria-pressed="'+(x===v)+'" class="'+(x===v?'on':'')+'">'+glyph(p,x,i)+'<span>'+x.replace('-','-<wbr>')+'</span></button>').join('')+'</div>'}
 function field(p,o=state.c,label=names[p]||p){
 let a=' data-key="'+p+'" aria-label="'+label+'"',v=o[p];
 return '<label class="field">'+label+(choices[p]?'<select'+a+'>'+choices[p].map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')+'</select>':'<input'+a+' value="'+esc(v)+'" title="'+p+'">')+'</label>'}
@@ -53,17 +58,7 @@ const helpText={
  'max-width':'限制最大宽度。none 表示不设上限。'
 };
 function panel(){
-const opened=$('#left details')?.open,extra=$('#right details')?.open;
-$('#left').innerHTML='<h2>容器属性<small>Container</small></h2>'+field('display')+[D,W,J,A,L].map(group).join('')+'<hr><div class="group">gap <label><input id="link" type="checkbox" '+(linked?'checked':'')+'>同步间距</label></div>'+[R,K].map((p,i)=>'<label class="field">'+(i?'列距':'行距')+'<input type="range" min="0" max="100" data-slide="'+p+'" value="'+parseFloat(state.c[p])+'"><input aria-label="'+p+'" data-key="'+p+'" value="'+state.c[p]+'"></label>').join('')+'<hr><h3>容器尺寸</h3>'+field('width')+field('height')+'<details '+(opened?'open':'')+'><summary>盒模型与边界</summary>'+['min-width','max-width','padding','border','box-sizing'].map(p=>field(p)).join('')+'</details>';
-let s=selected().style;
-$('#right').innerHTML='<h2>子元素属性<small>Item</small></h2><div class="row"><span class="mut">选择元素</span><span class="push"></span><button data-do="all">全选</button></div><div class="chips">'+state.items.map((o,i)=>'<button data-index="'+i+'" class="'+(sel.includes(i)?'sel':'')+'" style="--c:'+colors[i%7]+'">'+num(i+1)+'</button>').join('')+'</div><div class="mut">'+(sel.length>1?'已选 '+sel.length+' 项，修改将批量应用':'按住 Ctrl / ⌘ 点击可多选')+'</div><hr>'+(sel.length===1?'<label class="field">内容<input id="label" maxlength="60" value="'+esc(selected().label)+'"></label>':'')+field('width',s)+field('height',s)+'<hr><h3>弹性与排序</h3>'+[G,S,B,'order',Y].map(p=>field(p,s,p)).join('')+'<div class="note"><code>flex: '+s[G]+' '+s[S]+' '+s[B]+'</code></div><details '+(extra?'open':'')+'><summary>间距与尺寸限制</summary>'+['margin','padding','min-width','min-height','max-width'].map(p=>field(p,s)).join('')+'</details><button class="wide" data-do="applyAll">将当前样式应用到全部</button><button class="wide" data-do="restore">重置所选元素</button>';
-for(const el of all('#right [data-key],#label')){
- const hint=document.createElement('small');
- hint.className='desc';hint.id='tip-'+(el.dataset.key||'label');
- hint.textContent=helpText[el.dataset.key]||'修改画布中的文字，按回车确认。';
- el.setAttribute('aria-describedby',hint.id);
- el.closest('label').after(hint)
-}
+buildPanel();
 $('#device').value=[...$('#device').options].some(x=>x.value===state.c.width)?state.c.width:'';
 $('[data-do=compare]').classList.toggle('on',!!snapshot);
 $('[data-do=remove]').disabled=sel.length===state.items.length;
@@ -71,13 +66,13 @@ $('[data-do=remove]').disabled=sel.length===state.items.length;
 function apply(p,v,isItem=false){
 if(isItem)sel.forEach(i=>state.items[i].style[p]=v);
 else{state.c[p]=v;if(linked&&[R,K].includes(p))state.c[R]=state.c[K]=v}
-lesson='';lastKey=p
+lesson='';lastScope=isItem?'item':'container';lastKey=p;pending21={p,i:isItem?sel[0]:-1};
 }
-let lastKey='';
+let lastKey='',lastScope='';
 function valid(p,v){
 if(choices[p])return choices[p].includes(v);
 if(!/^[a-zA-Z0-9.% #+-]+$/.test(v)||/inherit|initial|revert|unset/i.test(v))return false;
-if([G,S].includes(p))return /^\d*\.?\d+$/.test(v);
+if([G,S].includes(p))return /^\d*\.?\d+$/.test(v)&&Number.isFinite(+v)&&CSS.supports(p,v);
 if(p==='order')return /^-?\d+$/.test(v);
 return CSS.supports(p,v)
 }
@@ -89,14 +84,14 @@ if(valid(p,v))apply(p,v,right);else toast('无效的 '+p+' 值，已恢复');
 el.value=(right?selected().style:state.c)[p];
 if([R,K].includes(p))for(let k of [R,K]){$('[data-slide="'+k+'"]').value=n(state.c[k]);$('[data-key="'+k+'"]').value=state.c[k]}
 if(!right&&p==='width')$('#device').value=state.c.width;
-const s=selected().style;$('#right code').textContent='flex: '+s[G]+' '+s[S]+' '+s[B];draw()
+const s=selected().style;$('#shortInput').value=s[G]+' '+s[S]+' '+s[B];draw()
 }
 const rules=o=>Object.entries(o).map(([k,v])=>k+': '+v+';').join(' ');
 function boxHTML(st,frozen){
 return '<div class="pane"><div class="frame"><div class="box" style="'+esc(rules(st.c))+'">'+st.items.map(({label,style},i)=>'<div class="tile '+(!frozen&&sel.includes(i)?'selected':'')+'" '+(frozen?'':'tabindex="0" role="button" data-index="'+i+'"')+' style="background:'+colors[i%7]+';'+esc(rules(style))+'">'+inner({label,style},st.bottom)+'<span></span></div>').join('')+'</div><div class="overlay"></div></div></div>'
 }
 function syncMenus(){
-for(const el of all('select')){
+for(const el of all('main select')){
  if(!el.closest('.selectbox')){
   const wrap=document.createElement('span');
   wrap.className='selectbox';
@@ -108,13 +103,13 @@ for(const el of all('select')){
 // 在布局更新前记录位置，更新后仅对预览元素执行 FLIP 过渡。
 function draw(){
 const before=all('.pane:last-child .tile').map(rect);
-const animate=!drag&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const animate=motion&&!sliding&&!drag&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 syncMenus();
 let scroll=all('.pane').map(p=>[p.scrollLeft,p.scrollTop]);
 $('#view').innerHTML=(snapshot?boxHTML(snapshot,true):'')+boxHTML(state,false);
 all('.pane').forEach((p,i)=>p.scrollTo(...(scroll[i]||[0,0])));
-measure();save();
+measure();save();pulse21();
 const after=all('.pane:last-child .tile');
 if(animate&&before.length===after.length){
  const boxes=after.map(rect);
@@ -125,17 +120,17 @@ if(animate&&before.length===after.length){
   if(Math.abs(dx)+Math.abs(dy)+Math.abs(a.width-b.width)+Math.abs(a.height-b.height)<0.5)return;
   tile.style.transformOrigin='top left';
   const zones=tile.closest('.pane').querySelector('.zones');
-if(zones&&!zones.getAnimations().length)zones.animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:320});
-tile.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+a.width/b.width+','+a.height/b.height+')'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.22,.8,.32,1)'});
+if(zones&&!zones.getAnimations().length)zones.animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:260});
+tile.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+a.width/b.width+','+a.height/b.height+')'},{transform:'none'}],{duration:250,easing:'cubic-bezier(.22,.8,.32,1)'});
  })
 }
 }
 function render(){panel();draw()}
 const rect=e=>e.getBoundingClientRect(), n=v=>parseFloat(v)||0;
 function measure(){
-const boxes=all('.box');
+const boxes=all('#view .box');
 boxes.forEach((box,idx)=>{
-let frozen=idx!==boxes.length-1,st=frozen?snapshot:state,c=st.c,cs=getComputedStyle(box),r=rect(box),w=r.width,h=r.height,over=box.nextElementSibling;
+let frozen=!!holding||idx!==boxes.length-1,st=holding||(frozen?snapshot:state),c=st.c,cs=getComputedStyle(box),r=rect(box),w=r.width,h=r.height,over=box.nextElementSibling;
 Object.assign(over.style,{left:px(box.offsetLeft),top:px(box.offsetTop),width:w+'px',height:h+'px'});
 let col=c[D].startsWith('column'),rev=c[D].endsWith('reverse'),wr=c[W]==='wrap-reverse',flex=c.display!=='block';
 let tiles=[...box.children];
@@ -147,7 +142,7 @@ let svg='',tag=snapshot?(frozen?'A · ':'B · '):'';
 function axis(vertical,main,reverse){
 let d=vertical?h:w,co=main?'var(--axis)':'var(--cross)',a=reverse?d:0,b=d-a,t=reverse?6:-6;
 if(d<55)return;
-svg+='<g transform="'+(vertical?'translate(-14 0) rotate(90)':'translate(0 -12)')+'" fill="'+co+'"><path stroke="'+co+'" fill="none" d="M'+a+' 0H'+b+'l'+t+' -4m'+(-t)+' 4l'+t+' 4"/><text text-anchor="middle" font-size="11" x="'+d/2+'" y="'+(vertical?14:-5)+'">'+(vertical?'':tag)+(main?'主轴':'交叉轴')+'</text></g>'
+svg+='<g transform="'+(vertical?'translate(-14 0) rotate(90)':'translate(0 -12)')+'" fill="'+co+'"><path stroke="'+co+'" fill="none" d="M'+a+' 0H'+b+'l'+t+' -4m'+(-t)+' 4l'+t+' 4"/><text text-anchor="middle" font-size="11" x="'+d/2+'" y="'+(vertical?14:-5)+'">'+(vertical?'':tag)+(main?'主轴':'交叉轴')+'</text>'+(d>180?'<text x="7" y="-5" font-size="10">'+(reverse?'终点':'起点')+'</text><text text-anchor="end" x="'+(d-7)+'" y="-5" font-size="10">'+(reverse?'起点':'终点')+'</text>':'')+'</g>'
 }
 if(guides.axes&&flex){axis(col,true,rev);axis(!col,false,wr)}
 else if(tag)svg+='<text fill="var(--ink)" y="-8">'+tag+'</text>';
@@ -155,7 +150,7 @@ let x=n(cs.paddingLeft)+n(cs.borderLeftWidth),y=n(cs.paddingTop)+n(cs.borderTopW
 const shade=(a,b,d,e,color)=>'<rect x="'+a+'" y="'+b+'" width="'+Math.max(0,d)+'" height="'+Math.max(0,e)+'" fill="'+color+'"/>';
 if(guides.pad)svg+='<path fill="#ffad353d" fill-rule="evenodd" d="M0 0H'+w+'V'+h+'H0Z M'+x+' '+y+'h'+iw+'v'+ih+'h-'+iw+'Z"/>';
 let order=rs.map((q,i)=>i).sort((a,b)=>n(st.items[a].style.order)-n(st.items[b].style.order)),lines=[[]];
-order.forEach((i,k)=>{let prev=rs[order[k-1]],prop=col?'top':'left';if(k&&c[W]!=='nowrap'&&(rs[i][prop]-prev[prop])*(rev?-1:1)<=0)lines.push([]);lines.at(-1).push(i)});
+order.forEach((i,k)=>{let prev=rs[order[k-1]],prop=col?'top':'left';if(k&&c[W]!=='nowrap'&&(rs[i][prop]-prev[prop])*(rev?-1:1)<0.001&&((col?rs[i].right:rs[i].bottom)<=(col?prev.left:prev.top)+.01||(col?rs[i].left:rs[i].top)>=(col?prev.right:prev.bottom)-.01))lines.push([]);lines.at(-1).push(i)});
 // 在每一条弹性行内扣除实际外边距和 gap，只显示可供对齐的区域。
 const axesSvg=svg;
 svg='';
@@ -214,7 +209,9 @@ over.innerHTML='<svg width="100%" height="100%" style="overflow:visible">'+svg+'
 if(frozen)return;
 $('#measure').textContent=Math.round(w)+' × '+Math.round(h)+' px';
 $('#legend').innerHTML=(guides.axes&&flex?'<span style="color:var(--axis)">⟶ 主轴</span><span style="color:var(--cross)">⟶ 交叉轴</span>':'')+(flex?'<button data-toggle="gap" style="--sample:#a77aef" aria-pressed="'+guides.gap+'">间距 '+(cs.rowGap===cs.columnGap?cs.rowGap:cs.rowGap+' / '+cs.columnGap)+'</button><button data-toggle="space" style="--sample:#5cc9a5" aria-pressed="'+guides.space+'">剩余空间</button>':'')+(guides.pad?'橙色 · 内边距 ':'')+'<span>'+tiles.length+' 个元素</span>';
-explain(lines,rs,col,col?ih:iw,n(col?cs.rowGap:cs.columnGap),tiles);source()
+const gap=gapPx(col),available=col?ih:iw;
+layout={box,tiles,rs,r,lines,col,rev,wr,over,available,gap,iw,ih,x,y};
+explain(lines,rs,col,available,gap,tiles);report();source()
 })
 }
 let calc='';
@@ -228,14 +225,14 @@ let rem=available-gap*(line.length-1)-line.reduce((a,i)=>a+n(sizes[i]),0);
 return '<div>第 '+(j+1)+' 行 · 主轴内部 '+px(available)+(simple?' − 间距 '+px(gap*(line.length-1))+' − 基准总长 '+px(available-rem-gap*(line.length-1))+' = '+px(rem):' · 含自动尺寸或盒模型约束，仅展示实测结果')+'</div><table><tr><th>元素</th><th>基准</th><th>grow / shrink</th><th>实际'+(col?'高度':'宽度')+'</th><th>变化</th></tr>'+line.map(i=>'<tr><td>'+num(i+1)+'</td><td>'+sizes[i]+'</td><td>'+styles[i][G]+' / '+styles[i][S]+'</td><td>'+px(rs[i][dim])+'</td><td>'+(simple?px(rs[i][dim]-n(sizes[i])):'—')+'</td></tr>').join('')+'</table>'
 }).join('<br>')+'<br>正空间按 grow 分配，负空间按 shrink × 基准尺寸加权。最小、最大尺寸可能限制分配。';
 demo=null;
-let msg=lesson||'点击色块编辑子元素，拖动画布右边或底边调整容器。';
+let msg=(lesson&&JSON.stringify(state)===JSON.stringify(baseline)?lesson:'')||'点击色块编辑子元素，拖动画布右边或底边调整容器。';
 function warn(s,fn){msg=s;demo=fn}
 if(c.display==='block')warn('普通块布局下，Flex 属性不会生效。',()=>c.display='flex');
 else if(lastKey===L&&c[W]==='nowrap')warn('nowrap 禁止换行，align-content 不生效。',()=>{c[W]='wrap';styles.forEach(s=>{s[B]='38%';s[cross]='48px'})});
 else if(lastKey===A&&c[A]==='stretch'&&styles.every(s=>s[cross]!=='auto'))warn('拉伸需要交叉轴尺寸为 auto。',()=>styles.forEach(s=>s[cross]='auto'));
-else if(lastKey===J&&lines.length===1&&simple&&(free<=0||styles.some(s=>n(s[G])>=1)))warn('主轴没有多余空间可供对齐，尝试缩小基准尺寸并关闭放大。',()=>styles.forEach(s=>{s[B]='32px';s[G]='0'}));
+else if(lastKey===J&&lines.length===1&&simple&&(available-rs.reduce((sum,r)=>sum+r[dim],0)-gap*(rs.length-1)<.5))warn('主轴没有多余空间可供对齐，尝试缩小基准尺寸并关闭放大。',()=>styles.forEach(s=>{s[B]='32px';s[G]='0'}));
 else if(lastKey===G&&simple&&free<=0&&lines.length===1)warn('没有正的剩余空间可供放大。',()=>styles.forEach(s=>s[B]='30px'));
-else if(lastKey===dim&&selected().style[B]!=='auto')warn('flex-basis 优先决定主轴基准尺寸。',()=>styles.forEach(s=>s[B]='auto'));
+else if(lastKey===dim&&lastScope==='item'&&selected().style[B]!=='auto')warn('flex-basis 优先决定主轴基准尺寸。',()=>styles.forEach(s=>s[B]='auto'));
 else if(lastKey===S&&tiles.some(e=>e.scrollWidth>e.clientWidth||e.scrollHeight>e.clientHeight))msg='内容已被压缩，检查最小尺寸、换行和 shrink 系数。';
 $('#hint').innerHTML='<b>ⓘ '+(demo?'提示':lesson?'实验':'操作')+'</b>'+esc(msg)+(demo?' <button data-do="demo">一键演示 →</button>':'')
 }
@@ -246,13 +243,9 @@ let shared=Object.fromEntries(Object.keys(item).filter(k=>state.items.every(o=>o
 return [block('.container',state.c),block('.item',shared),...state.items.map((o,i)=>{let diff=Object.fromEntries(Object.entries(o.style).filter(([k])=>!(k in shared)));return Object.keys(diff).length?block('.item:nth-child('+(i+1)+')',diff):''})].filter(Boolean).join('\n\n')
 }
 function html(){return '<div class="container">\n'+state.items.map(o=>'  <div class="item">'+inner(o,state.bottom)+'</div>').join('\n')+'\n</div>'}
-function source(){
-all('[data-tab]').forEach(e=>e.classList.toggle('on',e.dataset.tab===tab));
-$('[data-do=edit]').hidden=tab!=='CSS';$('[data-do=copy]').hidden=tab==='calc';
-$('#source').innerHTML=tab==='calc'?calc:'<pre>'+ (tab==='CSS'?css():html()).split('\n').map((l,i)=>'<i>'+num(i+1)+'</i>'+(l.startsWith('.')?'<b>'+l+'</b>':esc(l).replace(/^  ([\w-]+): (.*);$/,'  <em>$1</em>: <span>$2</span>;'))).join('\n')+'</pre>'
-}
+function source(){showCode()}
 function parseCSS(txt){
-let next=clone(state),matches=[...txt.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+txt=txt.replace(/\/\*[\s\S]*?\*\//g,'');let next=clone(state),matches=[...txt.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
 if(!matches.length||txt.replace(/([^{}]+)\{([^{}]*)\}/g,'').trim())throw Error('请检查 CSS 大括号');
 for(let [,selector,body] of matches){
 let key=selector.trim(),i=key.match(/^\.item:nth-child\((\d+)\)$/)?.[1];
@@ -260,7 +253,11 @@ let targets=key==='.container'?[next.c]:key==='.item'?next.items.map(o=>o.style)
 if(!targets[0])throw Error('不支持此选择器 '+key);
 for(let line of body.split(';').filter(l=>l.trim())){
 let [p,v,...rest]=line.split(':').map(x=>x.trim());
-if(rest.length||!v||!Object.hasOwn(targets[0],p)||!valid(p,v))throw Error('请检查声明 '+line.trim());
+if(!rest.length&&p==='flex'&&key!=='.container'){
+ const values=parseFlex(v);targets.forEach(t=>Object.assign(t,values));continue}
+if(!rest.length&&p==='gap'&&key==='.container'&&valid('gap',v)){
+ const [a,b=a]=v.split(/\s+/);next.c[R]=a;next.c[K]=b;continue}
+if(rest.length||!v||targets.some(t=>!Object.hasOwn(t,p))||!valid(p,v))throw Error('请检查声明 '+line.trim());
 targets.forEach(t=>t[p]=v)
 }}
 state=next;linked=state.c[R]===state.c[K];lesson='';lastKey=''
@@ -269,8 +266,7 @@ function download(){
 let data='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flexbox 实验结果</title><style>*{box-sizing:border-box}body{margin:0}.item{display:grid;place-content:center;text-align:center;overflow:hidden;overflow-wrap:anywhere;font:600 20px system-ui;color:white;border-radius:8px}'+colors.map((x,i)=>'.item:nth-child(7n+'+(i+1)+'){background:'+x+'}').join('')+css()+'</style>'+html()+'</html>';
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html;charset=utf-8'}));a.download='flex-layout.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-async function copy(){
-let txt=tab==='CSS'?css():html();
+async function copy(txt=codeText()){
 try{await navigator.clipboard.writeText(txt)}catch{
 let t=document.createElement('textarea');document.body.append(t);t.value=txt;t.select();let ok=document.execCommand('copy');t.remove();if(!ok){modal('请手动复制','<textarea readonly>'+esc(txt)+'</textarea>');return}}
 toast('已复制 '+tab)
@@ -282,14 +278,14 @@ const lessons=[
 [D,'试试 column-reverse，观察顺序和主轴起点。',{[D]:'column'},3,{height:'54px'}],
 [W,'改变宽度，观察子项何时移到下一行。',{[W]:'wrap'},6,{width:'28%',height:'52px'}],
 [J,'切换三种 space 选项，对比边缘与中间的距离。',{[J]:'space-between'},3,{width:'18%'}],
-[A,'高低不同的子项如何在行内对齐？切换 start、center 和 end。',{[A]:'flex-start'},4],
+[A,'高低不同的子项如何在行内对齐？切换 flex-start、center 和 flex-end。',{[A]:'flex-start'},4],
 [L,'每行占据独立的空间。切换多行对齐，对比行与行之间的距离。',{[L]:'space-between',[W]:'wrap'},6,{width:'26%',height:'48px'}],
-['gap','取消同步，分别调整行距与列距。',{[W]:'wrap',[R]:'30px'},6,{width:'25%',height:'60px'}],
+['gap','分别调整行距与列距，再开启同步比较。',{[W]:'wrap',[R]:'30px'},6,{width:'25%',height:'60px'}],
 ['order','第二项的 order 为 -1，显示在最前，HTML 顺序保持原样。',{},3,{}, {1:{order:'-1'}}],
 [Y,'第二项独立靠近交叉轴末端，其他子项继续居中。',{},3,{}, {1:{[Y]:'flex-end'}}],
-[G,'三项基准尺寸相同，第二项分到两份剩余空间。查看下方空间计算。',{},3,{[G]:'1',width:'60px'},{1:{[G]:'2'}}],
+[G,'三项基准尺寸相同，第二项分到两份剩余空间。查看右侧空间计算。',{},3,{[G]:'1',width:'60px'},{1:{[G]:'2'}}],
 [S,'缩小画布，观察第二项以更高的权重收缩。',{},3,{width:'380px'},{1:{[S]:'2'}}],
-[B,'第二项的基准尺寸为 50%，试试改成 auto。',{},3,{width:'60px'},{1:{[B]:'50%'}}],
+[B,'第二项从 50% 基准开始，试试改成 auto。',{},3,{width:'60px'},{1:{[B]:'50%'}}],
 ['flex 简写','flex: 1 1 0px 将基准设为零，再平分可用空间。',{},3,{[G]:'1',[B]:'0px'}],
 ['margin: auto','末项的左外边距自动吸收剩余空间。',{},3,{width:'20%'},{2:{margin:'0 0 0 auto'}}],
 ['嵌套布局','外层控制三个面板，每个面板内部独立纵向排列。',{},3,{width:'27%',height:'160px',display:'flex',[D]:'column',[J]:'center',[A]:'center',[R]:'8px'}, {},['标题|摘要|操作','标题|摘要|操作','标题|摘要|操作']]
@@ -310,10 +306,11 @@ const examples=[
 ];
 function preset(entry){
 let [title,msg,c,count,common={},specific={},labels]=entry;
-state=fresh();Object.assign(state.c,c);
+state=fresh();short=false;Object.assign(state.c,c);
 state.items=Array.from({length:count},(_,i)=>({label:labels?.[i]||num(i+1),style:{...(state.items[i]?.style||item),...common,...specific[i]}}));
 if(title==='底部按钮对齐')state.bottom=true;
-sel=[specific[1]?1:0];linked=state.c[R]===state.c[K];lesson=msg;lastKey='';snapshot=null;guides.axes=true;tab=[G,S,B].includes(title)?'calc':'CSS';$('dialog').close();render()
+baseline=clone(state);caption=title;layer='';lock=null;infoTab='why';if([G,S,B,L,Y,'order','flex 简写','margin: auto'].includes(title))setMode(true);
+sel=[Number(Object.keys(specific)[0]||0)];linked=state.c[R]===state.c[K];lesson=msg;lastKey='';snapshot=null;guides.axes=true;tab=[G,S,B].includes(title)?'calc':'CSS';$('dialog').close();render()
 }
 function inner(o,bottom){
 return o.style.display==='flex'?o.label.split('|').map((v,i,a)=>'<div'+(bottom&&i===a.length-1?' style="margin-top:auto"':'')+'>'+esc(v)+'</div>').join(''):'<div>'+esc(o.label)+'</div>'
@@ -323,12 +320,13 @@ if(multi)sel=sel.includes(i)?(sel.length===1?sel:sel.filter(k=>k!==i)):[i,...sel
 else sel=[i];render()
 }
 function action(a){
+if(a!=='copy')unlock();
 let s=state.items;
 switch(a){
 case 'close':$('dialog').close();return;
 case 'theme':document.body.classList.toggle('dark');break;
-case 'reset':state=fresh();sel=[0];snapshot=null;lesson=lastKey='';linked=true;tab='CSS';Object.assign(guides,{axes:true,size:true,gap:true,space:true,pad:false});$('#code').classList.remove('fold');break;
-case 'free':lesson=lastKey='';snapshot=null;break;
+case 'reset':layer='';state=clone(baseline);sel=[0];snapshot=null;lesson=lastKey='';linked=state.c[R]===state.c[K];tab='CSS';Object.assign(guides,{axes:true,size:true,gap:true,space:true,pad:false});$('#code').classList.remove('fold');break;
+case 'free':leaveTask();baseline=fresh();state=clone(baseline);sel=[0];layer='';tab='CSS';short=false;linked=true;caption='自由实验';lesson=lastKey='';snapshot=null;break;
 case 'learn':case 'examples':
 modal(a==='learn'?'属性学习 · 选择实验':'案例库 · 载入布局','<p class="mut">选择后将替换当前画布。可继续修改所有参数。</p><div class="cards">'+(a==='learn'?lessons:examples).map(([t,m],i)=>'<button data-bank="'+a+'" data-id="'+i+'"><b>'+num(i+1)+'　'+t+'</b><small>'+m+'</small></button>').join('')+'</div>');return;
 case 'export':download();return;
@@ -337,17 +335,17 @@ if(s.length>=40)return toast('最多支持 40 个元素');
 s.push(a==='add'?{label:num(s.length+1),style:{...item}}:clone(selected()));sel=[s.length-1];break;
 case 'remove':if(sel.length<s.length){state.items=s.filter((_,i)=>!sel.includes(i));sel=[0]}break;
 case 'compare':snapshot=snapshot?null:clone(state);if(snapshot)toast('A 已冻结，修改参数可对比 B');break;
-case 'guides':modal('画布辅助线',Object.keys(guides).map(p=>'<label class="field">'+guideNames[p]+'<input type="checkbox" data-guide="'+p+'" '+(guides[p]?'checked':'')+'></label>').join('')+'<p class="mut">紫色表示设定间距的示意范围，绿色表示各行扣除子项、外边距和设定间距后沿主轴分配的空间。多行间距按可见边界估算。</p><button data-do="close" class="primary wide">完成</button>');return;
+case 'guides':modal('画布辅助线','<label class="field">布局过渡动画<input type="checkbox" id="motion" '+(motion?'checked':'')+'></label>'+Object.keys(guides).map(p=>'<label class="field">'+guideNames[p]+'<input type="checkbox" data-guide="'+p+'" '+(guides[p]?'checked':'')+'></label>').join('')+'<p class="mut">紫色表示设定间距的示意范围，绿色表示各行扣除子项、外边距和设定间距后沿主轴分配的空间。多行间距按可见边界估算。</p><button data-do="close" class="primary wide">完成</button>');return;
 case 'equal':case 'random':s.forEach(o=>{for(let k of ['width','height'])o.style[k]=a==='equal'?'96px':px(62+Math.random()*96);Object.assign(o.style,{[B]:'auto',[G]:'0',[S]:'1'})});break;
 case 'all':sel=s.map((_,i)=>i);break;
 case 'applyAll':s.forEach(o=>o.style={...selected().style});break;
-case 'restore':sel.forEach(i=>s[i].style={...item});break;
+case 'restore':sel.forEach(i=>s[i].style=clone(baseline.items[i]?.style||item));break;
 case 'expand':document.body.classList.toggle('expanded');break;
-case 'demo':demo?.();lastKey='';break;
+case 'demo':demo?.();lesson=lastKey='';break;
 case 'fold':$('#code').classList.toggle('fold');return;
-case 'copy':copy();return;
-case 'edit':modal('编辑 CSS','<p class="mut">按当前选择器和属性修改值，未填写的属性保留原值。使用面板支持的长属性与数值，后面的规则按顺序覆盖。</p><textarea spellcheck="false">'+esc(css())+'</textarea><p id="error" style="color:var(--axis)"></p><button class="primary" data-do="commit">应用到画布</button>');return;
-case 'commit':try{parseCSS($('textarea').value);$('dialog').close()}catch(e){$('#error').textContent=e.message;return}break;
+case 'copy':copyMenu();return;
+case 'edit':modal('编辑 CSS','<p class="mut">按当前选择器和属性修改值，未填写的属性保留原值。也支持 flex 和 gap 简写。按书写顺序覆盖。</p><textarea spellcheck="false">'+esc(codeText())+'</textarea><p id="error" style="color:var(--axis)"></p><button class="primary" data-do="commit">应用到画布</button>');return;
+case 'commit':try{parseCSS($('dialog textarea').value);$('dialog').close()}catch(e){$('#error').textContent=e.message;return}break;
 }
 render()
 }
@@ -357,8 +355,8 @@ let d=b.dataset;
 if(d.toggle){guides[d.toggle]=!guides[d.toggle];draw()}
 else if(d.index!==undefined)choose(+d.index,e.metaKey||e.ctrlKey);
 else if(d.p){apply(d.p,d.v);render()}
-else if(d.bank)preset((d.bank==='learn'?lessons:examples)[+d.id]);
-else if(d.tab){tab=d.tab;$('#code').classList.remove('fold');source();$('#source').scrollTop=0}
+else if(d.bank)loadCourse(d.bank,+d.id);
+else if(d.tab){unlock();tab=d.tab;$('#code').classList.remove('fold');source();$('#source').scrollTop=0}
 else if(d.do)action(d.do)
 });
 document.addEventListener('keydown',e=>{
@@ -368,64 +366,27 @@ if(e.target.matches('input')&&e.key==='Enter')e.target.blur()
 });
 document.addEventListener('change',e=>{
 let el=e.target,d=el.dataset;
-if(d.key)update(el);
+if(d.slide){sliding=false;save();pending21=null}else if(d.key)update(el);
 else if(d.guide){guides[d.guide]=el.checked;draw()}
-else if(el.id==='device'){state.c.width=el.value;render()}
+else if(el.id==='device'){apply('width',el.value);render()}
 else if(el.id==='label'){el.value=selected().label=el.value||num(sel[0]+1);draw()}
 else if(el.id==='link'){linked=el.checked;if(linked)state.c[K]=state.c[R];render()}
 });
 document.addEventListener('input',e=>{
-let p=e.target.dataset.slide;if(!p)return;
+let p=e.target.dataset.slide;if(!p)return;sliding=true;
 apply(p,e.target.value+'px');for(let k of [R,K]){$('[data-slide="'+k+'"]').value=parseFloat(state.c[k]);$('[data-key="'+k+'"]').value=state.c[k]}draw()
 });
 let drag;
 document.addEventListener('pointerdown',e=>{
-if(!e.target.matches('.handle'))return;
+if(!e.target.matches('.handle')||holding)return;
 let b=e.target.parentNode.previousElementSibling,x=e.target.matches('.x');
 drag={x,start:x?e.clientX:e.clientY,factor:b.offsetHeight+60<b.closest('.pane').clientHeight?2:1,init:n(getComputedStyle(b)[x?'width':'height'])};document.body.style.userSelect='none';e.preventDefault()
 });
 document.addEventListener('pointermove',e=>{
 if(!drag)return;
 let {x,start,init}=drag,p=x?'width':'height';
-state.c[p]=px(Math.min(3000,Math.max(100,init+((x?e.clientX:e.clientY)-start)*(x?1:drag.factor))));
+lastScope='container';lastKey=p;state.c[p]=px(Math.min(3000,Math.max(100,init+((x?e.clientX:e.clientY)-start)*(x?1:drag.factor))));
 $('#left [data-key="'+p+'"]').value=state.c[p];if(x)$('#device').value='';draw()
 });
-function stop(){drag=null;document.body.style.userSelect=''}
+function stop(){if(drag){drag=null;save();syncMenus();measure()}document.body.style.userSelect=''}
 for(let ev of ['pointerup','pointercancel','blur'])window.addEventListener(ev,stop);
-render();
-new ResizeObserver(()=>measure()).observe($('#view'));
-
-// 代码面板支持鼠标、触控及键盘调节。
-const divider=$('#split'), code=$('#code');
-let resizing=null, preferred=0;
-try{preferred=Number(localStorage.getItem('flex-v11-height'))||0}catch{}
-function sizeCode(){
- const max=Math.max(72,$('#center').clientHeight-390);
- const height=Math.max(72,Math.min(max,preferred));
- if(preferred)code.style.setProperty('--codeHeight',height+'px');
- else code.style.removeProperty('--codeHeight');
- divider.setAttribute('aria-valuemin',72);
- divider.setAttribute('aria-valuemax',max);
- divider.setAttribute('aria-valuenow',$('#source').offsetHeight);
-}
-function setCodeHeight(h){
- preferred=h?Math.max(72,Math.min(h,Math.max(72,$('#center').clientHeight-390))):0;
- sizeCode();
- try{localStorage.setItem('flex-v11-height',preferred)}catch{}
-}
-divider.onpointerdown=e=>{
- if(e.button!==0)return;
- divider.setPointerCapture(e.pointerId);
- resizing=e.clientY+$('#source').offsetHeight;
- divider.classList.add('active');document.body.style.userSelect='none'
-};
-divider.onpointermove=e=>{if(resizing!==null)setCodeHeight(resizing-e.clientY)};
-divider.onlostpointercapture=()=>{resizing=null;divider.classList.remove('active');document.body.style.userSelect=''};
-divider.ondblclick=()=>setCodeHeight(0);
-divider.onkeydown=e=>{
- if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
- e.preventDefault();
- setCodeHeight(e.key==='Home'?72:e.key==='End'?9999:$('#source').offsetHeight+(e.key==='ArrowUp'?20:-20))
-};
-new ResizeObserver(sizeCode).observe($('#center'));
-sizeCode();

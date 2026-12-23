@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flexbox Lab · Flex 布局实验室</title>
+<title>Flexbox Lab V2.1 Final · 弹性布局可视化学习体验优化版</title>
 <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+<link rel="stylesheet" href="css/workspace.css"><link rel="stylesheet" href="css/learning.css"></head>
+<body class="basic">
 <header>
-<strong><svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><rect width="32" height="32" rx="9"/><path stroke="white" stroke-width="4" d="M8 8v16m8-13v10m8-14v18"/></svg>Flexbox Lab <small>V1.1</small></strong>
-<nav><button data-do="free" class="on">自由实验</button><button data-do="learn">属性学习</button><button data-do="examples">案例库</button></nav>
-<div class="row"><button data-do="theme" title="切换深浅主题" aria-label="切换主题"><svg width="16" height="16" viewBox="0 0 20 20" style="vertical-align:middle"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg></button><button data-do="reset">↺ 重置</button><button class="primary" data-do="export">导出 HTML</button></div>
+<strong><svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><rect width="32" height="32" rx="9"/><path stroke="white" stroke-width="4" d="M8 8v16m8-13v10m8-14v18"/></svg>Flexbox Lab <small title="V2.1 Final">V2.1</small></strong>
+<nav><button data-do="free" class="on">布局实验</button><button data-act="path">学习路径</button><button data-do="learn">属性学习</button><button data-do="examples">布局案例</button><button data-act="pairs">写法对比</button><button data-act="quiz">练习挑战</button><button data-act="progress" id="progress">进度</button></nav>
+<div class="row"><button data-act="plans">我的方案</button><button data-do="theme" title="切换深浅主题" aria-label="切换主题"><svg width="16" height="16" viewBox="0 0 20 20" style="vertical-align:middle"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg></button><button data-do="reset">↺ 重置</button><button class="primary" data-do="export">导出 HTML</button></div>
 </header>
 <main>
-<aside id="left"></aside>
+<aside id="controls"><div class="entry"><button id="start" data-act="intro">▷ 一分钟入门</button><button data-act="space">弹性空间实验</button></div><div class="switch"><button class="on" data-level="0">基础模式</button><button data-level="1">进阶模式</button></div><div id="left"></div><div id="right"></div></aside>
 <section id="center">
-<div class="bar"><button class="soft" data-do="add">＋ 添加元素</button><button data-do="duplicate">复制</button><button data-do="remove">删除</button><span class="push"></span><button data-do="compare">对比</button><button data-do="guides">辅助线⌄</button><button data-do="expand" title="展开或还原画布" aria-label="展开画布">⛶</button></div>
-<div id="stage">
-<div id="tools"><select id="device" aria-label="容器宽度"><option value="100%">自适应宽度</option><option value="375px">手机 375</option><option value="768px">平板 768</option><option value="1024px">笔记本 1024</option><option value="1440px">桌面 1440</option><option value="" disabled>自定义</option></select><span id="measure"></span><span class="push"></span><button data-do="equal">统一尺寸</button><button data-do="random">随机尺寸</button></div>
+<div class="bar"><button id="leftToggle" class="foldBtn" title="收起或展开属性" aria-label="切换属性面板">◧</button><button data-act="undo" title="撤销">↶</button><button data-act="redo" title="重做">↷</button><button class="soft" data-do="add">＋ 添加元素</button><button data-do="duplicate">复制</button><button data-do="remove">删除</button><span class="push"></span><button data-do="compare" title="固定当前画布进行对比">对比</button><button data-do="guides">辅助线⌄</button><button data-do="expand" title="展开或还原画布" aria-label="展开画布">⛶</button><button id="rightToggle" class="foldBtn" title="收起或展开代码" aria-label="切换代码面板">◨</button></div>
+<div id="task" hidden></div><div class="row demoBar"><button class="soft" data-act="layers">认识 Flexbox</button><b id="caption">自由实验</b><span class="push"></span><small class="quickLabel">快速实验</small><button data-act="grow">放大</button><button data-act="shrink">收缩</button><button data-act="wrap">换行</button></div><div id="layers" hidden></div><div id="stage">
+<div id="tools"><select id="device" aria-label="容器宽度"><option value="100%">自适应宽度</option><option value="375px">手机 375</option><option value="768px">平板 768</option><option value="1024px">笔记本 1024</option><option value="1200px">桌面 1200</option><option value="" disabled>自定义</option></select><span id="measure"></span><span class="push"></span><button data-do="equal">统一尺寸</button><button data-do="random">随机尺寸</button></div>
 <div id="view"></div>
 <div id="legend"></div>
 </div>
 <div id="hint" role="status"></div>
-<div id="code"><div id="split" tabindex="0" role="separator" aria-label="调整代码区高度" aria-orientation="horizontal" title="上下拖动调整高度，双击恢复默认高度"></div>
-<div class="bar"><button data-tab="CSS">CSS</button><button data-tab="HTML">HTML</button><button data-tab="calc">空间计算</button><span class="push"></span><button data-do="edit">编辑</button><button data-do="copy">复制代码</button><button data-do="fold" aria-label="折叠代码">⌄</button></div>
-<div id="source"></div>
-</div>
-</section>
-<aside id="right"></aside>
+<section id="desk"><div class="row"><button data-info="why" class="on">为什么会这样</button><button data-info="diff">本次变化</button><button data-info="item">选中元素</button><span class="push"></span><button id="hold" title="按住查看上次修改前的画布" disabled>按住看修改前</button><button data-act="more">查看全部 ›</button></div><div id="info"></div></section></section>
+<div id="code"><div class="codeTitle"><b>实时生成</b><label><input type="checkbox" id="comments" checked> 中文注释</label><label><input type="checkbox" id="nums" checked> 行号</label><span class="push"></span><button data-do="edit">编辑</button><button data-do="copy">复制</button></div>
+<div class="bar"><button data-tab="CSS">核心 CSS</button><button data-tab="full">完整 CSS</button><button data-tab="HTML">HTML</button><button data-tab="guide">代码讲解</button><button data-tab="calc">空间计算</button><button data-act="short" id="short">简写 flex</button></div>
+<section id="splitFlex" hidden></section><div id="source"></div><div id="explain21"></div></div>
 </main>
+<div id="tip" hidden></div>
 <dialog><div class="bar"><b id="title"></b><span class="push"></span><button data-do="close" aria-label="关闭">✕</button></div><div id="content"></div></dialog>
 <div id="toast" role="status"></div>
 <script src="js/app.js"></script>
-</body></html>
+<script src="js/visual.js"></script>
+<script src="js/learning.js"></script>
+<script src="js/academy.js"></script></body></html>
