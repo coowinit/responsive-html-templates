@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Typography Lab V1.2 Final · 字体与文本排版可视化学习体验精细化优化版
+    </title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#5848e8" />
+          <path
+            d="M8 13V9h18v4M17 10v15m-4 0h8"
+            stroke="white"
+            stroke-width="2.6"
+            fill="none"
+            stroke-linejoin="round"
+          /></svg
+        >Typography Lab <small>V1.2</small>
+      </div>
+      <nav>
+        <button data-page="0">字体实验</button
+        ><button data-page="1">行高继承</button
+        ><button data-page="2">换行溢出</button
+        ><button data-page="3">应用案例</button
+        ><button data-page="4">
+          动手练习 <small id="progress">0/12</small>
+        </button>
+      </nav>
+      <div class="actions">
+        <button id="help" data-i="help" title="入门">入门</button
+        ><button id="reset" data-i="reset" title="重置当前实验">重置</button
+        ><button
+          id="export"
+          data-i="download"
+          class="primary"
+          title="导出 HTML"
+        >
+          导出 HTML
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="head">
+          <h2 data-i="tune">实验设置</h2>
+          <button id="sheet">属性速查</button>
+        </div>
+        <div id="controls"></div>
+      </aside>
+      <section id="lab">
+        <div class="tools">
+          <button id="undo" title="撤销" data-i="undo"></button
+          ><button id="redo" title="重做" data-i="redo"></button><i></i
+          ><span id="devices"></span><span class="grow"></span
+          ><button id="zoom" title="切换原大和适应" data-i="fit">适应</button
+          ><button id="toggle" title="显示或隐藏代码" data-i="code">
+            代码
+          </button>
+        </div>
+        <div id="samples"></div>
+        <section id="lesson" hidden></section>
+        <div id="board">
+          <div id="window">
+            <div class="bar">
+              <span class="dots">● ● ●</span><b>实验视口</b
+              ><span id="dims"></span><span class="grow"></span
+              ><span id="ratio"></span>
+            </div>
+            <div id="space">
+              <iframe id="preview" title="实际 CSS 预览"></iframe>
+            </div>
+            <button
+              class="handle"
+              id="resizeX"
+              title="拖动调整视口宽度，或使用左右键"
+            ></button
+            ><button
+              class="handle"
+              id="resizeY"
+              title="拖动调整视口高度，或使用上下键"
+            ></button>
+          </div>
+          <div id="legend">
+            <select id="guides" aria-label="辅助线显示">
+              <option value="clean">纯净预览</option>
+              <option value="basic">基础辅助</option>
+              <option value="detail" selected>详细解析</option></select
+            ><button id="boxRead" title="恢复文本自适应宽度"></button
+            ><span>行框</span><span>字号区域</span><span>基线</span
+            ><span id="leadingKey">额外行距</span><b id="refBadge"></b>
+          </div>
+        </div>
+        <div id="extras" hidden></div>
+        <div id="legendHelp" role="tooltip" hidden></div>
+        <div id="tip" data-i="info"><span></span></div>
+        <section id="results">
+          <div class="head">
+            <div class="seg">
+              <button data-tab="0">排版解析</button
+              ><button data-tab="1">本次变化</button
+              ><button data-tab="2">原理说明</button>
+            </div>
+            <button id="fold" data-i="down" title="折叠解析"></button>
+          </div>
+          <div id="detail"></div>
+        </section>
+      </section>
+      <section id="code">
+        <div class="head">
+          <h2 data-i="code">实时代码</h2>
+          <button id="backLab">返回画布</button>
+          <button id="copy" data-i="copy">复制</button>
+        </div>
+        <div class="seg">
+          <button data-code="0">核心 CSS</button
+          ><button data-code="1">完整 CSS</button
+          ><button data-code="2">HTML</button>
+        </div>
+        <label><input id="comments" type="checkbox" checked />中文注释</label>
+        <pre id="source"></pre>
+        <section id="explain">
+          <b data-i="book">知识卡片</b>
+          <h3></h3>
+          <p></p>
+          <div id="use"></div>
+        </section>
+      </section>
+    </main>
+    <dialog>
+      <div class="head">
+        <h2>排版实验 · 入门与速查</h2>
+        <button id="close" title="关闭" data-i="close"></button>
+      </div>
+      <p>
+        橙线是基线，字母 A 的底部靠近它，g、y、p
+        向下延伸。蓝线标出每行的边界。紫色带以字号为参考，绿色带表示上下各分到的一半额外行距。查看图例可悬停、点按或用
+        Tab 聚焦。辅助线是随文字重画的教学标记，不会出现在导出效果里。先保持字号
+        40px，依次点行高 1、1.5 和
+        2，看两条橙线之间的距离。切到「行高继承」，试着只改变子级字号。到「换行溢出」里拖窄视口，逐个关闭单行省略的条件。
+      </p>
+      <div id="dict"></div>
+      <p>
+        在字体和溢出实验拖动蓝色手柄可独立改变文本宽度，实际宽度受视口限制。双击字段名称恢复默认值。拖动白色手柄调整实验视口，双击复原。Ctrl
+        / ⌘ + Z 撤销，配合 Shift
+        重做。字体来自本机，缺失的字体和字重会由浏览器匹配。
+      </p>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <iframe hidden id="probe" title="练习校验"></iframe>
+    <script src="js/app.js"></script>
+  </body>
+</html>
