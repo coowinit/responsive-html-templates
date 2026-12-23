@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid Lab V2.3 · 网格布局学习体验精细化优化版</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/learning.css">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/lab.css"><link rel="stylesheet" href="css/teach.css"><link rel="stylesheet" href="css/refine.css"></head>
+<body class="basic">
+<header>
+<strong><svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><rect width="32" height="32" rx="9"/><path stroke="white" stroke-width="4" d="M9 7v8m0 2v8m7-18v8m0 2v8m7-18v8m0 2v8"/></svg>Grid Lab <small>V2.3</small></strong>
+<nav><button data-do="free" class="on">布局实验</button><button data-pathway>学习路径</button><button data-do="learn">属性学习</button><button data-classics>布局案例</button><button data-study="pairs">写法对比</button><button data-study="challenge">练习挑战</button><button id="designMode">网页应用</button><button data-study="progress" id="progress"></button><button hidden data-do="examples"></button><button hidden data-study="flow"></button></nav>
+<div class="row"><button data-do="plans">我的方案</button><button data-do="theme" title="切换深浅主题" aria-label="切换主题"><svg width="16" height="16" viewBox="0 0 20 20" style="vertical-align:middle"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg></button><button data-do="reset">↺ 重置</button><button class="primary" data-do="export">导出 HTML</button></div>
+</header>
+<main>
+<aside id="controls"><div class="entry23"><button id="start23">一分钟入门</button><button id="compare23">尺寸单位</button></div><div class="switch"><button data-level="0" class="on">基础模式</button><button data-level="1">进阶模式</button></div><div id="left"></div><div id="right"></div></aside>
+<section id="center">
+<div class="bar"><button data-do="undo" title="撤销 Ctrl+Z">↶</button><button data-do="redo" title="重做 Ctrl+Y">↷</button><button class="soft" data-do="add">＋ 添加元素</button><button data-do="duplicate">复制</button><button data-do="remove">删除</button><span class="push"></span><select id="speed" aria-label="动画速度"><option value="0">无动画</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select><button data-do="compare">对比</button><button data-do="guides">辅助线⌄</button><button data-do="expand" title="展开或还原画布" aria-label="展开画布">⛶</button></div>
+<div id="assignment" hidden></div><div id="stage">
+<div class="row demoBar"><button id="anatomy" class="soft" aria-expanded="false">⊞ 认识网格</button><b id="caseName">自由实验</b><span class="push"></span><button class="on" data-look="0">网格</button><button data-look="1">色块</button><button data-look="2">实际网页</button></div><div id="tools"><select id="device" aria-label="容器宽度"><option value="100%">自适应宽度</option><option value="375px">手机 375</option><option value="768px">平板 768</option><option value="1200px">桌面 1200</option><option value="1440px">桌面 1440</option><option value="" disabled>自定义</option></select><span id="measure"></span><span class="push"></span><button data-do="auto">自动排列</button><button data-do="paint">拖选定位</button></div>
+<div id="layers22" hidden></div><div id="view"></div>
+<div id="legend"></div>
+</div>
+<div id="status"></div><div id="hint" role="status"></div>
+<section id="desk22"><div class="row"><button data-desk="why" class="on">为什么会这样</button><button data-desk="changes">本次变化</button><button data-desk="item">选中元素</button><span class="push"></span><button id="more22">查看全部 ›</button></div><div id="why22"></div><div id="changes22" hidden></div><div id="insight" hidden></div></section></section>
+<div id="code"><div class="codeTitle"><b>实时生成</b><label id="cn22"><input type="checkbox" checked> 中文注释</label><label id="line23"><input type="checkbox" checked> 行号</label><span class="push"></span><button data-do="edit">编辑 CSS</button><button data-do="copy">复制 ▾</button></div><div id="split" tabindex="0" role="separator" aria-label="调整代码区高度" aria-orientation="horizontal" title="上下拖动调整高度，双击恢复默认高度"></div>
+<div class="bar"><button data-tab="CSS">核心 CSS</button><button data-tab="full">完整 CSS</button><button data-tab="HTML">HTML</button><button data-tab="guide">代码讲解</button><button data-tab="fr">fr 计算</button><button data-tab="calc">轨道尺寸</button><button hidden data-do="fold"></button></div><div id="source"></div><div id="explain21"></div></div>
+
+</main>
+<dialog><div class="bar"><b id="title"></b><span class="push"></span><button data-do="close" aria-label="关闭">✕</button></div><div id="content"></div></dialog>
+<div id="inspect" hidden></div><div id="toast" role="status"></div>
+<script src="js/app.js"></script>
+<script src="js/learning.js"></script>
+<div id="studio">
+<div class="stHead"><strong><svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="#574cea"/><path stroke="white" stroke-width="4" d="M9 7v8m0 2v8m7-18v8m0 2v8m7-18v8m0 2v8"/></svg> Grid Lab <small>V2.3</small></strong>
+<div class="switcher"><button class="on">网页设计</button><button data-st="lab">布局实验与教学</button></div>
+<div class="row"><button data-st="templates">模板库</button><button data-st="library">我的方案</button><button data-st="theme" title="切换界面主题">◐</button><button class="primary" data-st="export">导出网页 ↓</button></div></div>
+<div class="layoutStudio">
+<div class="stPanel" id="stLeft"></div>
+<div id="work">
+<div class="stTools"><button data-st="undo" title="撤销">↶</button><button data-st="redo" title="重做">↷</button><span class="push"></span><div id="devices"></div><input id="vpWidth" type="number" min="280" max="2560" aria-label="预览宽度"><small>px</small><span class="push"></span><button data-st="preview" class="soft">预览 ↗</button></div>
+<div id="workarea"><div id="sheet"><iframe id="site" title="响应式网页设计预览" sandbox="allow-same-origin"></iframe><div id="dragVP" title="左右拖动改变预览宽度"></div></div></div>
+<div id="stFoot"><span id="stInfo"></span><span class="push"></span><button data-st="css">查看 CSS</button><button data-st="markup">HTML</button></div>
+</div>
+<div class="stPanel" id="stRight"></div>
+</div></div>
+<dialog id="stDialog"><div class="bar"><b id="stTitle"></b><span class="push"></span><button data-st="dismiss">✕</button></div><div id="stBody"></div></dialog>
+<div id="stToast" role="status"></div>
+<script src="assets/photos.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/lab.js"></script><script src="js/teach.js"></script><script src="js/refine.js"></script></body></html>
