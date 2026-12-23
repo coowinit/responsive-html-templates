@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Position Lab V1.2 Final · CSS 定位与层叠可视化学习体验精细化优化版
+    </title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#5546e8" />
+          <rect
+            x="7"
+            y="7"
+            width="20"
+            height="20"
+            rx="3"
+            fill="none"
+            stroke="white"
+            stroke-width="1.7"
+            stroke-dasharray="4 3"
+          />
+          <rect x="15" y="9" width="10" height="10" rx="2" fill="white" />
+          <path stroke="white" stroke-width="1.6" d="M10 24l5-5" /></svg
+        >Position Lab <small>V1.2 Final</small>
+      </div>
+      <nav>
+        <button data-view="0">定位实验</button
+        ><button data-view="1">滚动实验</button
+        ><button data-view="2">层叠实验</button
+        ><button data-view="3">应用案例</button
+        ><button data-view="4">动手练习 <span id="progress">0/12</span></button>
+      </nav>
+      <div class="actions">
+        <button id="help" data-i="help">入门</button
+        ><button id="reset" data-i="reset">重置</button
+        ><button id="export" class="primary" data-i="download">
+          导出 HTML
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="heading">
+          <h2 data-i="tune">定位设置</h2>
+          <small>元素 B</small>
+        </div>
+        <div class="group" id="positionGroup">
+          <div class="sub">
+            <button class="fold">定位方式 <small>Position</small></button
+            ><button
+              data-reset="pos"
+              data-i="reset"
+              title="重置定位方式"
+            ></button>
+          </div>
+          <button id="compare" data-i="help" title="定位速查表">速查</button>
+          <div id="modes"></div>
+        </div>
+        <div class="group">
+          <div class="sub">
+            <button class="fold">定位参照 <small>Parent</small></button
+            ><button
+              data-reset="parent"
+              data-i="reset"
+              title="重置父容器"
+            ></button>
+          </div>
+          <div>
+            <div class="seg">
+              <button data-parent="0">static</button
+              ><button data-parent="1">relative</button>
+            </div>
+            <button id="swap">切换参照物</button>
+            <p id="parentTip" class="note"></p>
+          </div>
+        </div>
+        <div class="group">
+          <div class="sub">
+            <button class="fold">偏移距离 <small>Inset · px</small></button
+            ><button
+              data-reset="offset"
+              data-i="reset"
+              title="重置偏移"
+            ></button>
+          </div>
+          <div>
+            <div id="quickBox">
+              <div id="anchors"></div>
+              <div>
+                <b id="anchorTitle"></b>
+                <p class="note" id="anchorTip"></p>
+              </div>
+            </div>
+            <button id="stepCenter">分步看居中</button>
+            <div id="fields"></div>
+            <p class="note" id="offsetTip"></p>
+          </div>
+        </div>
+        <div class="group">
+          <div class="sub">
+            <button class="fold">层叠顺序 <small>z-index</small></button
+            ><button data-reset="z" data-i="reset" title="重置层叠"></button>
+          </div>
+          <div>
+            <div class="row">
+              <label><input type="checkbox" id="autoZ" />auto</label
+              ><input
+                type="range"
+                aria-label="层级"
+                id="zRange"
+                min="0"
+                max="12"
+              /><input
+                aria-label="z-index"
+                type="number"
+                id="z"
+                min="0"
+                max="999"
+              />
+            </div>
+            <label id="isolateLabel"
+              ><input type="checkbox" id="isolate" />父容器创建层叠上下文</label
+            >
+            <div id="parentBox">
+              <label
+                >父级 z-index
+                <input
+                  id="pz"
+                  type="number"
+                  min="0"
+                  max="999"
+                  placeholder="auto" /></label
+              ><button data-pz="auto">auto</button
+              ><button data-pz="0">0</button>
+            </div>
+            <div id="boost">
+              <button id="childUp">B → 999</button
+              ><button id="parentUp">父级 → 4</button>
+            </div>
+            <p class="note" id="zTip"></p>
+          </div>
+        </div>
+        <div class="group">
+          <div class="sub">
+            <button class="fold">辅助显示 <small>Guides</small></button
+            ><button
+              id="clearGuides"
+              data-i="reset"
+              title="恢复辅助显示"
+            ></button>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" id="ref" checked />参照物</label>
+            <label><input type="checkbox" id="guide" checked />距离线</label>
+            <label><input type="checkbox" id="ghost" checked />原位置</label>
+          </div>
+        </div>
+      </aside>
+      <section id="lab">
+        <div class="tools">
+          <button id="undo" title="撤销" data-i="undo"></button
+          ><button id="redo" title="重做" data-i="redo"></button><i></i>
+          <span id="status"></span><span class="push"></span>
+          <button id="flow" title="保留偏移，比较相对与绝对定位">
+            对比占位</button
+          ><button id="home" data-i="fit" title="将元素放回可见区域">
+            找回元素</button
+          ><button
+            id="toggleCode"
+            data-i="code"
+            title="折叠或展开代码"
+            aria-expanded="true"
+          >
+            代码
+          </button>
+        </div>
+        <section id="lesson" hidden></section>
+        <div id="board">
+          <div class="browser">
+            <div class="bar">
+              <span class="lights"><i></i><i></i><i></i></span
+              ><span id="frameTitle">实验视口</span><span id="coords"></span
+              ><span id="scale"></span>
+            </div>
+            <div id="space">
+              <div id="viewport">
+                <iframe title="定位实验视口" id="preview"></iframe>
+                <svg id="guides" viewBox="0 0 680 444" aria-hidden="true"></svg>
+              </div>
+            </div>
+          </div>
+          <div id="scrollTools">
+            <button id="backTop" title="回到顶部" data-i="up"></button
+            ><label for="scroll">滚动</label
+            ><input
+              type="range"
+              min="0"
+              max="800"
+              value="0"
+              id="scroll"
+            /><output id="distance">0 px</output
+            ><button id="play">自动滚动</button>
+          </div>
+          <div id="stages" hidden>
+            <button data-stage="0">吸附前</button
+            ><button data-stage="1">吸附中</button
+            ><button data-stage="2">到达边界</button>
+          </div>
+          <div id="legend">
+            <button data-guide="ref"><i></i>参照物</button
+            ><button data-guide="guide"><i></i>距离线</button
+            ><button data-guide="ghost"><i></i>原位示意</button
+            ><label><input type="checkbox" id="snap" />边缘吸附</label
+            ><span id="yellow">独立父级</span>
+          </div>
+        </div>
+        <div id="tip" data-i="info"><span id="tipText"></span></div>
+        <section id="analysis">
+          <div class="heading">
+            <div class="seg">
+              <button data-tab="0">定位解析</button
+              ><button data-tab="1">本次变化</button
+              ><button data-tab="2">常见问题</button>
+            </div>
+            <button id="collapse" data-i="down" title="收起解析"></button>
+          </div>
+          <div id="details"></div>
+        </section>
+      </section>
+      <section id="code">
+        <div class="heading">
+          <h2 data-i="code">实时代码</h2>
+          <button id="copy" data-i="copy">复制</button>
+        </div>
+        <div class="seg">
+          <button data-code="0">核心 CSS</button
+          ><button data-code="1">完整 CSS</button
+          ><button data-code="2">HTML</button>
+        </div>
+        <label><input type="checkbox" id="comments" checked />中文注释</label>
+        <pre id="source"></pre>
+        <section id="explain">
+          <div data-i="book">属性解析</div>
+          <h3 id="property"></h3>
+          <p id="description"></p>
+        </section>
+      </section>
+    </main>
+    <dialog>
+      <div class="heading">
+        <h2>一分钟认识 CSS 定位</h2>
+        <button title="关闭" data-i="close"></button>
+      </div>
+      <p>
+        ① 拖动紫色 B，观察四边偏移和 CSS。把父容器改成
+        static，看看参照区域如何变化。
+      </p>
+      <p>
+        ② 切换 relative 和 absolute。C 是否填补 B 原来的位置，能帮你判断 B
+        是否脱离文档流。
+      </p>
+      <p>
+        ③ 在滚动实验中切换 sticky 与
+        fixed，拖动滚动条。在层叠实验中改变父容器的层叠上下文，观察 B 和 C
+        谁在上面。
+      </p>
+      <p>
+        ④ 打开动手练习，对照目标操作。可用方向键移动 B，按住 Shift 每次移动
+        10px。进度在本次页面内保留。
+      </p>
+      <div id="sheet"></div>
+      <button class="primary">开始实验</button>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="js/media.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
