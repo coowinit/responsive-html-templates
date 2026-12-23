@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      CSS Units Lab V1.2 Final · CSS 尺寸与单位可视化学习体验精细化优化版
+    </title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#5848e8" />
+          <g
+            fill="none"
+            stroke="white"
+            stroke-width="1.8"
+            transform="rotate(-45 17 17)"
+          >
+            <rect x="5" y="11" width="24" height="12" rx="2" />
+            <path d="M10 11v6m5-6v4m5-4v6m5-6v4" />
+          </g></svg
+        >CSS Units Lab <small>V1.2 Final</small>
+      </div>
+      <nav>
+        <button data-page="0">单位实验</button
+        ><button data-page="1">单位对比</button
+        ><button data-page="2">响应式尺寸</button
+        ><button data-page="3">应用案例</button
+        ><button data-page="4">
+          动手练习 <small id="progress">0/12</small>
+        </button>
+      </nav>
+      <div class="actions">
+        <button id="help" data-i="help" title="入门">入门</button
+        ><button id="reset" data-i="reset" title="重置当前实验">重置</button
+        ><button
+          id="export"
+          data-i="download"
+          class="primary"
+          title="导出 HTML"
+        >
+          导出 HTML
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="head">
+          <h2 data-i="tune">实验设置</h2>
+          <button id="sheet">单位速查</button>
+        </div>
+        <div id="controls"></div>
+      </aside>
+      <section id="lab">
+        <div class="tools">
+          <button id="undo" title="撤销" data-i="undo"></button
+          ><button id="redo" title="重做" data-i="redo"></button><i></i
+          ><span id="devices"></span><span class="grow"></span
+          ><button id="zoom" title="切换原大和适应" data-i="fit">适应</button
+          ><button id="toggle" title="显示或隐藏代码" data-i="code">
+            代码
+          </button>
+        </div>
+        <section id="lesson" hidden></section>
+        <div id="board">
+          <div id="window">
+            <div class="bar">
+              <span class="dots">● ● ●</span><b>实验视口</b
+              ><span id="dims"></span><span class="grow"></span
+              ><span id="ratio"></span>
+            </div>
+            <div id="space">
+              <iframe id="preview" title="实际 CSS 预览"></iframe>
+            </div>
+            <button
+              class="handle"
+              id="resizeX"
+              title="拖动调整视口宽度，或使用左右键"
+            ></button
+            ><button
+              class="handle"
+              id="resizeY"
+              title="拖动调整视口高度，或使用上下键"
+            ></button>
+          </div>
+          <div id="legend">
+            <label><input id="ruler" type="checkbox" />标尺</label>
+            <label><input type="checkbox" id="guides" checked />尺寸标注</label
+            ><span>父容器</span><span>目标元素</span><span>视口</span
+            ><b id="refBadge"></b>
+          </div>
+        </div>
+        <div id="extras" hidden></div>
+        <div id="tip" data-i="info"><span></span></div>
+        <section id="results">
+          <div class="head">
+            <div class="seg">
+              <button data-tab="0">尺寸计算</button
+              ><button data-tab="1">本次变化</button
+              ><button data-tab="2">原理说明</button>
+            </div>
+            <button id="fold" data-i="down" title="折叠解析"></button>
+          </div>
+          <div id="detail"></div>
+        </section>
+      </section>
+      <section id="code">
+        <div class="head">
+          <h2 data-i="code">实时代码</h2>
+          <button id="backLab">返回画布</button>
+          <button id="copy" data-i="copy">复制</button>
+        </div>
+        <div class="seg">
+          <button data-code="0">核心 CSS</button
+          ><button data-code="1">完整 CSS</button
+          ><button data-code="2">HTML</button>
+        </div>
+        <label><input id="comments" type="checkbox" checked />中文注释</label>
+        <pre id="source"></pre>
+        <section id="explain">
+          <b data-i="book">知识卡片</b>
+          <h3></h3>
+          <p></p>
+          <div id="use"></div>
+        </section>
+      </section>
+    </main>
+    <dialog>
+      <div class="head">
+        <h2>认识 CSS 单位</h2>
+        <button id="close" title="关闭" data-i="close"></button>
+      </div>
+      <p>
+        先猜测尺寸，再调整参照物。在「单位对比」中把父容器从 600 改成
+        400，看看哪一条会缩短。然后只改变根字号，观察 rem。
+      </p>
+      <div id="units"></div>
+      <p>
+        视口是独立的 iframe，画布缩放只影响显示。这里没有伸缩的浏览器工具栏，dvh
+        通常与 vh 相同。快捷键 Ctrl / ⌘ + Z 撤销，Ctrl / ⌘ + Shift + Z 重做。
+      </p>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <iframe hidden id="probe" title="练习校验"></iframe>
+    <script src="js/app.js"></script>
+  </body>
+</html>
