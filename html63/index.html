@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flexbox Lab · Flex 布局实验室</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+<strong><svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><rect width="32" height="32" rx="9"/><path stroke="white" stroke-width="4" d="M8 8v16m8-13v10m8-14v18"/></svg>Flexbox Lab <small>V1.1</small></strong>
+<nav><button data-do="free" class="on">自由实验</button><button data-do="learn">属性学习</button><button data-do="examples">案例库</button></nav>
+<div class="row"><button data-do="theme" title="切换深浅主题" aria-label="切换主题"><svg width="16" height="16" viewBox="0 0 20 20" style="vertical-align:middle"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg></button><button data-do="reset">↺ 重置</button><button class="primary" data-do="export">导出 HTML</button></div>
+</header>
+<main>
+<aside id="left"></aside>
+<section id="center">
+<div class="bar"><button class="soft" data-do="add">＋ 添加元素</button><button data-do="duplicate">复制</button><button data-do="remove">删除</button><span class="push"></span><button data-do="compare">对比</button><button data-do="guides">辅助线⌄</button><button data-do="expand" title="展开或还原画布" aria-label="展开画布">⛶</button></div>
+<div id="stage">
+<div id="tools"><select id="device" aria-label="容器宽度"><option value="100%">自适应宽度</option><option value="375px">手机 375</option><option value="768px">平板 768</option><option value="1024px">笔记本 1024</option><option value="1440px">桌面 1440</option><option value="" disabled>自定义</option></select><span id="measure"></span><span class="push"></span><button data-do="equal">统一尺寸</button><button data-do="random">随机尺寸</button></div>
+<div id="view"></div>
+<div id="legend"></div>
+</div>
+<div id="hint" role="status"></div>
+<div id="code"><div id="split" tabindex="0" role="separator" aria-label="调整代码区高度" aria-orientation="horizontal" title="上下拖动调整高度，双击恢复默认高度"></div>
+<div class="bar"><button data-tab="CSS">CSS</button><button data-tab="HTML">HTML</button><button data-tab="calc">空间计算</button><span class="push"></span><button data-do="edit">编辑</button><button data-do="copy">复制代码</button><button data-do="fold" aria-label="折叠代码">⌄</button></div>
+<div id="source"></div>
+</div>
+</section>
+<aside id="right"></aside>
+</main>
+<dialog><div class="bar"><b id="title"></b><span class="push"></span><button data-do="close" aria-label="关闭">✕</button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body></html>
