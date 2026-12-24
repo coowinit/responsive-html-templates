@@ -1,0 +1,70 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #fff;
+  --ink: #1d253c;
+  --mut: #68738a;
+  --line: #e2e6ef;
+  --sub: #f5f7fb;
+  --accent: #5041de;
+  --soft: #efefff;
+  --dot: #dbe1ee;
+}
+.dark {
+  --bg: #1c2437;
+  --ink: #f2f4ff;
+  --mut: #b7c2d5;
+  --line: #354058;
+  --sub: #131a2a;
+  --accent: #bab3ff;
+  --soft: #353260;
+  --dot: #333f59;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.6 system-ui,
+    'Microsoft YaHei',
+    sans-serif;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+button:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+button:hover,
+button.on,
+button.soft {
+  color: var(--accent);
+  background: var(--soft);
+}
+button.primary {
+  background: #5749df;
+  color: white;
+  padding: 8px 15px;
+}
+button:focus-visible,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #8c80ff;
+}

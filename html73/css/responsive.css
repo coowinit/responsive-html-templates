@@ -1,0 +1,346 @@
+@media (max-width: 1250px) {
+  main {
+    --l: 270px;
+    --r: 274px;
+  }
+  aside,
+  article {
+    padding: 12px;
+  }
+  header,
+  nav,
+  .hist {
+    gap: 2px;
+  }
+  header {
+    padding: 0 1%;
+  }
+  button {
+    padding: 5px 6px;
+  }
+  .tools {
+    padding: 6px;
+  }
+  .tools button {
+    padding: 5px;
+  }
+  .tools label {
+    font-size: 12px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1023px) {
+  main {
+    --r: 0px;
+  }
+  article {
+    display: none;
+  }
+  main.drawer article {
+    display: block;
+    position: fixed;
+    right: 0;
+    top: 68px;
+    width: 306px;
+    background: white;
+    z-index: 5;
+    box-shadow: -10px 0 24px #26367317;
+  }
+  #right {
+    position: relative;
+    z-index: 6;
+  }
+  main.drawer #right {
+    position: fixed;
+    right: 310px;
+    top: 75px;
+    background: white;
+  }
+  strong small,
+  .hist #history {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  header {
+    height: auto;
+    padding: 8px;
+    flex-wrap: wrap;
+  }
+  strong {
+    font-size: 17px;
+  }
+  strong img {
+    width: 28px;
+  }
+  nav {
+    order: 4;
+    width: 100%;
+    justify-content: space-around;
+  }
+  button,
+  select,
+  nav button {
+    font-size: 13px;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+  #stage {
+    order: -3;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: white;
+    box-shadow: 0 2px 9px #23326312;
+  }
+  #timeline {
+    order: -2;
+  }
+  aside,
+  article {
+    height: auto;
+    position: static;
+    overflow: visible;
+    border: 0;
+    padding: 14px;
+  }
+  #source {
+    order: 3;
+  }
+  #left,
+  #right,
+  .grip {
+    display: none;
+  }
+  #canvas {
+    height: clamp(135px, 25dvh, 270px);
+  }
+  #taskBar {
+    position: fixed;
+    bottom: 0;
+    z-index: 10;
+    left: 0;
+    right: 0;
+    font-size: 13px;
+  }
+  main {
+    padding-bottom: var(--foot);
+  }
+  html {
+    scroll-padding-block: var(--top) var(--foot);
+  }
+  #source,
+  #timeline {
+    padding: 10px;
+  }
+  #tour {
+    bottom: 0;
+    right: 4px;
+    padding: 6px;
+    font-size: 13px;
+  }
+  body:has(textarea:focus) #stage:not(.max) {
+    position: static;
+  }
+  .duo {
+    grid-template-columns: 1fr;
+  }
+  .duo .preview {
+    height: 148px;
+  }
+}
+@media (max-width: 560px) {
+  .hist {
+    order: 2;
+  }
+  .hist #history {
+    display: none;
+  }
+  header button,
+  nav button,
+  .tools button,
+  #control button,
+  #source button {
+    padding: 4px;
+    font-size: 12px;
+  }
+  strong small {
+    display: none;
+  }
+  strong {
+    gap: 4px;
+    font-size: 15px;
+  }
+  #control,
+  #options,
+  .tools,
+  #source .row {
+    gap: 3px;
+  }
+  #control {
+    margin: 4px 0;
+  }
+  #control select,
+  #trigger {
+    padding: 2px;
+    font-size: 11px;
+  }
+  .tools label {
+    font-size: 11px;
+  }
+  input[type='checkbox'] {
+    width: 12px;
+    margin: 1px;
+  }
+  #live,
+  #stats {
+    font-size: 11px;
+    padding: 2px 4px;
+  }
+  #timeline .legend {
+    display: none;
+  }
+  #taskBar {
+    max-height: 20dvh;
+  }
+  #curve svg {
+    height: 150px;
+  }
+  dialog {
+    padding: 10px;
+  }
+  dialog > .row {
+    top: -10px;
+  }
+}
+@media (max-height: 540px) {
+  #stage:not(.max) {
+    position: static;
+  }
+  html {
+    scroll-padding-top: 0;
+  }
+}
+@media (min-width: 901px) and (max-width: 1023px) {
+  #rightGrip {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  #trigger,
+  #control select {
+    padding-right: 17px;
+  }
+}
+@media (max-width: 900px) {
+  #tour {
+    max-height: 22dvh;
+    overflow: auto;
+  }
+  #tour:not([hidden]) {
+    margin: 0;
+  }
+  html:has(#tour:not([hidden])) {
+    scroll-padding-bottom: 23dvh;
+  }
+  body:has(#tour:not([hidden])) main {
+    padding-bottom: 23dvh;
+  }
+  #source.expanded {
+    padding-bottom: 24dvh;
+  }
+}
+@media (min-width: 901px) and (max-width: 1023px) {
+  .drawer #rightGrip {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  #ticks button,
+  #fields button,
+  #control button {
+    min-height: 34px;
+  }
+  #ticks small {
+    font-size: 10px;
+  }
+  #stats,
+  #skipNote {
+    font-size: 11px;
+  }
+  #fields .param {
+    min-height: 36px;
+  }
+  #stage:not(.max) #canvas {
+    height: clamp(130px, 23dvh, 242px);
+  }
+  #timeline .row {
+    gap: 2px;
+  }
+  #timeline b {
+    font-size: 14px;
+  }
+  #clock {
+    font-size: 11px;
+  }
+  #taskBar {
+    max-height: 24dvh;
+  }
+  #taskBar button {
+    min-height: 30px;
+  }
+  body:has(#taskBar:not([hidden])) #editor {
+    height: clamp(106px, 20dvh, 155px);
+  }
+  body:has(#taskBar:not([hidden])) #stage:not(.max) #canvas {
+    height: clamp(100px, 18dvh, 165px);
+  }
+  main {
+    padding-bottom: calc(var(--foot, 0px) + 60px);
+  }
+  #diagnosis {
+    scroll-margin-bottom: 15px;
+  }
+  #curve svg {
+    height: 195px;
+  }
+}
+@media (max-width: 400px) {
+  #ticks button {
+    padding-inline: 2px;
+  }
+  #ticks b {
+    font-size: 11px;
+  }
+  #control button {
+    padding-inline: 4px;
+  }
+  #stage:not(.max) #badge {
+    font-size: 10px;
+    top: 2px;
+    left: 4px;
+  }
+  #stage:not(.max) #live {
+    font-size: 11px;
+  }
+  #options {
+    gap: 2px;
+  }
+  #tour {
+    max-height: 25dvh;
+  }
+}
+
+/* Keep the stage labels clear of the reference frames on compact screens. */
+@media (max-width: 400px) {
+  .tools { padding-inline: 6px; gap: 4px; }
+  #views { gap: 2px; }
+  #views button, #compare, #full { min-height: 34px; padding-inline: 5px; }
+  #stage:not(.max) #canvas:has(#badge:not([hidden])) #sceneHost { top: 16px; }
+  #taskBar { border-top: 2px solid #d9d7fa; padding-block: 7px; }
+  #diagnosis.error { line-height: 1.4; padding: 4px 6px; background: #fff3ef; border-radius: 5px; }
+  #diagnosis + .row { margin-top: 5px; }
+}

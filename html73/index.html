@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transition Lab V1.1.1 · CSS 过渡可视化交互教学</title>
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/responsive.css"></head>
+<body>
+<header><strong><img src="images/mark.svg" alt="">Transition Lab <small>V1.1.1</small></strong>
+<nav><button id="learn">学习模式</button><button id="free">自由实验</button><button id="cases">应用案例</button><button id="tasks">动手练习</button><button id="help">使用指南</button></nav>
+<div class="row hist"><button id="undo" title="撤销 Ctrl+Z">↶</button><button id="redo" title="重做 Ctrl+Y">↷</button><button id="history">历史</button></div><button id="record">学习记录</button></header>
+<div id="taskBar" hidden></div>
+<main>
+<aside><div class="row"><b>过渡属性</b><button class="push soft" id="reset">↺ 重置</button></div><div id="inputMsg" role="status"></div><div id="fields"></div></aside>
+<div id="leftGrip" class="grip"></div>
+<section id="stage">
+<div class="row tools"><button id="left" title="折叠或展开属性">◧</button><div id="views"><button data-view="0">简洁</button><button data-view="1">编辑</button><button data-view="2">教学</button><button data-view="3">纯预览</button></div><button id="compare" class="push soft">双画布对比</button><button id="full" title="全屏画布">⛶</button><button id="right" title="折叠或展开知识">◨</button></div>
+<div class="row tools" id="options"><label><input type="checkbox" id="markers" checked>起止位置</label><label><input type="checkbox" id="dots" checked>网格</label><label><input type="checkbox" id="route" checked>路径</label><label class="push">触发 <select id="trigger"><option>点击播放</option><option>鼠标悬停</option><option>点击切换</option><option>获得焦点</option></select></label></div>
+<div id="canvas"><div id="sceneHost"></div><div id="badge"></div></div>
+<div id="control" class="row"><button id="start" title="回到初始状态">起点 A</button><button id="play" class="primary">▶ 播放</button><button id="reverse">反向</button><button id="end">终点 B</button><button id="replay">↻ 重播</button><select id="speed" aria-label="教学播放速度"><option>1×</option><option>0.5×</option><option>0.25×</option></select></div>
+<div id="live"></div>
+</section>
+<section id="timeline"><div class="row"><b>过渡时间轴</b><small class="legend">● 等待　<i>● 变化</i></small><output class="push" id="clock"></output></div><div id="tracks"></div><input id="seek" type="range" aria-label="当前时间" min="0" step="any"><div id="ticks"></div><div id="stats"></div><div id="skipNote"></div></section>
+<section id="source">
+<div class="row"><button data-tab="0">CSS 代码</button><button data-tab="1">代码讲解</button><button data-tab="2">完整 HTML</button><button id="copy" class="push soft">复制代码</button></div>
+<div id="explainRules" hidden></div><textarea id="editor" aria-label="编辑 CSS" spellcheck="false"></textarea><pre id="output" hidden></pre><div id="diagnosis" role="status"></div>
+<div class="row"><button id="big">展开编辑</button><button id="format">规范化</button><button id="restore">还原代码</button><button id="download" class="push soft">导出 HTML ↓</button></div></section>
+<div id="rightGrip" class="grip"></div>
+<article><div id="chapter"></div><div id="curve"></div><div id="insight"></div><div id="teach"></div></article>
+</main>
+<dialog><div class="row"><b id="title"></b><button id="close" class="push" aria-label="关闭">✕</button></div><div id="body"></div></dialog>
+<div id="tour" hidden></div>
+<script src="js/data.js"></script><script src="js/easing.js"></script><script src="js/editor.js"></script><script src="js/scene.js"></script><script src="js/app.js"></script><script src="js/learn.js"></script><script src="js/compare.js"></script><script src="js/init.js"></script>
+</body></html>
