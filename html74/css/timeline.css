@@ -1,0 +1,587 @@
+#rail {
+  position: relative;
+  margin: 16px 16px 4px;
+  height: 12px;
+  background: var(--sub);
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none;
+}
+#rail:before {
+  content: '';
+  position: absolute;
+  left: var(--a);
+  right: calc(100% - var(--b));
+  background: #dbd7ff;
+  inset-block: 0;
+  border-radius: 6px;
+}
+#rail button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  width: 26px;
+  height: 30px;
+  padding: 0;
+  touch-action: none;
+  cursor: grab;
+}
+#rail button:before {
+  content: '';
+  display: block;
+  transform: rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: white;
+  border: 2px solid #6559e6;
+  margin: auto;
+  border-radius: 3px;
+}
+#rail button.on:before {
+  background: #5749df;
+}
+#rail button.implicit:before {
+  border-style: dashed;
+}
+#rail button.on {
+  background: transparent;
+  z-index: 1;
+}
+#rail i,
+#bands i {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  border-left: 2px solid #0d9385;
+  z-index: 2;
+  pointer-events: none;
+}
+#rail i:after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: #0d9385;
+  position: absolute;
+  left: -5px;
+  top: -3px;
+}
+#ticks {
+  margin-bottom: 9px;
+}
+#bands {
+  position: relative;
+  display: flex;
+  height: 24px;
+  margin: 8px 0 3px;
+  border-radius: 5px;
+  background: #f4f6fb;
+}
+#bands span {
+  background: #e3e0ff;
+  text-align: center;
+  font: 12px/24px system-ui;
+  color: #3b329d;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 4px;
+  box-shadow: inset -1px 0 white;
+}
+#bands .back {
+  background: #cbefe7;
+  color: #115d55;
+}
+#bands .wait {
+  background: #ffe4bc;
+  color: #94521a;
+}
+#timeline button {
+  font-size: 13px;
+  padding: 4px 7px;
+}
+#control {
+  gap: 4px;
+  padding: 6px 0 0;
+}
+#control button {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+#fields .row input[type='text'] {
+  width: 120px;
+}
+#inputMsg:not(:empty) {
+  position: sticky;
+  top: 0;
+  background: #fff3e4;
+  padding: 6px;
+  z-index: 3;
+  color: #8d3f10;
+}
+#insight {
+  font-size: 13px;
+}
+#position {
+  font-size: 12px;
+}
+#tour p {
+  margin: 3px 0;
+}
+.focus74 {
+  outline: 2px solid #f19335 !important;
+  outline-offset: 2px;
+}
+#badge {
+  background: #f7f8fded;
+  border-radius: 4px;
+  padding: 2px;
+}
+#chapter #mission {
+  font-size: 13px;
+}
+#taskBar button {
+  padding: 4px 9px;
+}
+#caseBar {
+  color: #5041de;
+}
+#stage:not(.max) #canvas {
+  height: clamp(205px, 30vh, 420px);
+}
+#fields select {
+  max-width: 100%;
+}
+#fields .param {
+  grid-template-columns: auto minmax(30px, 1fr) 69px;
+}
+#timeline #ticks button {
+  display: grid;
+  justify-items: center;
+  padding-inline: 1px;
+}
+#source.expanded {
+  overflow: auto;
+}
+#stage.max #canvas {
+  min-height: 260px;
+}
+#mode {
+  max-width: 100%;
+}
+#curve svg {
+  overflow: visible;
+}
+#stepsControl {
+  width: 65px;
+}
+#body .preview {
+  border-radius: 10px;
+  background: #f7f8fd;
+}
+#body .row {
+  margin: 5px 0;
+}
+#body .row label {
+  font-size: 13px;
+}
+#body .race {
+  display: grid;
+  grid-template-columns: 125px auto;
+  align-items: center;
+}
+#body .race div {
+  height: 50px;
+  margin: 0;
+  position: relative;
+}
+#body .race i {
+  position: absolute;
+  top: 11px;
+}
+#body select {
+  max-width: 100%;
+}
+#body p {
+  overflow-wrap: anywhere;
+}
+#lessonCheck {
+  margin-top: 6px;
+}
+#curveTitle {
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  #stage:not(.max) #canvas {
+    height: clamp(126px, 22dvh, 230px);
+  }
+  main {
+    --l: auto;
+    --r: auto;
+  }
+  body:has(#tour:not([hidden])) main {
+    padding-bottom: 170px;
+  }
+  #timeline .row {
+    gap: 2px;
+  }
+  #control {
+    gap: 2px;
+  }
+  #control button,
+  #timeline button {
+    font-size: 12px;
+    padding: 4px;
+  }
+  #control select {
+    font-size: 12px;
+    padding-right: 15px;
+  }
+  #taskBar {
+    max-height: 25dvh;
+  }
+  #live {
+    padding-block: 3px;
+  }
+  .foldL aside,
+  .foldR article {
+    visibility: visible;
+  }
+}
+@media (max-width: 460px) {
+  #options label {
+    font-size: 12px;
+  }
+  #timeline #position {
+    font-size: 11px;
+  }
+  #timeline #stats {
+    font-size: 12px;
+  }
+  #control button {
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+  #timeline #ticks small {
+    font-size: 10px;
+  }
+  #timeline #clock {
+    font-size: 11px;
+  }
+  #timeline #ticks button {
+    font-size: 11px;
+  }
+  #body .race {
+    grid-template-columns: 102px auto;
+  }
+  #timeline .row button {
+    padding-inline: 3px;
+  }
+  #tour {
+    right: 3vw;
+  }
+}
+#body .race small {
+  grid-column: 1/3;
+}
+#body .race div.preview {
+  height: 46px;
+  overflow: visible;
+}
+[data-c] {
+  width: 92px;
+}
+#body .duo .row input {
+  width: 86px;
+}
+#body .race b {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#body .race {
+  padding: 4px 10px;
+}
+#fields details {
+  margin-top: 8px;
+  font-size: 13px;
+}
+#fields summary {
+  cursor: pointer;
+  color: #5548bf;
+}
+#chapter #result {
+  color: #aa4519;
+}
+#source #explainRules {
+  margin-top: 10px;
+}
+#inputMsg {
+  overflow-wrap: anywhere;
+}
+#nodeTip {
+  position: absolute;
+  z-index: 4;
+  bottom: 25px;
+  pointer-events: none;
+  transform: translateX(-50%);
+  background: #202741;
+  color: white;
+  border-radius: 7px;
+  font: 12px/1.6 monospace;
+  padding: 7px 10px;
+  max-width: 55%;
+  width: max-content;
+  overflow-wrap: anywhere;
+}
+#editor::selection {
+  background: #6254c6;
+  color: white;
+}
+/* V1.1 — Separate selection, inspection and effective playback. */
+#readout {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #5749df;
+  min-height: 29px;
+  font-variant-numeric: tabular-nums;
+}
+#readout.different {
+  color: #8d4b0b;
+}
+#timeline #selectObserved {
+  padding: 2px 7px;
+  color: #4736bc;
+  background: #f1efff;
+  font-size: 12px;
+}
+#editing:not(:empty),
+#windowNote {
+  font-size: 12px;
+  color: #88440a;
+  background: #fff4e2;
+  padding: 5px 8px;
+  border-radius: 6px;
+  margin: 5px 0;
+}
+#editing {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+#rail {
+  margin: 31px 16px 6px;
+}
+#rail.hasFrame:after,
+#rail button[data-tag]:after {
+  position: absolute;
+  pointer-events: none;
+  top: -29px;
+  left: var(--selected);
+  transform: translateX(-50%);
+  content: attr(data-label);
+  background: #efedff;
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: #493ac9;
+  font: 12px/17px system-ui;
+  white-space: nowrap;
+}
+#rail button[data-tag]:after {
+  content: attr(data-tag);
+  left: 50%;
+  top: -19px;
+  background: white;
+  color: #505b73;
+}
+#rail.snapping:after {
+  content: '吸附 ' attr(data-label);
+  color: #fff;
+  background: #0d7364;
+  box-shadow: 0 8px 0 -7px #0d7364;
+}
+#rail.snapping button.on {
+  border-inline: 1px dashed #099883;
+}
+#rail button.on:before {
+  transform: rotate(45deg) scale(1.13);
+  box-shadow: 0 0 0 3px #e2deff;
+}
+#rail button:not(.on):before {
+  border-color: #847cd4;
+}
+#rail #nodeTip {
+  bottom: 35px;
+}
+#curveTitle {
+  overflow-wrap: anywhere;
+  color: #4e5193;
+}
+.mutedTime {
+  opacity: 0.46;
+}
+#skipNote.negative {
+  border-left: 5px solid #de9762;
+  padding: 4px 9px;
+  background: repeating-linear-gradient(135deg, #fff8ef 0 6px, #fff2e1 6px 12px);
+  color: #814610;
+  font-size: 12px;
+}
+#body .race small.switched {
+  color: #00705a;
+  font-weight: 650;
+}
+#body .race div.preview {
+  background: linear-gradient(transparent 48%, #d8d9ee 48% 52%, transparent 52%);
+}
+#body .race i {
+  box-shadow: 0 0 0 4px #fff;
+}
+#body [data-c] {
+  max-width: 125px;
+}
+#stage #badge {
+  max-width: 95%;
+  font-size: 11px;
+}
+@media (max-width: 900px) {
+  main > #chapter {
+    order: -4;
+    padding: 3px 12px 8px;
+  }
+  main > #chapter #mission {
+    margin: 5px 0;
+    padding: 8px 10px;
+  }
+  main > #chapter #pick {
+    font-size: 14px;
+    height: 36px;
+    margin: 1px 0;
+    padding-block: 3px;
+  }
+  main > #chapter #lessonCheck {
+    padding: 4px 9px;
+    margin: 2px 0 0 7px;
+  }
+  #editing {
+    position: static;
+  }
+  #taskBar {
+    overflow-wrap: anywhere;
+  }
+  #readout {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #rail.hasFrame:after {
+    left: clamp(40px, var(--selected), calc(100% - 40px));
+  }
+  #nodeTip {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  #stage:not(.max) #canvas {
+    height: clamp(128px, 22dvh, 180px);
+  }
+  #timeline #position {
+    font-size: 10px;
+  }
+  #timeline #readout {
+    font-size: 11px;
+  }
+  #timeline .row {
+    row-gap: 6px;
+  }
+  #control {
+    gap: 3px;
+  }
+  #stage #badge {
+    font-size: 10px;
+  }
+  #source .row {
+    row-gap: 6px;
+  }
+  #source button {
+    min-height: 34px;
+  }
+  #timeline #ticks button {
+    min-height: 40px;
+  }
+}
+#timeline #rail button[data-node] {
+  padding: 0;
+  width: 28px;
+  height: 30px;
+  min-height: 0;
+}
+#rail button[data-node]:not([data-tag]):after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  bottom: calc(50% + 9px);
+  height: max(0px, calc(var(--lift, 0px) - 17px));
+  border-left: 1px dotted #827ac9;
+}
+#feedback,
+#result,
+#diagnosis,
+#inputMsg,
+#tour p {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  #control {
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #control button,
+  #tour button {
+    min-height: 34px;
+  }
+  #tour {
+    overscroll-behavior: contain;
+    max-height: 24dvh;
+  }
+  #tour p {
+    margin: 2px 0;
+  }
+  #timeline,
+  #editor,
+  #fields input,
+  #rail {
+    scroll-margin-block: 10px 26dvh;
+  }
+  body:has(#tour:not([hidden])) main {
+    padding-bottom: max(176px, 26dvh);
+  }
+}
+@media (max-width: 460px) {
+  #tour:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 3px;
+    right: 3vw;
+  }
+  #tour b {
+    margin-right: auto;
+    font-size: 12px;
+  }
+  #tour button {
+    padding: 3px 5px;
+    font-size: 12px;
+  }
+  #tour p {
+    order: 1;
+    flex-basis: 100%;
+    margin: 0 0 2px;
+  }
+  #tour #begin {
+    order: 2;
+    margin-inline: auto;
+  }
+}

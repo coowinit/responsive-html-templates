@@ -1,0 +1,26 @@
+c('play');tab('node',50);num('v1',-80)
+def moveTo(p,q):
+ b=t.locator('#rail').bounding_box()
+ t.mouse.move(b['x']+b['width']*p/100,b['y']+6)
+ t.mouse.down();t.mouse.move(b['x']+b['width']*q/100,b['y']+6,steps=8);t.mouse.up()
+moveTo(50,70)
+assert ev("guide===4"),(read('tour'),val('editor'))
+tab('count',2);sel('g','alternate')
+edit(val('editor').replace('2000ms','3000ms'))
+assert t.is_visible('#begin'),read('tour')
+c('begin')
+for i in range(8):
+ assert val('pick')==str(i)
+ c('lessonCheck');assert not t.is_visible('#nextLesson'),i
+ if i==0:c('play');c('end')
+ if i==1:tab('tick',50);c('insert');num('v1',-80)
+ if i==2:num('d',4000);tab('node',50);num('offset',25)
+ if i==3:tab('tick',25);tab('fx',4);tab('tick',25)
+ if i==4:
+  c('compare');c('race');c('go');t.wait_for_function('w.raced===true');c('close')
+  sel('g','alternate');tab('count',2)
+ if i==5:num('l',1000);sel('f','both')
+ if i==6:edit(val('editor').replace('0ms 1 normal forwards running','500ms 3 alternate forwards paused'))
+ if i==7:num('l',200);t.fill('#name','enterCard');t.locator('#name').blur();sel('f','both');tab('view',3);tab('view',2)
+ checkLesson(i);log('lesson',i+1)
+assert '8 / 8' in read('body');c('close')

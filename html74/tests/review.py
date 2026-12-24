@@ -1,0 +1,73 @@
+# V1.1 regression. Each assertion is mandatory for the group to pass.
+def ok(i,condition,*details):
+ assert condition,(i,*details)
+ log('T%02d'%i)
+def reject(i):
+ c('lessonCheck');ok(i,not t.is_visible('#nextLesson'),read('result'))
+def lesson(i):
+ sel('pick',i-1);c('reset')
+def task(i):
+ listitem('tasks',i-1)
+ if ev('!!w.err'):c('restore')
+ c('reset')
+bad='.box{animation:1s linear infinite spin}@keyframes spin{from{transform:translateX(0)}to{transform:rotate(360deg)}}'
+c('reset');edit(bad)
+ok(1,'变换函数不匹配' in read('diagnosis') and t.is_disabled('#download'),read('diagnosis'))
+c('restore')
+css=bad.replace('translateX(0)','rotate(0deg)')
+edit(css)
+def matrices(html):
+ page=b.new_page();page.context.set_offline(True);page.set_content(html)
+ result=page.evaluate("""()=>{let el=document.querySelector('.box'),a=el.getAnimations()[0];a.pause();return [0,250,500,750,999].map(time=>{a.currentTime=time;return getComputedStyle(el).transform})}""")
+ page.close()
+ return result
+native=matrices('<style>'+css+'</style><div class="box"></div>')
+actual=[]
+for tm in [0,250,500,750,999]:
+ ev('seek(%s)'%tm);actual.append(ev("getComputedStyle(scene.box).transform"))
+ok(2,native==actual and len(set(native))==5,native,actual)
+with t.expect_download() as dl:c('download')
+ok(3,matrices(dl.value.path().read_text())==native)
+c('learn');lesson(1);sel('g','reverse');c('play');c('end');reject(4)
+lesson(3);num('d',4000);tab('node',50);num('offset',25);sel('g','reverse');reject(5)
+sel('g','normal');num('l',-500);reject(6)
+lesson(4)
+if not t.is_visible('#local'):t.locator('#fields summary').first.click()
+sel('local','ease-in');tab('tick',25);tab('fx',4);tab('tick',25);reject(7)
+lesson(8);num('l',200);t.fill('#name','enterCard');t.locator('#name').blur();sel('f','both');sel('g','reverse')
+tab('view',3);tab('view',2);c('end');assert ev("getComputedStyle(scene.box).opacity")=='0';reject(8)
+sel('g','normal');tab('count','infinite');tab('view',3);tab('view',2);reject(9)
+task(4)
+edit(css.replace('linear','ease').replace('rotate(0deg)','rotate(0deg);animation-timing-function:linear'))
+c('check');ok(10,t.is_visible('#why'),read('feedback'),read('diagnosis'))
+c('reset');edit(bad);c('check');ok(11,not t.is_visible('#why') and bool(ev('w.err')))
+c('restore');task(17)
+short='.box{animation:2s linear .5s forwards moveBox}@keyframes moveBox{to{transform:translateX(200px)}}'
+edit(short);c('check');ok(12,t.is_visible('#why'),read('feedback'),read('diagnosis'))
+c('reset');edit(short.replace('animation:2s linear .5s forwards moveBox','animation-name:moveBox;animation-duration:2s;animation-delay:.5s;/*animation:2s .5s moveBox*/'))
+c('check');ok(13,not t.is_visible('#why') and not ev('w.err'))
+c('leave');c('free');c('reset')
+tab('count',0);c('end');ok(14,'未执行有效循环' in read('stats'),read('stats'))
+tab('count',2.5);c('end');ok(15,'半轮' in read('stats'),read('stats'))
+num('d',1);c('end');ok(16,'2.5 / 2.5ms' in read('clock'),read('clock'))
+c('reset');num('l',-500);tab('tick',0);assert t.is_visible('#windowNote')
+c('play');t.wait_for_timeout(60);ok(17,ev('playing&&w.t<500&&w.inspect==null'));c('play')
+sel('s','paused');c('compare');sel('mode',0);tab('use',0);c('go');t.wait_for_timeout(100);c('halt');ok(18,'CSS 已暂停' in read('desc0'),read('desc0'));c('close')
+c('reset');tab('count','infinite');tab('view',3);c('compare')
+def nativeTime():return ev('scene.box.getAnimations()[0].currentTime')
+t.wait_for_timeout(100);now=nativeTime();t.wait_for_timeout(150);assert nativeTime()==now
+c('close');t.wait_for_timeout(140);ok(19,nativeTime()>now)
+tab('view',2);task(16);orig=val('editor');edit(orig+'/*');c('restore');assert val('editor')==orig
+c('undo');ok(20,val('editor')==orig+'/*' and bool(ev('w.err')));c('restore')
+c('leave');c('free');c('reset');tab('node',50);num('v1',-70);c('undo')
+ok(21,ev('w.sel===50&&w.inspect===0.5') and float(val('v1'))==-60,ev('[w.sel,w.inspect]'),val('v1'))
+t.set_viewport_size({'width':320,'height':640});c('learn');lesson(8);ev('window.scrollTo(0,0)');t.wait_for_timeout(180)
+ok(22,ev("$('lessonCheck').getBoundingClientRect().bottom<640&&document.body.scrollWidth<=320"))
+t.set_viewport_size({'width':1366,'height':850});c('free');c('reset')
+tab('tick',25);c('insert');num('offset',50)
+ok(23,ev("w.m.k.map(a=>a.p).join(',')==='0,25,50,100'"),val('editor'))
+tab('node',0)
+if not t.is_visible('#local'):t.locator('#fields summary').first.click()
+sel('local','ease-in');tab('tick',0);assert '局部缓动' in read('curveTitle'),read('curveTitle')
+tab('tick',75);ok(24,'全局缓动' in read('curveTitle'),read('curveTitle'))
+c('reset')
